@@ -189,6 +189,22 @@ span.tr-n{background:var(--p);color:#fff}.tr-r{display:inline-block;background:v
 @font-face{font-family:'Amiri Quran Local';src:url(fonts/amiri-quran.woff2) format('woff2');font-display:swap}
 .mz-tx,.mz-bs,.qt,.hx-h2 p{font-family:'Amiri Quran Local','Amiri Quran',serif!important}
 .mz-tx{text-align:center;text-align-last:center;word-spacing:.08em}
+.hx-v,.hx-arch{display:none}
+.hx-k{background:#fff;border-radius:30px;padding:clamp(22px,3vw,32px);box-shadow:0 2px 4px #0f1b2d0a,0 28px 64px #0f1b2d1c;transform:rotate(-1.5deg);border-top:4px solid #e2c46e;text-align:center;position:relative}
+.hx-k:after{content:"";position:absolute;inset:10px;border:1px dashed #eadfbf;border-radius:24px;pointer-events:none}
+.hx-k .hx-tag{background:var(--soft);box-shadow:none;font-size:13px;color:var(--ink2)}
+.hx-hd{margin:4px 0 0;font:400 clamp(24px,2.8vw,32px)/1.7 'Amiri Quran Local','Amiri Quran',serif;color:#10243d}
+.hx-dt{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 10px;text-align:start}
+.hx-dt b{display:flex;align-items:center;gap:8px;font:600 15px Alexandria,sans-serif;color:var(--p)}.hx-dt b i{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.hx-dt span{font-size:12.5px;color:var(--mut)}
+.hx-ay{display:block;position:relative;z-index:1;text-decoration:none;color:inherit;background:#fdfaf1;border:1px solid #efe3c2;border-radius:20px;padding:14px 18px;transition:border-color .15s,transform .15s}
+.hx-ay:hover{border-color:var(--gold);transform:translateY(-2px)}
+.hx-ay p{margin:0;font:400 clamp(19px,2.1vw,23px)/2 'Amiri Quran Local','Amiri Quran',serif;color:#14202f}
+.hx-ay span{display:block;margin-top:6px;color:#8a6a1f;font-size:13px}
+.hx-ft{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:16px;color:var(--mut);font-size:13px}
+.hx-ft span{display:inline-flex;align-items:center;gap:6px}.hx-ft svg{width:16px;height:16px;fill:none;stroke:var(--ok);stroke-width:2.2}
+@media(max-width:860px){.hx-k{transform:none}}
+.hx-dt span{display:flex;flex-direction:column;align-items:flex-end;gap:0}
 </style>
 </head>
 <body>
@@ -311,18 +327,12 @@ select:hover,input:hover{border-color:#d0d6df}
 <p>العلم القرائي تأصيلاً وتعليماً: علوم القراءات وأدواتها، ومكتبة قرآنية، وأكاديمية مجانية لتعليم التجويد والقراءات عن بُعد.</p>
 <div class="hx-b"><a class="btn pri pill" href="#academy">ابدأ التعلّم</a><a class="btn pill" href="#about">تعرّف علينا <span aria-hidden="true">←</span></a></div>
 <div class="hx-n"><small>المنصة بالأرقام</small><div><span><b>١٠</b>قرّاء متواترون</span><span><b>٢٠</b>راوياً</span><span><b>٣</b>دورات مجانية</span></div></div></div>
-<div class="hx-v" aria-hidden="true"><div class="hx-arch">
-<svg class="hx-ill" viewBox="0 0 400 380"><defs><radialGradient id="gl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f3dc95" stop-opacity=".5"/><stop offset="1" stop-color="#f3dc95" stop-opacity="0"/></radialGradient><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d98c"/><stop offset=".5" stop-color="#c9a640"/><stop offset="1" stop-color="#9c7a26"/></linearGradient></defs>
-<circle cx="200" cy="190" r="185" fill="url(#gl)"/>
-<g fill="none" stroke="#e2c46e" stroke-width="1.2" opacity=".55"><circle cx="200" cy="190" r="160"/><circle cx="200" cy="190" r="140"/><ellipse cx="200" cy="78" rx="13" ry="30" transform="rotate(0.0 200 190)"/><ellipse cx="200" cy="78" rx="13" ry="30" transform="rotate(22.5 200 190)"/><ellipse cx="200" cy="78" rx="13" ry="30" transform="rotate(45.0 200 190)"/><ellipse cx="200" cy="78" rx="13" ry="30" transform="rotate(67.5 200 190)"/><ellipse cx="200" cy="78" rx="13" ry="30" transform="rotate(90.0 200 190)"/><ellipse cx="200" cy="78" rx="13" ry="30" transform="rotate(112.5 200 190)"/><ellipse cx="200" cy="78" rx="13" ry="30" transform="rotate(135.0 200 190)"/><ellipse cx="200" cy="78" rx="13" ry="30" transform="rotate(157.5 200 190)"/><ellipse cx="200" cy="78" rx="13" ry="30" transform="rotate(180.0 200 190)"/><ellipse cx="200" cy="78" rx="13" ry="30" transform="rotate(202.5 200 190)"/><ellipse cx="200" cy="78" rx="13" ry="30" transform="rotate(225.0 200 190)"/><ellipse cx="200" cy="78" rx="13" ry="30" transform="rotate(247.5 200 190)"/><ellipse cx="200" cy="78" rx="13" ry="30" transform="rotate(270.0 200 190)"/><ellipse cx="200" cy="78" rx="13" ry="30" transform="rotate(292.5 200 190)"/><ellipse cx="200" cy="78" rx="13" ry="30" transform="rotate(315.0 200 190)"/><ellipse cx="200" cy="78" rx="13" ry="30" transform="rotate(337.5 200 190)"/></g>
-<g fill="#e2c46e" opacity=".7"><circle cx="350.0" cy="190.0" r="2.6"/><circle cx="344.9" cy="228.8" r="2.6"/><circle cx="329.9" cy="265.0" r="2.6"/><circle cx="306.1" cy="296.1" r="2.6"/><circle cx="275.0" cy="319.9" r="2.6"/><circle cx="238.8" cy="334.9" r="2.6"/><circle cx="200.0" cy="340.0" r="2.6"/><circle cx="161.2" cy="334.9" r="2.6"/><circle cx="125.0" cy="319.9" r="2.6"/><circle cx="93.9" cy="296.1" r="2.6"/><circle cx="70.1" cy="265.0" r="2.6"/><circle cx="55.1" cy="228.8" r="2.6"/><circle cx="50.0" cy="190.0" r="2.6"/><circle cx="55.1" cy="151.2" r="2.6"/><circle cx="70.1" cy="115.0" r="2.6"/><circle cx="93.9" cy="83.9" r="2.6"/><circle cx="125.0" cy="60.1" r="2.6"/><circle cx="161.2" cy="45.1" r="2.6"/><circle cx="200.0" cy="40.0" r="2.6"/><circle cx="238.8" cy="45.1" r="2.6"/><circle cx="275.0" cy="60.1" r="2.6"/><circle cx="306.1" cy="83.9" r="2.6"/><circle cx="329.9" cy="115.0" r="2.6"/><circle cx="344.9" cy="151.2" r="2.6"/></g>
-<polygon points="200.0,62.0 235.3,104.9 290.5,99.5 285.1,154.7 328.0,190.0 285.1,225.3 290.5,280.5 235.3,275.1 200.0,318.0 164.7,275.1 109.5,280.5 114.9,225.3 72.0,190.0 114.9,154.7 109.5,99.5 164.7,104.9" fill="none" stroke="#e2c46e" stroke-width="1.4" opacity=".8"/>
-<g fill="#123559" stroke="url(#gd)" stroke-width="3"><polygon points="300.0,190.0 200.0,290.0 100.0,190.0 200.0,90.0"/><polygon points="270.7,260.7 129.3,260.7 129.3,119.3 270.7,119.3"/></g>
-<g fill="none" stroke="#e2c46e" stroke-width="1.3" opacity=".9"><polygon points="284.0,190.0 200.0,274.0 116.0,190.0 200.0,106.0"/><polygon points="259.4,249.4 140.6,249.4 140.6,130.6 259.4,130.6"/><circle cx="200" cy="190" r="62"/><line x1="200" y1="128" x2="200" y2="98" transform="rotate(11.25 200 190)"/><line x1="200" y1="128" x2="200" y2="98" transform="rotate(33.75 200 190)"/><line x1="200" y1="128" x2="200" y2="98" transform="rotate(56.25 200 190)"/><line x1="200" y1="128" x2="200" y2="98" transform="rotate(78.75 200 190)"/><line x1="200" y1="128" x2="200" y2="98" transform="rotate(101.25 200 190)"/><line x1="200" y1="128" x2="200" y2="98" transform="rotate(123.75 200 190)"/><line x1="200" y1="128" x2="200" y2="98" transform="rotate(146.25 200 190)"/><line x1="200" y1="128" x2="200" y2="98" transform="rotate(168.75 200 190)"/><line x1="200" y1="128" x2="200" y2="98" transform="rotate(191.25 200 190)"/><line x1="200" y1="128" x2="200" y2="98" transform="rotate(213.75 200 190)"/><line x1="200" y1="128" x2="200" y2="98" transform="rotate(236.25 200 190)"/><line x1="200" y1="128" x2="200" y2="98" transform="rotate(258.75 200 190)"/><line x1="200" y1="128" x2="200" y2="98" transform="rotate(281.25 200 190)"/><line x1="200" y1="128" x2="200" y2="98" transform="rotate(303.75 200 190)"/><line x1="200" y1="128" x2="200" y2="98" transform="rotate(326.25 200 190)"/><line x1="200" y1="128" x2="200" y2="98" transform="rotate(348.75 200 190)"/></g>
-<circle cx="200" cy="190" r="56" fill="#0f2c4d" stroke="url(#gd)" stroke-width="2.5"/>
-<text x="200" y="206" text-anchor="middle" font-family="Amiri Quran Local,Amiri Quran,serif" font-size="46" fill="url(#gd)">تِبيان</text>
-</svg></div>
-<div class="hx-h2"><small>تِبيان</small><p>«خيرُكم مَن تعلَّم القرآنَ وعلَّمَه»</p><span>رواه البخاري</span></div></div>
+<div class="hx-k"><span class="hx-tag"><i></i>منصة القراءات القرآنية</span>
+<small class="hx-g">تِبيان</small>
+<p class="hx-hd">«خيرُكم مَن تعلَّم القرآنَ وعلَّمَه»</p><small class="hx-g">رواه البخاري</small>
+<div class="hx-dt"><b><i></i>آية اليوم</b><span id="hx-date"></span></div>
+<a class="hx-ay" id="hx-ay" href="#mushaf"><p id="hx-ayt">…</p><span id="hx-ayr"></span></a>
+<div class="hx-ft"><span><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>تعليم قرائي بمنهجية موثّقة</span><span>• دورات مجانية عن بُعد</span></div></div>
 </section>
 <div class="sh2"><span class="eyb">أقسام المنصة</span><h2>ماذا تجد في <b>تِبيان</b>؟</h2><p>علوم القراءات وأدواتها، ومكتبة قرآنية، وأكاديمية لتعليم القراءات، في مكان واحد.</p></div>
 <div class="secs"><a class="sec" href="#uloom"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM9 8h7M9 11.5h5"/></svg></span><span class="sb2"><b>علوم القراءات</b><span>القراءات العشر، والروايات والطرق، والأصول، وفرش الحروف آيةً آية، والتحريرات، والموسوعة القرائية.</span></span></a><a class="sec" href="#kutubi"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16 5l3.5-1 3 15-3.5 1z"/></svg></span><span class="sb2"><b>المكتبة القرآنية</b><span>إصدارات تبيان، والمتون والمراجع، ومصحف حفص.</span></span></a><a class="sec" href="#academy"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM7 10.5V16c3 2 7 2 10 0v-5.5"/></svg></span><span class="sb2"><b>الأكاديمية</b><span>الدورات التعليمية والتسجيل والالتحاق.</span></span></a><a class="sec" href="#about"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 11v6M12 7.5v.01"/></svg></span><span class="sb2"><b>عن تبيان</b><span>التعريف والرسالة والرؤية والإشراف العلمي والتواصل.</span></span></a></div>
@@ -696,6 +706,10 @@ const parent=()=>{const h=location.hash.slice(1);let m;
  if(/^t-/.test(h))return 'adawat';if(['qurra','awjuh','istilahat','ashr','qiraat','adawat'].includes(h)||/^s\d+-a\d+$/.test(h))return 'uloom';
  return 'home'};
 document.getElementById('bk').onclick=()=>{location.hash=parent()};}</script>
+<script>{const d=new Date();try{const hj=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(d),gr=new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d);const e=document.getElementById('hx-date');e.innerHTML='';[gr,hj].forEach(t=>{const s=document.createElement('bdi');s.textContent=t;e.appendChild(s)})}catch(e){}
+fetch('quran.json').then(r=>r.json()).then(Q=>{const N=Q.reduce((s,x)=>s+x.length,0);const day=Math.floor((Date.now()+2*3600e3)/864e5);let k=(day*7919)%N,s=0;while(k>=Q[s].length){k-=Q[s].length;s++}
+ const t=Q[s][k].replace(/\u065E/g,'\u08F1');const el=document.getElementById('hx-ayt');el.textContent=t;document.getElementById('hx-ayr').textContent='سورة '+window.SN[s]+'، الآية '+String(k+1).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c])+' — افتحها في المصحف ←';
+ fetch('mushaf-meta.json').then(r=>r.json()).then(M=>{let p=0;M.p.forEach(([ps,pa],i)=>{if(ps*1000+pa<=(s+1)*1000+k+1)p=i+1});document.getElementById('hx-ay').href='#p-'+p})}).catch(()=>{})}</script>
 <script src="academy.js"></script>
 <script src="tools.js"></script>
 <script src="mushaf.js"></script>

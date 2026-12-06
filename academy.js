@@ -34,8 +34,7 @@ function bindLogin(back){const f=$('ac-login');if(!f)return;f.onsubmit=e=>{e.pre
  const old=localStorage.getItem(KEY0),nk=KEY0+':'+phone;try{localStorage.setItem(UK,JSON.stringify({name,phone}));if(old&&!localStorage.getItem(nk)){localStorage.setItem(nk,old);localStorage.removeItem(KEY0)}}catch(e){}
  useKey();hdr();location.hash=back||'academy';ACADEMY.route(back||'academy')}}
 function loginPage(){const u=user();
- root().innerHTML=`<section class="card pg ac-lgp"><h2>${u?'حسابك في الأكاديمية':'تسجيل الدخول'}</h2>${u?`<p>مرحباً <b>${esc(u.name)}</b> · <span dir="ltr">${esc(u.phone)}</span></p><p><a class="btn pri" href="#academy">الدورات</a> <button class="btn" type="button" id="lg-out">تسجيل الخروج</button></p>`:`<p>أدخل اسمك ورقم جوالك لتبدأ الدورات وتُحفظ نتائجك باسمك، ويُكتب اسمك على الشهادة.</p>${loginForm()}`}<p class="sm">يُحفظ الحساب والتقدّم على هذا الجهاز. إذا سجّلت الدخول من جهاز آخر تبدأ من جديد هناك.</p></section>
- <section class="card pg ac-staff"><h3 class="ah3">دخول الإدارة</h3><p class="sm">للمشرف والعاملين في المنصة: إدارة الدورات والاختبارات والإعلانات والمواد.</p><p><a class="btn" href="#admin">الدخول إلى لوحة الإدارة ←</a></p></section>`;
+ root().innerHTML=`<section class="card pg ac-lgp"><h2>${u?'حسابك في الأكاديمية':'تسجيل الدخول'}</h2>${u?`<p>مرحباً <b>${esc(u.name)}</b> · <span dir="ltr">${esc(u.phone)}</span></p><p><a class="btn pri" href="#academy">الدورات</a> <button class="btn" type="button" id="lg-out">تسجيل الخروج</button></p>`:`<p>أدخل اسمك ورقم جوالك لتبدأ الدورات وتُحفظ نتائجك باسمك، ويُكتب اسمك على الشهادة.</p>${loginForm()}`}<p class="sm">يُحفظ الحساب والتقدّم على هذا الجهاز. إذا سجّلت الدخول من جهاز آخر تبدأ من جديد هناك.</p></section>`;
  bindLogin();const o=$('lg-out');if(o)o.onclick=()=>{try{localStorage.removeItem(UK)}catch(e){}useKey();hdr();loginPage()}}
 function home(){
  root().innerHTML=`<section class="card ac-hero"><span class="tag ok">مجانية · عن بُعد</span><h2>أكاديمية <b>تِبيان</b></h2><p>شاهد المحاضرات المسجلة، واجتز اختبار كل محاضرة، واحصل على شهادة إتمام الدورة عند نجاحك.</p></section>
@@ -171,7 +170,7 @@ function bindSave(){$('adm-save').onclick=async()=>{const msg=$('adm-msg');const
 }
 /* ---------- التوجيه ---------- */
 async function route(h){
- if(h=='admin'){admin();return}
+ if(h=='admin'){location.hash='home';return}
  root().innerHTML='<div class="tz-load">جارٍ التحميل…</div>';
  try{await load()}catch(e){root().innerHTML='<div class="tz-load">تعذّر تحميل الأكاديمية.</div>';return}
  let m;if((m=h.match(/^c-([\w]+)$/)))coursePage(m[1]);else if((m=h.match(/^l-([\w]+)-(\d+)$/)))lecture(m[1],+m[2]);else if((m=h.match(/^cert-([\w]+)$/)))certPage(m[1]);else if(h=='login')loginPage();else home();

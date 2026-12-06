@@ -160,6 +160,24 @@ span.tr-n{background:var(--p);color:#fff}.tr-r{display:inline-block;background:v
 .tg-doc{border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;background:#fff}.tg-h{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:2px solid var(--gold);padding-bottom:8px;margin-bottom:10px}.tg-h b{font:600 18px Alexandria,sans-serif;color:var(--p)}
 @media print{body.tg-printing *{visibility:hidden}body.tg-printing #tg-doc,body.tg-printing #tg-doc *{visibility:visible}body.tg-printing #tg-doc{position:absolute;inset:0 0 auto 0;border:0}}
 .tl .tz-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end}.tl .tz-form .full{grid-column:1/-1}
+.mz-top h2{margin-bottom:4px}
+.mz-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.mz-bar select,.mz-bar input{width:100%}
+.mz-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+.mz-page{position:relative;max-width:760px;margin:0 auto;background:#fffdf6;border-radius:28px;padding:clamp(18px,4vw,40px) clamp(16px,4vw,44px);border:1px solid #eadfbf;box-shadow:0 0 0 8px #faf4e3,0 0 0 9.5px #e3cf98,0 20px 50px #0f1b2d14;outline:none}
+.mz-hd{display:flex;justify-content:space-between;color:#8a6a1f;font-size:14px;border-bottom:1px solid #eadfbf;padding-bottom:8px;margin-bottom:10px}
+.mz-sh{margin:16px 0 6px;text-align:center}.mz-sh span{display:inline-block;padding:6px 40px;border-radius:999px;background:linear-gradient(90deg,#173d68,#245892);color:#fff;font:500 17px Alexandria,sans-serif;box-shadow:0 0 0 3px #fffdf6,0 0 0 4.5px #c9a640}
+.mz-bs{text-align:center;font:400 26px/2 'Amiri Quran','Amiri',serif;color:#10243d;margin:6px 0}
+.mz-tx{font:400 clamp(22px,2.8vw,28px)/2.25 'Amiri Quran','Amiri',serif;color:#14202f;text-align:justify;text-align-last:center;margin:0}
+.mz-v{cursor:pointer;border-radius:8px;transition:background .15s}.mz-v:hover{background:#f6edd3}.mz-v.on{background:#f3e2ae}
+.mz-n{display:inline-grid;place-items:center;min-width:1.55em;height:1.55em;margin:0 2px;border-radius:50%;border:1.5px solid #c9a640;color:#8a6a1f;font:500 .5em Tajawal,sans-serif;vertical-align:.35em;cursor:pointer;background:#fffaf0}
+.mz-ft{text-align:center;margin-top:14px;color:#8a6a1f;font:500 15px Tajawal,sans-serif}
+.mz-pop{position:absolute;inset-inline:max(16px,calc(50% - 260px));z-index:4;background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 16px;box-shadow:0 18px 50px #0f1b2d29;display:flex;flex-direction:column;gap:6px}
+.mz-pop[hidden]{display:none}.mz-pop>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+[data-view=mushaf] .card{position:relative}
+@font-face{font-family:'Amiri Quran Local';src:url(fonts/amiri-quran.woff2) format('woff2');font-display:swap}
+.mz-tx,.mz-bs,.qt,.hx-h2 p{font-family:'Amiri Quran Local','Amiri Quran',serif!important}
+.mz-tx{text-align:center;text-align-last:center;word-spacing:.08em}
 </style>
 </head>
 <body>
@@ -494,7 +512,6 @@ tbody tr.g td{border-top:2px solid #dfe4eb}
 <p class="sm">تغطي أداة فرش الحروف في المنصة القراءات السبع حالياً. <a href="#qurra">القرّاء ورواتهم ←</a></p>
 <p class="sm"><a href="#uloom">← علوم القراءات</a></p></div></section>
 <section class="view" data-view="academy"><div id="ac"></div></section>
-<section class="view" data-view="admin"><div id="adm"></div></section>
 
 <section class="view" data-view="about"><div class="card pg">
 <h2>عن تِبيان</h2>
@@ -562,7 +579,7 @@ footer a{color:var(--p);text-decoration:none}footer a:hover{text-decoration:unde
 <div class="ft-a"><div class="ft-l"><img src="icon-192.png" alt="" width="46" height="46"><div><b>تِبيان</b><small>منصة القراءات القرآنية</small></div></div><p>العلم القرائي والتأصيل والتعليم: علوم القراءات، ومكتبة قرآنية، وأكاديمية مجانية عن بُعد. غزة، فلسطين.</p>
 <div class="ft-s"><a href="https://wa.me/970597198376" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19.2z"/></svg></a><a href="https://www.facebook.com/ANAS.AKEELA" target="_blank" rel="noopener" aria-label="فيسبوك"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a><a href="#videos" aria-label="الشروحات المرئية"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></a></div></div>
 <div><h4>روابط سريعة</h4><a href="#home">الرئيسية</a><a href="#uloom">علوم القراءات</a><a href="#adawat">الأدوات القرائية</a><a href="#kutubi">المكتبة</a><a href="#about">عن تبيان</a></div>
-<div><h4>الأكاديمية</h4><a href="#academy">الدورات</a><a href="#login">تسجيل الدخول</a><a href="#join">الانضمام إلى الحلقات</a><a href="#admin">لوحة الإدارة</a></div>
+<div><h4>الأكاديمية</h4><a href="#academy">الدورات</a><a href="#login">تسجيل الدخول</a><a href="#join">الانضمام إلى الحلقات</a></div>
 <div><h4>التواصل</h4><span>غزة · فلسطين</span><a href="https://wa.me/970597198376" target="_blank" rel="noopener" dir="ltr">+970 597 198 376</a><a href="https://www.facebook.com/ANAS.AKEELA" target="_blank" rel="noopener">فيسبوك: أنس حسام عكيلة</a></div>
 </div>
 <div class="ft-b"><span>© ٢٠٢٦ تِبيان · إعداد أ. أنس حسام عكيلة</span><span class="ft-v">﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾</span></div>
@@ -644,13 +661,8 @@ $('copy').addEventListener('click',async()=>{const sp=$('copy').querySelector('s
 $('start').addEventListener('click',()=>document.querySelector('.ctrl').scrollIntoView({behavior:'smooth',block:'start'}));
 let QD=null,ms=1;
 async function loadQ(){if(QD)return QD;try{const r=await fetch('quran.json');QD=await r.json()}catch(e){$('mbody').textContent='تعذّر تحميل المصحف، أعد المحاولة.'}return QD}
-$('m-s').innerHTML=SN.map((n,i)=>`<option value="${i+1}">${an(i+1)}. سورة ${n}</option>`).join('');
-async function drawM(){const q=await loadQ();if(!q)return;$('m-s').value=ms;$('m-prev').disabled=ms==1;$('m-next').disabled=ms==114;const vs=q[ms-1];const b=$('mbody');b.className='';
- b.innerHTML=`<p class="mhead">سورة ${SN[ms-1]}</p>`+(ms!=1&&ms!=9?'<p class="bsm">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>':'')+'<p class="mtext">'+vs.map((v,i)=>`${v.replace(/[&<>]/g,'')} <a href="#s${ms}-a${i+1}" title="أوجه القراءة">﴿${an(i+1)}﴾</a>`).join(' ')+'</p>'}
-$('m-s').addEventListener('change',e=>{ms=+e.target.value;drawM()});
-$('m-prev').addEventListener('click',()=>{if(ms>1){ms--;drawM()}});$('m-next').addEventListener('click',()=>{if(ms<114){ms++;drawM()}});
-function show(v){cur=v;{const b=document.getElementById('backbar');if(b)b.hidden=v=='home'}if(v=='mushaf')drawM();document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.dataset.view==v));document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v==(['mushaf','mutun','muallafat','videos'].includes(v)?'kutubi':['tool','qurra','awjuh','istilahat','ashr','adawat'].includes(v)?'uloom':v=='join'||v=='admin'?'academy':v)))}
-function route(){const h=location.hash.slice(1);if(!h){show('home');return}if(h=='adawat'||/^t-[a-z]+$/.test(h)){show('adawat');scrollTo(0,0);if(window.TOOLS)TOOLS.route(h);return}if(h=='academy'||h=='login'||h=='admin'||/^(c|cert)-\w+$/.test(h)||/^l-\w+-\d+$/.test(h)){show(h=='admin'?'admin':'academy');scrollTo(0,0);if(window.ACADEMY)ACADEMY.route(h);return}if(VIEWS.includes(h)){show(h);scrollTo(0,0);return}show('tool');if(h=='qiraat'){scrollTo(0,0);return}const m=h.match(/^s(\d+)-a(\d+)$/);if(m&&(+m[1]!=su||+m[2]!=ai))go(+m[1],+m[2])}
+function show(v){cur=v;{const b=document.getElementById('backbar');if(b)b.hidden=v=='home'}if(v=='mushaf'&&window.MUSHAF&&!/^p-\d+$/.test(location.hash.slice(1)))MUSHAF.open();document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.dataset.view==v));document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v==(['mushaf','mutun','muallafat','videos'].includes(v)?'kutubi':['tool','qurra','awjuh','istilahat','ashr','adawat'].includes(v)?'uloom':v=='join'||v=='admin'?'academy':v)))}
+function route(){const h=location.hash.slice(1);if(!h){show('home');return}{const mp=h.match(/^p-(\d+)$/);if(mp){show('mushaf');if(window.MUSHAF)MUSHAF.open(+mp[1]);return}}if(h=='adawat'||/^t-[a-z]+$/.test(h)){show('adawat');scrollTo(0,0);if(window.TOOLS)TOOLS.route(h);return}if(h=='academy'||h=='login'||h=='admin'||/^(c|cert)-\w+$/.test(h)||/^l-\w+-\d+$/.test(h)){if(h=='admin'){location.hash='home';return}show('academy');scrollTo(0,0);if(window.ACADEMY)ACADEMY.route(h);return}if(VIEWS.includes(h)){show(h);scrollTo(0,0);return}show('tool');if(h=='qiraat'){scrollTo(0,0);return}const m=h.match(/^s(\d+)-a(\d+)$/);if(m&&(+m[1]!=su||+m[2]!=ai))go(+m[1],+m[2])}
 function jl(){const v=id=>($(id).value||'').trim();const t='السلام عليكم، أرغب في التسجيل في أكاديمية تِبيان:\nالاسم: '+v('j-n')+'\nالعمر: '+v('j-a')+'\nالبلد: '+v('j-c')+'\nالمجال: '+v('j-t')+'\nمقدار الحفظ: '+v('j-h')+'\nرقم التواصل: '+v('j-p')+(v('j-x')?'\nملاحظات: '+v('j-x'):'');$('j-send').href='https://wa.me/970597198376?text='+encodeURIComponent(t)}
 ['j-n','j-a','j-c','j-t','j-h','j-p','j-x'].forEach(i=>$(i).addEventListener('input',jl));$('j-t').addEventListener('change',jl);jl();
 let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst').hidden=false});
@@ -667,12 +679,14 @@ addEventListener('hashchange',route);
 const parent=()=>{const h=location.hash.slice(1);let m;
  if((m=h.match(/^l-(\w+)-\d+$/))||(m=h.match(/^cert-(\w+)$/)))return 'c-'+m[1];
  if(/^c-\w+$/.test(h)||h=='join')return 'academy';
- if(['mushaf','mutun','muallafat','videos'].includes(h))return 'kutubi';
+ if(['mushaf','mutun','muallafat','videos'].includes(h)||/^p-\d+$/.test(h))return 'kutubi';
  if(/^t-/.test(h))return 'adawat';if(['qurra','awjuh','istilahat','ashr','qiraat','adawat'].includes(h)||/^s\d+-a\d+$/.test(h))return 'uloom';
  return 'home'};
 document.getElementById('bk').onclick=()=>{location.hash=parent()};}</script>
 <script src="academy.js"></script>
 <script src="tools.js"></script>
+<script src="mushaf.js"></script>
+<script>{const h=location.hash.slice(1),m=h.match(/^p-(\d+)$/);if(m)MUSHAF.open(+m[1]);else if(h=="mushaf")MUSHAF.open()}</script>
 <script>{const h=location.hash.slice(1);if(h=="adawat"||/^t-[a-z]+$/.test(h))TOOLS.route(h)}</script>
 <script>{const h=location.hash.slice(1);if(h=="academy"||h=="login"||h=="admin"||/^(c|cert)-\w+$/.test(h)||/^l-\w+-\d+$/.test(h))ACADEMY.route(h)}</script>
 </body>

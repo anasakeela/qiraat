@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>منصة تبيان القرآنية</title>
+<title>تِبيان · منصة القراءات القرآنية</title>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#173d68"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="وجوه القراءات">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@100;200;300;400&family=Tajawal:wght@300;400;500&family=Amiri+Quran&display=swap" rel="stylesheet">
@@ -39,9 +39,9 @@ h1,h2,h3,.num-big{font-family:Alexandria,Tajawal,sans-serif;font-weight:300;marg
 </style>
 <header class="top"><div class="wrap">
 <div class="logo"><img src="icon-192.png" alt="" width="38" height="38"></div>
-<div class="tt"><h1>منصة تبيان القرآنية</h1><small>إعداد أ. أنس حسام عكيلة – غزة، فلسطين</small></div>
+<div class="tt"><h1>تِبيان</h1><small>منصة القراءات القرآنية · العلم القرائي والتأصيل والتعليم</small></div>
 </div>
-<nav class="tabs wrap" aria-label="أقسام المنصة"><a href="#home" data-v="home">الرئيسية</a><a href="#qiraat" data-v="tool">القراءات</a><a href="#mutun" data-v="mutun">المتون</a><a href="#kutubi" data-v="kutubi">المكتبة</a><a href="#join" data-v="join">انضم لحلقاتنا</a></nav></header>
+<nav class="tabs wrap" aria-label="أقسام المنصة"><a href="#home" data-v="home">الرئيسية</a><a href="#uloom" data-v="uloom">علوم القراءات</a><a href="#kutubi" data-v="kutubi">المكتبة</a><a href="#academy" data-v="academy">الأكاديمية</a><a href="#about" data-v="about">عن تبيان</a></nav></header>
 
 <style>
 main{padding-block:24px 8px;display:grid;gap:18px}
@@ -109,6 +109,9 @@ select:hover,input:hover{border-color:#d0d6df}
 .si2{width:42px;height:42px;border-radius:12px;background:var(--p2);color:var(--p);display:grid;place-items:center;flex:none}
 .sb2{flex:1}.sb2 b{display:block;font:300 18px Alexandria,sans-serif;color:var(--p)}.sb2 span{font-size:14px;color:var(--ink2);line-height:1.6}
 .sec .tag{font-style:normal;flex:none;margin-top:2px}
+.sec.off,.tile.off{opacity:.7;cursor:default}.sec.off:hover{border-color:var(--line)}.tile.off .tag{margin-inline-start:auto;font-style:normal}
+.rel{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px}.rb{flex:none;width:130px;text-decoration:none;color:var(--ink2);font-size:13px;line-height:1.5}.rb img{display:block;width:100%;border-radius:6px;border:1px solid var(--line);box-shadow:0 4px 12px #0f1b2d1a;margin-bottom:6px}
+.lst{padding-inline-start:20px;color:var(--ink2)}.lst li{margin-bottom:6px}.ah3{font:300 19px Alexandria,sans-serif;color:var(--p);margin:16px 0 4px}
 .sub{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.sub a{text-decoration:none}
 .soon{text-align:center;padding:clamp(26px,6vw,48px) 18px}.soon h2{font-size:26px;font-weight:200;margin:10px 0 6px}.soon p{color:var(--ink2);max-width:52ch;margin:0 auto 16px}.soon a{text-decoration:none}
 .jf{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
@@ -117,10 +120,12 @@ select:hover,input:hover{border-color:#d0d6df}
 </style>
 <section class="view" data-view="home">
 <section class="card hero2">
-<h2>منصة <b>تبيان</b> القرآنية</h2>
-<p>كل ما يخدم القرآن الكريم في مكان واحد: القراءات، والمتون، والمكتبة، وحلقات قرآنية تنضم إليها.</p>
+<h2>منصة <b>تِبيان</b> للقراءات القرآنية</h2>
+<p>العلم القرائي تأصيلاً وتعليماً: علوم القراءات وأدواتها، ومكتبة قرآنية، وأكاديمية لتعليم القراءات.</p>
 </section>
-<div class="secs"><a class="sec" href="#qiraat"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM9 8h7M9 11.5h5"/></svg></span><span class="sb2"><b>القراءات القرآنية</b><span>أداة وجوه القراءات السبع: خلاف القرّاء ورواتهم في الأصول والفرش عند كل آية، مع تراجم القرّاء والأوجه المقدَّمة.</span></span><em class="tag ok">متاح</em></a><a class="sec" href="#mutun"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5"/></svg></span><span class="sb2"><b>المتون العلمية</b><span>الشاطبية والدرة والطيبة والجزرية وتحفة الأطفال والعقيلة، مع التعريف بكل متن وناظمه.</span></span><em class="tag ok">متاح</em></a><a class="sec" href="#kutubi"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16 5l3.5-1 3 15-3.5 1z"/></svg></span><span class="sb2"><b>المكتبة</b><span>المصحف الشريف برواية حفص كاملاً، ومؤلفات أ. أنس حسام عكيلة.</span></span><em class="tag ok">متاح</em></a><a class="sec" href="#join"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M16 11a4 4 0 1 0-8 0M4 21a8 8 0 0 1 16 0M19 8v6M16 11h6"/></svg></span><span class="sb2"><b>انضم لحلقاتنا</b><span>سجّل في حلقات التحفيظ والتجويد والقراءات، ويصل طلبك إلى المشرف مباشرة.</span></span><em class="tag ok">التسجيل مفتوح</em></a></div>
+<div class="secs"><a class="sec" href="#uloom"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM9 8h7M9 11.5h5"/></svg></span><span class="sb2"><b>علوم القراءات</b><span>القراءات العشر، والروايات والطرق، والأصول، وفرش الحروف آيةً آية، والتحريرات، والموسوعة القرائية.</span></span></a><a class="sec" href="#kutubi"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16 5l3.5-1 3 15-3.5 1z"/></svg></span><span class="sb2"><b>المكتبة القرآنية</b><span>إصدارات تبيان، والمتون والمراجع، ومصحف حفص.</span></span></a><a class="sec" href="#academy"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM7 10.5V16c3 2 7 2 10 0v-5.5"/></svg></span><span class="sb2"><b>الأكاديمية</b><span>الدورات التعليمية والتسجيل والالتحاق.</span></span></a><a class="sec" href="#about"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 11v6M12 7.5v.01"/></svg></span><span class="sb2"><b>عن تبيان</b><span>التعريف والرسالة والرؤية والإشراف العلمي والتواصل.</span></span></a></div>
+<section class="card pg"><h2 style="font-size:22px">أحدث الإصدارات</h2><div class="rel"><a href="#muallafat" class="rb"><img src="cover-qawl.jpg" alt="غلاف كتاب القول الأيسر" loading="lazy"><span>القول الأيسر</span></a><a href="#muallafat" class="rb"><img src="cover-bughya.jpg" alt="غلاف كتاب بغية الطلاب" loading="lazy"><span>بغية الطلاب</span></a><a href="#muallafat" class="rb"><img src="cover-tuhfat.jpg" alt="غلاف كتاب تحفة المحفظين" loading="lazy"><span>تحفة المحفظين</span></a></div></section>
+<section class="card pg"><h2 style="font-size:22px">الدورات والدروس</h2><p>لا توجد دورات منشورة حالياً. تُعلَن الدورات القادمة هنا، ويمكنك التسجيل المسبق في الأكاديمية ليصلك الإعلان.</p><p><a class="btn pri" href="#join" style="text-decoration:none">التسجيل المسبق</a></p></section>
 <section class="card share" aria-label="إرسال الأداة وتثبيتها">
 <div class="sh">
 <h3><svg class="ico" viewBox="0 0 24 24"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19.2z"/><path d="M9 9.5c.3 2 2.5 4.3 4.6 4.8l1.2-1.2 1.7.8-.4 1.6c-3.6.4-7.6-3.6-7.2-7.2l1.6-.4.8 1.7z"/></svg>أرسلها للمتخصصين</h3>
@@ -296,28 +301,50 @@ tbody tr.g td{border-top:2px solid #dfe4eb}
 .mtext a{color:var(--gold);text-decoration:none;font-size:.85em;padding:0 2px}.mtext a:hover{color:var(--p)}
 .load{color:var(--mut);text-align:center;padding:30px}
 </style>
+<section class="view" data-view="uloom"><div class="card pg">
+<h2>علوم القراءات</h2>
+<p>أبواب العلم القرائي مرتبةً: من التعريف بالقراءات العشر ورواتها، إلى الأصول والفرش والتحريرات.</p>
+<div class="secs" style="margin-top:14px"><a class="sec" href="#ashr"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5-6.5 4.5 2-7.5L2 9h7z"/></svg></span><span class="sb2"><b>القراءات العشر</b><span>تعريف بالقراءات العشر وأئمتها، والفرق بين العشر الصغرى والكبرى.</span></span></a><a class="sec" href="#qurra"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M6 19a2 2 0 1 0 0-.01M18 7a2 2 0 1 0 0-.01M6 17V9a4 4 0 0 1 4-4h6M18 9v6a4 4 0 0 1-4 4H8"/></svg></span><span class="sb2"><b>الروايات والطرق</b><span>القرّاء السبعة ورواتهم الأربعة عشر وطرقهم في الشاطبية.</span></span></a><a class="sec" href="#istilahat"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><span class="sb2"><b>أصول القراءات</b><span>مراتب المد لكل راوٍ، وأبواب الأصول التي تُبنى عليها الجداول.</span></span></a><a class="sec" href="#qiraat"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM9 8h7M9 11.5h5"/></svg></span><span class="sb2"><b>فرش الحروف</b><span>أداة وجوه القراءات السبع: خلاف القرّاء في الأصول والفرش عند كل آية.</span></span></a><a class="sec" href="#awjuh"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></span><span class="sb2"><b>التحريرات</b><span>الأوجه المقدَّمة في الأداء لكل راوٍ عند تعدد الأوجه.</span></span></a><a class="sec" href="#istilahat"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5"/></svg></span><span class="sb2"><b>الموسوعة القرائية</b><span>المصطلحات والرموز والجداول المستعملة في المنصة.</span></span></a></div>
+</div></section>
+<section class="view" data-view="ashr"><div class="card pg">
+<h2>القراءات العشر</h2>
+<p>القراءات العشر المتواترة هي قراءات عشرة أئمة، لكل إمام منهم راويان. ونُظمت في متنين مشهورين:</p>
+<ul class="lst"><li><b>الشاطبية</b> («حرز الأماني» للإمام الشاطبي): القراءات السبع، وهي قراءات نافع وابن كثير وأبي عمرو وابن عامر وعاصم وحمزة والكسائي.</li><li><b>الدرة المضية</b> للإمام ابن الجزري: القراءات الثلاث المتممة للعشر، وهي قراءات أبي جعفر (ابن وردان وابن جماز)، ويعقوب (رويس وروح)، وخلف العاشر (إسحاق وإدريس).</li></ul>
+<p>ويُسمّى ما في الشاطبية والدرة معاً «القراءات العشر الصغرى». أما «طيبة النشر» لابن الجزري فتجمع العشر بطرق أكثر، وتُسمّى «القراءات العشر الكبرى».</p>
+<p class="sm">تغطي أداة فرش الحروف في المنصة القراءات السبع حالياً. <a href="#qurra">القرّاء ورواتهم ←</a></p>
+<p class="sm"><a href="#uloom">← علوم القراءات</a></p></div></section>
+<section class="view" data-view="academy"><div class="card pg">
+<h2>الأكاديمية الإلكترونية</h2>
+<p>تعليم القراءات القرآنية في دورات منظمة بإشراف علمي.</p>
+<div class="secs" style="margin-top:14px"><div class="sec off"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM7 10.5V16c3 2 7 2 10 0v-5.5"/></svg></span><span class="sb2"><b>الدورات التعليمية</b><span>تُعلَن الدورات هنا عند فتحها.</span></span><em class="tag">قريباً</em></div><a class="sec" href="#join"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span class="sb2"><b>التسجيل والالتحاق</b><span>سجّل بياناتك ليصلك الإعلان عن الدورات، ويصل طلبك إلى المشرف عبر واتساب.</span></span></a><div class="sec off"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="sb2"><b>المحاضرات والوحدات التعليمية</b><span>محاضرات كل دورة ووحداتها.</span></span><em class="tag">قريباً</em></div><div class="sec off"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></span><span class="sb2"><b>الاختبارات والنتائج</b><span>اختبارات الدورات ونتائجها.</span></span><em class="tag">قريباً</em></div><div class="sec off"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5"/></svg></span><span class="sb2"><b>الشهادات والتحقق منها</b><span>إصدار الشهادات والتحقق من صحتها برقمها.</span></span><em class="tag">قريباً</em></div></div>
+</div></section>
+<section class="view" data-view="about"><div class="card pg">
+<h2>عن تِبيان</h2>
+<h3 class="ah3">التعريف</h3><p>تِبيان منصة متخصصة في القراءات القرآنية، تُعنى بالعلم القرائي تأصيلاً وتعليماً: تعرض وجوه القراءات وأصولها وفرشها، وتجمع مكتبة قرآنية، وتقدّم التعليم في أكاديمية إلكترونية.</p>
+<h3 class="ah3">الرسالة</h3><p>تيسير علم القراءات لطلابه ومعلّميه بمحتوى محرَّر موثَّق، وأدوات تعين على الفهم والضبط.</p>
+<h3 class="ah3">الرؤية</h3><p>أن تكون تِبيان مرجعاً عربياً موثوقاً في تعلّم القراءات القرآنية وتعليمها.</p>
+<h3 class="ah3">الإشراف العلمي</h3><p>أ. أنس حسام عكيلة – غزة، فلسطين.</p>
+<h3 class="ah3">التواصل</h3><p><a href="https://wa.me/970597198376">واتساب</a> <span dir="ltr">+970 597 198 376</span> · <a href="https://www.facebook.com/ANAS.AKEELA">فيسبوك</a></p>
+</div></section>
 <section class="view" data-view="kutubi"><div class="card pg">
-<h2>المكتبة</h2>
-<p>المصحف الشريف برواية حفص، والمتون العلمية في القراءات والتجويد، ومؤلفات أ. أنس حسام عكيلة.</p>
-<div class="shelf">
-<a class="tile" href="#mushaf"><span class="ti"><svg class="ico" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg></span><span><b>المصحف الشريف</b><span>رواية حفص عن عاصم · ١١٤ سورة</span></span></a>
-<a class="tile" href="#mutun"><span class="ti" style="background:var(--gold)"><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/></svg></span><span><b>المتون العلمية</b><span>الشاطبية والدرة والجزرية وغيرها</span></span></a>
-<a class="tile" href="#muallafat"><span class="ti" style="background:#1f7a4d"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span><b>مؤلفاتي</b><span>كتب أ. أنس حسام عكيلة</span></span></a>
-</div></div></section>
+<h2>المكتبة القرآنية</h2>
+<p>إصدارات تبيان، والكتب والمراجع، ومصحف حفص وأدواته.</p>
+<div class="shelf"><a class="tile" href="#muallafat"><span class="ti" style="background:#1f7a4d"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span><b>إصدارات تبيان</b><span>مؤلفات أ. أنس حسام عكيلة</span></span></a><a class="tile" href="#mutun"><span class="ti" style="background:var(--gold)"><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5"/></svg></span><span><b>الكتب والمراجع</b><span>المتون العلمية ومراجع المنصة</span></span></a><a class="tile" href="#mushaf"><span class="ti" style="background:var(--p)"><svg class="ico" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM9 8h7M9 11.5h5"/></svg></span><span><b>مصحف حفص</b><span>المصحف كاملاً، وكل آية موصولة بوجوه قراءتها</span></span></a><div class="tile off"><span class="ti" style="background:#9aa3b1"><svg class="ico" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span><b>الشروحات والدروس المرئية</b><span></span></span><em class="tag">قريباً</em></div><div class="tile off"><span class="ti" style="background:#9aa3b1"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span><b>الصوتيات والتسجيلات</b><span></span></span><em class="tag">قريباً</em></div><div class="tile off"><span class="ti" style="background:#9aa3b1"><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5"/></svg></span><span><b>البحوث والرسائل العلمية</b><span></span></span><em class="tag">قريباً</em></div></div></div></section>
 <section class="view" data-view="mutun"><div class="card pg">
-<h2>المتون العلمية</h2>
-<p>أشهر المتون في القراءات والتجويد والرسم.</p>
+<h2>الكتب والمراجع</h2>
+<h3 class="ah3">المتون العلمية</h3>
 <ul class="mt"><li><b>حرز الأماني ووجه التهاني (الشاطبية)</b><span>الإمام القاسم بن فِيرُّه الشاطبي (ت ٥٩٠هـ) · ١١٧٣ بيتاً</span><p>القراءات السبع من روايات الأربعة عشر، وعليها مدار هذه الأداة.</p><em>النص يُضاف قريباً</em></li><li><b>الدرة المضية في القراءات الثلاث المتممة للعشر</b><span>الإمام محمد بن الجزري (ت ٨٣٣هـ) · نحو ٢٤٠ بيتاً</span><p>قراءات أبي جعفر ويعقوب وخلف العاشر، تُكمل مع الشاطبية القراءات العشر الصغرى.</p><em>النص يُضاف قريباً</em></li><li><b>طيبة النشر في القراءات العشر</b><span>الإمام محمد بن الجزري · نحو ألف بيت</span><p>القراءات العشر الكبرى بطرقها الكثيرة.</p><em>النص يُضاف قريباً</em></li><li><b>المقدمة فيما على قارئ القرآن أن يعلمه (الجزرية)</b><span>الإمام محمد بن الجزري · نحو ١٠٩ أبيات</span><p>مخارج الحروف وصفاتها وأحكام التجويد والوقف والرسم.</p><em>النص يُضاف قريباً</em></li><li><b>تحفة الأطفال والغلمان</b><span>الشيخ سليمان الجمزوري · ٦١ بيتاً</span><p>أحكام النون الساكنة والتنوين والميم والمدود، للمبتدئين.</p><em>النص يُضاف قريباً</em></li><li><b>عقيلة أتراب القصائد</b><span>الإمام الشاطبي · نحو ٣٠٠ بيت</span><p>رسم المصحف العثماني.</p><em>النص يُضاف قريباً</em></li></ul>
+<h3 class="ah3">مراجع المنصة</h3><ul class="lst"><li>«الشموس النيرات في جمع القراءات العشر المتواترات»: مرجع جداول الأصول والفرش والأوجه المقدَّمة.</li><li>موسوعة القراءات القرآنية (nquran.com): للمقابلة والتحقق.</li><li>نص المصحف وترقيم صفحاته: مصحف المدينة النبوية برواية حفص.</li></ul>
 <p class="sm"><a href="#kutubi">← العودة إلى المكتبة</a></p>
 </div></section>
 <section class="view" data-view="muallafat"><div class="card pg">
-<h2>مؤلفاتي</h2>
+<h2>إصدارات تبيان</h2>
 <p>كتب أ. أنس حسام عكيلة – غزة، فلسطين. تُضاف ملفاتها هنا عند صدورها.</p>
 <ul class="mt bk"><li class="hc"><span class="cv"><img src="cover-qawl.jpg" alt="غلاف كتاب القول الأيسر" loading="lazy"></span><div><span class="st ok">قيد المراجعة للنشر</span><b>القول الأيسر في أصول قراءة الإمام أبي جعفر</b><span>بروايتي ابن وردان وابن جماز من طريق الدرة المضية</span><p>أصول قراءة الإمام أبي جعفر المدني مرتّبة في أبواب، باباً لكل أصل، ومعها الأبواب التي يوافق فيها حفصاً.</p></div></li><li class="hc"><a href="bughyat-al-tullab.pdf" target="_blank" rel="noopener" class="cv"><img src="cover-bughya.jpg" alt="غلاف كتاب بغية الطلاب" loading="lazy"></a><div><span class="st ok">صدر · الطبعة الأولى ١٤٤٥هـ</span><b>بُغْيَةُ الطُّلَّابِ في ضبط وشرح متن تحفة الأطفال</b><span>من سلسلة الإجزال في شرح متون التجويد وأصول القراءات · برواية حفص من طريق الشاطبية</span><p>شرح ميسّر لتحفة الأطفال: يبدأ بمبادئ علم التجويد العشرة، ثم يضبط أبيات المنظومة الإحدى والستين ويشرحها باباً باباً بالجداول والأمثلة.</p><a class="btn dl" href="bughyat-al-tullab.pdf" target="_blank" rel="noopener">فتح الكتاب (PDF)</a></div></li><li class="hc"><span class="cv"><img src="cover-tuhfat.jpg" alt="غلاف كتاب تحفة المحفظين" loading="lazy"></span><div><span class="st ">قيد التأليف</span><b>تحفة المحفّظين فيما لا يسع معلم القرآن جهله</b><span>مرجع جامع مختصر لمعلّمي القرآن</span><p>ما يحتاجه المحفّظ في حلقته: التحفيظ، والتجويد، والتربية بحسب المرحلة العمرية، وأساليب التدريس، وإدارة الحلقة، مع أسئلة مراجعة لكل باب.</p></div></li><li><span class="st ">قيد الإعداد</span><b>إدارة الحلقات القرآنية</b><span>دليل عملي للمحفّظين</span><p>إدارة الحلقات القرآنية بأنواعها، متدرّجة وصالحة لكل الأعمار والبيئات، ويكفي المحفّظ وحده.</p></li></ul>
 <p class="sm"><a href="#kutubi">← العودة إلى المكتبة</a></p>
 </div></section>
 <section class="view" data-view="mushaf"><div class="card pg">
-<h2>المصحف الشريف · رواية حفص</h2>
+<h2>مصحف حفص</h2>
 <div class="mbar"><label class="f"><span>السورة</span><select id="m-s"></select></label><button class="btn" id="m-prev">السورة السابقة</button><button class="btn" id="m-next">السورة التالية</button></div>
 <div class="mpage"><div id="mbody" class="load">جارٍ تحميل المصحف…</div></div>
 <p class="sm">اضغط رقم أي آية لعرض أوجه قراءتها في الأداة. <a href="#kutubi">← العودة إلى المكتبة</a></p>
@@ -325,13 +352,13 @@ tbody tr.g td{border-top:2px solid #dfe4eb}
 
 
 <section class="view" data-view="join"><div class="card pg">
-<h2>انضم لحلقاتنا</h2>
+<h2>التسجيل والالتحاق</h2>
 <p>املأ البيانات، ثم اضغط زر الإرسال فيُفتح واتساب برسالة جاهزة إلى المشرف.</p>
 <div class="jf">
 <label class="f"><span>الاسم الكامل</span><input id="j-n" autocomplete="name"></label>
 <label class="f"><span>العمر</span><input id="j-a" inputmode="numeric"></label>
 <label class="f"><span>الدولة والمدينة</span><input id="j-c"></label>
-<label class="f"><span>الحلقة المطلوبة</span><select id="j-t"><option>تحفيظ القرآن الكريم</option><option>التجويد وتصحيح التلاوة</option><option>القراءات القرآنية</option></select></label>
+<label class="f"><span>المجال المطلوب</span><select id="j-t"><option>تحفيظ القرآن الكريم</option><option>التجويد وتصحيح التلاوة</option><option>القراءات القرآنية</option></select></label>
 <label class="f"><span>مقدار الحفظ الحالي</span><input id="j-h" placeholder="مثال: ٣ أجزاء"></label>
 <label class="f"><span>رقم واتساب للتواصل</span><input id="j-p" inputmode="tel" dir="ltr"></label>
 <label class="f full"><span>ملاحظات</span><textarea id="j-x"></textarea></label>
@@ -370,7 +397,7 @@ const AR='٠١٢٣٤٥٦٧٨٩',an=n=>String(n).replace(/\d/g,d=>AR[d]);
 const $=id=>document.getElementById(id);
 const plain=t=>t.replace(/[ً-ٰٟۖ-ۭـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي');
 const NOTE_I='<svg class="ico" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3z"/><path d="M9.5 20.5h5"/></svg>';
-window.SN=SN;let su=1,ai=1,cur='home';const VIEWS=['home','qurra','awjuh','istilahat','kutubi','mutun','mushaf','muallafat','join'];
+window.SN=SN;let su=1,ai=1,cur='home';const VIEWS=['home','qurra','awjuh','istilahat','kutubi','mutun','mushaf','muallafat','join','uloom','ashr','academy','about'];
 const total=Object.values(D).reduce((a,v)=>a+v.length,0);
 $('st1').textContent=an(total);
 const RN={};R.forEach(([q,rs])=>rs.forEach(([id,n])=>RN[id]=n=='الدوري'?'الدوري عن '+(q=='الكسائي'?'الكسائي':'أبي عمرو'):n));
@@ -415,8 +442,8 @@ $('q').addEventListener('input',e=>{const q=plain(e.target.value.trim());if(!q){
  const hits=[];Object.entries(D).forEach(([s,vs])=>vs.forEach((V,i)=>{if(plain(V.w).includes(q))hits.push([+s,i+1])}));
  $('res').innerHTML=hits.length?`<p class="msg ok" style="flex-basis:100%">${an(hits.length)} نتيجة</p>`+hits.slice(0,30).map(([s,a])=>`<button class="chipb" data-go="${s}-${a}">${SN[s-1]} ${an(a)}</button>`).join(''):'<p class="msg">لا توجد نتيجة في الآيات المُدخلة.</p>'});
 $('res').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const[s,a]=b.dataset.go.split('-').map(Number);go(s,a);document.querySelector('.ayah-card').scrollIntoView({behavior:'smooth',block:'start'})});
-const URL0='https://anasakeela.github.io/qiraat/',MSG='منصة تبيان القرآنية: القراءات والمتون والمكتبة والحلقات القرآنية – إعداد أ. أنس حسام عكيلة';
-const SPEC='السلام عليكم ورحمة الله وبركاته،\nأضع بين أيديكم «منصة تبيان القرآنية»، وفيها أداة «وجوه القراءات السبع» التي تعرض عند كل آية خلاف القرّاء السبعة ورواتهم في الأصول والفرش من طريق الشاطبية، مع المصحف والمتون وتراجم القرّاء.\nأرجو التكرم بمراجعتها وإفادتي بملاحظاتكم.\n'+URL0+'\nإعداد: أ. أنس حسام عكيلة – غزة، فلسطين';
+const URL0='https://anasakeela.github.io/qiraat/',MSG='تِبيان · منصة القراءات القرآنية – إعداد أ. أنس حسام عكيلة';
+const SPEC='السلام عليكم ورحمة الله وبركاته،\nأضع بين أيديكم «تِبيان» منصة القراءات القرآنية، وفيها أداة «وجوه القراءات السبع» التي تعرض عند كل آية خلاف القرّاء السبعة ورواتهم في الأصول والفرش من طريق الشاطبية، مع المصحف والمتون وتراجم القرّاء.\nأرجو التكرم بمراجعتها وإفادتي بملاحظاتكم.\n'+URL0+'\nإعداد: أ. أنس حسام عكيلة – غزة، فلسطين';
 $('lnk').textContent=URL0;
 $('wa').href='https://wa.me/?text='+encodeURIComponent(SPEC);
 $('fbk').href='https://wa.me/970597198376?text='+encodeURIComponent('السلام عليكم، لدي ملاحظة على أداة وجوه القراءات السبع:\n');
@@ -431,9 +458,9 @@ async function drawM(){const q=await loadQ();if(!q)return;$('m-s').value=ms;$('m
  b.innerHTML=`<p class="mhead">سورة ${SN[ms-1]}</p>`+(ms!=1&&ms!=9?'<p class="bsm">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>':'')+'<p class="mtext">'+vs.map((v,i)=>`${v.replace(/[&<>]/g,'')} <a href="#s${ms}-a${i+1}" title="أوجه القراءة">﴿${an(i+1)}﴾</a>`).join(' ')+'</p>'}
 $('m-s').addEventListener('change',e=>{ms=+e.target.value;drawM()});
 $('m-prev').addEventListener('click',()=>{if(ms>1){ms--;drawM()}});$('m-next').addEventListener('click',()=>{if(ms<114){ms++;drawM()}});
-function show(v){cur=v;if(v=='mushaf')drawM();document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.dataset.view==v));document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v==(['mushaf','muallafat'].includes(v)?'kutubi':['qurra','awjuh','istilahat'].includes(v)?'tool':v)))}
+function show(v){cur=v;if(v=='mushaf')drawM();document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.dataset.view==v));document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v==(['mushaf','mutun','muallafat'].includes(v)?'kutubi':['tool','qurra','awjuh','istilahat','ashr'].includes(v)?'uloom':v=='join'?'academy':v)))}
 function route(){const h=location.hash.slice(1);if(!h){show('home');return}if(VIEWS.includes(h)){show(h);scrollTo(0,0);return}show('tool');if(h=='qiraat'){scrollTo(0,0);return}const m=h.match(/^s(\d+)-a(\d+)$/);if(m&&(+m[1]!=su||+m[2]!=ai))go(+m[1],+m[2])}
-function jl(){const v=id=>($(id).value||'').trim();const t='السلام عليكم، أرغب في الانضمام إلى حلقات منصة تبيان القرآنية:\nالاسم: '+v('j-n')+'\nالعمر: '+v('j-a')+'\nالبلد: '+v('j-c')+'\nالحلقة: '+v('j-t')+'\nمقدار الحفظ: '+v('j-h')+'\nرقم التواصل: '+v('j-p')+(v('j-x')?'\nملاحظات: '+v('j-x'):'');$('j-send').href='https://wa.me/970597198376?text='+encodeURIComponent(t)}
+function jl(){const v=id=>($(id).value||'').trim();const t='السلام عليكم، أرغب في التسجيل في أكاديمية تِبيان:\nالاسم: '+v('j-n')+'\nالعمر: '+v('j-a')+'\nالبلد: '+v('j-c')+'\nالمجال: '+v('j-t')+'\nمقدار الحفظ: '+v('j-h')+'\nرقم التواصل: '+v('j-p')+(v('j-x')?'\nملاحظات: '+v('j-x'):'');$('j-send').href='https://wa.me/970597198376?text='+encodeURIComponent(t)}
 ['j-n','j-a','j-c','j-t','j-h','j-p','j-x'].forEach(i=>$(i).addEventListener('input',jl));$('j-t').addEventListener('change',jl);jl();
 let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst').hidden=false});
 $('inst').addEventListener('click',async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(_){}dp=null;$('inst').hidden=true});

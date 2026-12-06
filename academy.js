@@ -5,6 +5,7 @@
 const $=id=>document.getElementById(id);
 const AR='٠١٢٣٤٥٦٧٨٩',an=n=>String(n).replace(/\d/g,d=>AR[d]);
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CATS={muallafat:'إصدارات تبيان',mutun:'الكتب والمراجع',videos:'الشروحات المرئية',kutubi:'الصوتيات والبحوث وغيرها'};
 const REPO='anasakeela/qiraat',FILE='academy.json';
 let A=null;
 async function load(force){if(!A||force){const r=await fetch(FILE+'?t='+Date.now());A=await r.json()}return A}
@@ -27,7 +28,7 @@ const root=()=>$('ac');
 const bar=p=>`<div class="pbar" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><span style="width:${p}%"></span></div>`;
 /* ---------- الواجهة ---------- */
 const fmt=t=>{t=+t||0;const m=Math.floor(t/60),x=t%60;return an(String(m).padStart(2,'0')+':'+String(x).padStart(2,'0'))};
-function hdr(){const a=document.querySelector('nav a[data-v=login]');if(!a)return;const u=user();a.textContent=u?u.name.split(' ')[0]:'تسجيل الدخول';a.title=u?'حسابك في الأكاديمية':'تسجيل الدخول إلى الأكاديمية'}
+function hdr(){const a=$('hd-login');if(!a)return;const u=user();a.querySelector('span').textContent=u?u.name.split(' ')[0]:'تسجيل الدخول';a.classList.toggle('in',!!u);a.title=u?'حسابك في الأكاديمية':'تسجيل الدخول إلى الأكاديمية'}
 function loginForm(back){return `<form id="ac-login" class="tz-form ac-login"><label class="f"><span>الاسم الكامل (كما يُكتب على الشهادة)</span><input id="lg-name" required minlength="5" maxlength="60" autocomplete="name"></label><label class="f"><span>رقم الجوال أو واتساب</span><input id="lg-phone" required inputmode="tel" pattern="[0-9+ ]{7,16}" autocomplete="tel" dir="ltr"></label><div class="f" style="align-self:end"><button class="btn pri" type="submit">دخول</button></div></form>`}
 function bindLogin(back){const f=$('ac-login');if(!f)return;f.onsubmit=e=>{e.preventDefault();const name=$('lg-name').value.trim().replace(/\s+/g,' ');const phone=$('lg-phone').value.replace(/[^0-9+]/g,'');if(phone.replace(/\D/g,'').length<7){$('lg-phone').setCustomValidity('أدخل رقماً صحيحاً');f.reportValidity();return}
  const old=localStorage.getItem(KEY0),nk=KEY0+':'+phone;try{localStorage.setItem(UK,JSON.stringify({name,phone}));if(old&&!localStorage.getItem(nk)){localStorage.setItem(nk,old);localStorage.removeItem(KEY0)}}catch(e){}
@@ -89,15 +90,26 @@ const tok=()=>{try{return sessionStorage.getItem(TKEY)||''}catch(e){return ''}};
 async function gh(path,opt={}){const r=await fetch('https://api.github.com/repos/'+REPO+'/contents/'+path,{...opt,headers:{Authorization:'Bearer '+tok(),Accept:'application/vnd.github+json',...(opt.headers||{})}});if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,140));return r.json()}
 const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
 const b64e=s=>{const b=new TextEncoder().encode(s);let x='';b.forEach(c=>x+=String.fromCharCode(c));return btoa(x)};
-function admLogin(msg){$('adm').innerHTML=`<section class="card pg"><h2>لوحة المشرف</h2><p>لوحة إدارة الدورات والمحاضرات والأسئلة. تُحفظ التعديلات مباشرة في مستودع الموقع على GitHub، وتظهر للطلاب بعد دقيقة أو دقيقتين.</p>
+function admLogin(msg){$('adm').innerHTML=`<section class="card pg"><h2>لوحة المشرف</h2><p>لوحة إدارة الدورات والاختبارات، وإعلانات الدورات في الرئيسية، ومواد المكتبة. تُحفظ التعديلات مباشرة في مستودع الموقع على GitHub، وتظهر للطلاب بعد دقيقة أو دقيقتين.</p>
  ${msg?`<p class="tz-warn">${esc(msg)}</p>`:''}<form id="adm-f" class="tz-form"><label class="f full"><span>مفتاح GitHub الخاص بك (Fine-grained token)</span><input id="adm-t" type="password" required autocomplete="off" dir="ltr" placeholder="github_pat_…"></label><div class="f"><button class="btn pri" type="submit">دخول</button></div></form>
  <details class="tz-more"><summary>كيف أحصل على المفتاح؟</summary><ol class="lst"><li>افتح github.com/settings/personal-access-tokens/new.</li><li>اختر Only select repositories، ثم مستودع <b dir="ltr">${REPO}</b>.</li><li>من Repository permissions اجعل Contents على Read and write.</li><li>اضغط Generate token وانسخه هنا.</li></ol><p class="sm">يبقى المفتاح في هذه النافذة فقط ويُمسح عند إغلاقها. لا ترسله لأحد.</p></details></section>`;
  $('adm-f').onsubmit=async e=>{e.preventDefault();try{sessionStorage.setItem(TKEY,$('adm-t').value.trim())}catch(_){}admin()}}
 async function admin(){if(!tok())return admLogin();$('adm').innerHTML='<div class="tz-load">جارٍ التحميل…</div>';
  try{const f=await gh(FILE);sha=f.sha;D=JSON.parse(b64d(f.content))}catch(e){try{sessionStorage.removeItem(TKEY)}catch(_){}return admLogin('تعذّر الدخول: تأكد من المفتاح وصلاحياته. ('+e.message+')')}
  admDraw()}
+let TAB='courses';
+const FIELDS={ann:[['title','عنوان الدورة'],['status','الحالة','sel',['التسجيل مفتوح','قريباً','اكتمل العدد','انتهت']],['level','الفئة المستهدفة'],['desc','الوصف','area'],['date','الموعد'],['platform','المنصة'],['fee','الرسوم'],['by','المقدّم'],['more','رابط إضافي (اختياري)'],['moreLabel','نص الرابط الإضافي']],
+ mat:[['title','العنوان'],['cat','القسم','sel',Object.keys(CATS)],['desc','وصف مختصر','area'],['url','الرابط أو الملف']]};
+const NEW={ann:()=>({title:'دورة جديدة',status:'التسجيل مفتوح',level:'',desc:'',date:'يُحدَّد عند اكتمال العدد',platform:'Google Meet',fee:'مجانية',by:'أ. أنس حسام عكيلة',more:'',moreLabel:''}),mat:()=>({title:'مادة جديدة',cat:'muallafat',desc:'',url:''})};
+function listEd(key,open){const L=D[key]=D[key]||[];return L.map((o,i)=>`<details class="adm-c" ${open==i?'open':''}><summary><b>${esc(o.title)}</b>${key=='mat'?` <small>${CATS[o.cat]||''}</small>`:` <small>${esc(o.status||'')}</small>`}</summary><div class="tz-form">
+ ${FIELDS[key].map(([k,lab,t,opts])=>`<label class="f${t=='area'||k=='url'?' full':''}"><span>${lab}</span>${t=='sel'?`<select data-g="${key}" data-i="${i}" data-k="${k}">${opts.map(v=>`<option value="${v}" ${o[k]==v?'selected':''}>${key=='mat'?CATS[v]:v}</option>`).join('')}</select>`:t=='area'?`<textarea data-g="${key}" data-i="${i}" data-k="${k}" rows="3">${esc(o[k])}</textarea>`:`<input data-g="${key}" data-i="${i}" data-k="${k}" value="${esc(o[k])}"${k=='url'||k=='more'?' dir="ltr"':''}>`}</label>`).join('')}
+ ${key=='mat'?`<label class="f full"><span>أو ارفع ملفاً (PDF أو صورة أو صوت، حتى ٢٥ ميغابايت)</span><input type="file" data-up="${i}"></label>`:''}</div>
+ <p>${i>0?`<button class="btn" type="button" data-mv="${key}-${i}-${i-1}">↑ تقديم</button> `:''}<button class="btn" type="button" data-rm="${key}-${i}">حذف</button></p></details>`).join('')+`<p><button class="btn" type="button" data-new="${key}">+ ${key=='ann'?'إعلان دورة':'مادة'}</button></p>`}
 function admDraw(open){
+ const tabs=[['courses','الدورات والاختبارات'],['ann','إعلانات الدورات'],['mat','المواد']];
  $('adm').innerHTML=`<section class="card pg"><div class="adm-top"><h2>لوحة المشرف</h2><span><button class="btn" id="adm-out" type="button">خروج</button></span></div>
+ <div class="adm-tabs">${tabs.map(([k,t])=>`<button type="button" class="btn${TAB==k?' pri':''}" data-tab="${k}">${t}</button>`).join('')}</div>
+ ${TAB!='courses'?`<p class="sm">${TAB=='ann'?'الإعلانات تظهر في الصفحة الرئيسية تحت «دورات تِبيان». زر التسجيل عبر واتساب يظهر فقط إذا كانت الحالة «التسجيل مفتوح».':'المواد تظهر في المكتبة داخل القسم الذي تختاره. ضع رابطاً (يوتيوب، Drive…) أو ارفع ملفاً.'}</p>${listEd(TAB,open)}`:`
  <div class="tz-form"><label class="f"><span>درجة النجاح (٪)</span><input id="adm-pass" type="number" min="1" max="100" value="${D.pass}"></label><label class="f"><span>عدد المحاولات لكل اختبار (٠ = غير محدود)</span><input id="adm-att" type="number" min="0" max="20" value="${D.attempts||0}"></label></div>
  ${D.courses.map((c,ci)=>`<details class="adm-c" ${open==ci?'open':''}><summary><b>${esc(c.title)}</b> <small>${an(c.lectures.length)} محاضرة</small></summary>
   <div class="tz-form"><label class="f"><span>اسم الدورة</span><input data-c="${ci}" data-k="title" value="${esc(c.title)}"></label><label class="f"><span>المقدّم</span><input data-c="${ci}" data-k="by" value="${esc(c.by)}"></label><label class="f full"><span>وصف مختصر</span><input data-c="${ci}" data-k="desc" value="${esc(c.desc)}"></label><label class="f full"><span>رابط قائمة التشغيل على يوتيوب</span><input data-c="${ci}" data-k="playlist" dir="ltr" value="https://www.youtube.com/playlist?list=${esc(c.playlist)}"></label></div>
@@ -105,10 +117,20 @@ function admDraw(open){
    ${(l.q||[]).map((q,qi)=>`<div class="adm-q"><input data-c="${ci}" data-l="${li}" data-q="${qi}" data-k="qt" value="${esc(q.t)}" placeholder="نص السؤال">${q.o.map((o,oi)=>`<label><input type="radio" name="a${ci}-${li}-${qi}" data-c="${ci}" data-l="${li}" data-q="${qi}" data-k="qa" value="${oi}" ${q.a==oi?'checked':''} title="الإجابة الصحيحة"><input data-c="${ci}" data-l="${li}" data-q="${qi}" data-o="${oi}" data-k="qo" value="${esc(o)}" placeholder="الخيار ${an(oi+1)}"></label>`).join('')}<button class="btn" type="button" data-del-q="${ci}-${li}-${qi}">حذف السؤال</button></div>`).join('')}
    <button class="btn" type="button" data-add-q="${ci}-${li}">+ سؤال</button></div>`).join('')}
   <p><button class="btn" type="button" data-add-l="${ci}">+ محاضرة</button> <button class="btn" type="button" data-del-c="${ci}">حذف الدورة</button></p></details>`).join('')}
- <p><button class="btn" type="button" id="adm-addc">+ دورة جديدة</button></p>
+ <p><button class="btn" type="button" id="adm-addc">+ دورة جديدة</button></p>`}
  <p class="adm-save"><button class="btn pri" type="button" id="adm-save">حفظ ونشر التعديلات</button> <span id="adm-msg" class="sm" aria-live="polite"></span></p>
- <p class="sm">ضع علامة الدائرة بجانب الخيار الصحيح في كل سؤال. السؤال بلا خيار صحيح لا يُحفظ.</p></section>`;
+ ${TAB=='courses'?'<p class="sm">ضع علامة الدائرة بجانب الخيار الصحيح في كل سؤال. السؤال بلا خيار صحيح لا يُحفظ.</p>':''}</section>`;
  const W=$('adm');
+ W.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{TAB=b.dataset.tab;admDraw()});
+ W.querySelectorAll('[data-g]').forEach(inp=>inp.addEventListener(inp.tagName=='SELECT'?'change':'input',()=>{D[inp.dataset.g][+inp.dataset.i][inp.dataset.k]=inp.value}));
+ W.querySelectorAll('[data-new]').forEach(b=>b.onclick=()=>{const k=b.dataset.new;D[k].push(NEW[k]());admDraw(D[k].length-1)});
+ W.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const [k,i]=b.dataset.rm.split('-');D[k].splice(+i,1);admDraw()});
+ W.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const [k,i,j]=b.dataset.mv.split('-');const L=D[k];[L[i],L[j]]=[L[j],L[i]];admDraw(+j)});
+ W.querySelectorAll('[data-up]').forEach(inp=>inp.onchange=async()=>{const f=inp.files[0];if(!f)return;const i=+inp.dataset.up,msg=$('adm-msg');if(f.size>25e6){msg.textContent='الملف أكبر من ٢٥ ميغابايت.';return}
+  msg.textContent='جارٍ رفع الملف…';try{const buf=new Uint8Array(await f.arrayBuffer());let x='';for(let k=0;k<buf.length;k+=32768)x+=String.fromCharCode.apply(null,buf.subarray(k,k+32768));
+  const ext=(f.name.match(/\.\w+$/)||[''])[0].toLowerCase();const path='files/'+Date.now().toString(36)+ext;
+  await gh(path,{method:'PUT',body:JSON.stringify({message:'رفع ملف: '+f.name,content:btoa(x)})});D.mat[i].url=path;admDraw(i);$('adm-msg').textContent='رُفع الملف. اضغط «حفظ ونشر» لإظهاره.'}catch(e){msg.textContent='تعذّر رفع الملف: '+e.message}});
+ if(TAB!='courses'){bindSave();bindOut();return}
  W.querySelectorAll('input[data-k]').forEach(inp=>inp.addEventListener('input',()=>{const c=D.courses[+inp.dataset.c],k=inp.dataset.k;if(k=='playlist'){const m=inp.value.match(/list=([\w-]+)/);c.playlist=m?m[1]:inp.value.trim()}else if(k=='ltitle')c.lectures[+inp.dataset.l].title=inp.value;else if(k=='qt')c.lectures[+inp.dataset.l].q[+inp.dataset.q].t=inp.value;else if(k=='qo')c.lectures[+inp.dataset.l].q[+inp.dataset.q].o[+inp.dataset.o]=inp.value;else if(k=='qa'){if(inp.checked)c.lectures[+inp.dataset.l].q[+inp.dataset.q].a=+inp.value}else c[k]=inp.value}));
  W.querySelectorAll('input[data-k=qa]').forEach(inp=>inp.addEventListener('change',()=>{D.courses[+inp.dataset.c].lectures[+inp.dataset.l].q[+inp.dataset.q].a=+inp.value}));
  $('adm-pass').oninput=e=>D.pass=Math.min(100,Math.max(1,+e.target.value||75));$('adm-att').oninput=e=>D.attempts=Math.max(0,+e.target.value||0);
@@ -119,10 +141,11 @@ function admDraw(open){
  act('[data-del-l]',(c,l)=>{if(D.courses[c].lectures.length>1){D.courses[c].lectures.splice(l,1);admDraw(c)}});
  act('[data-del-c]',c=>{D.courses.splice(c,1);admDraw()});
  $('adm-addc').onclick=()=>{D.courses.push({id:'c'+Date.now().toString(36),title:'دورة جديدة',by:'أ. أنس حسام عكيلة',desc:'',playlist:'',lectures:[{title:'المحاضرة 1',q:[]}]});admDraw(D.courses.length-1)};
- $('adm-out').onclick=()=>{try{sessionStorage.removeItem(TKEY)}catch(_){}admLogin()};
- $('adm-save').onclick=async()=>{const msg=$('adm-msg');const bad=[];D.courses.forEach(c=>c.lectures.forEach((l,li)=>(l.q||[]).forEach((q,qi)=>{if(!q.t.trim()||q.o.some(o=>!o.trim())||q.a<0)bad.push(`${c.title} · ${l.title} · السؤال ${qi+1}`)})));
+ bindSave();bindOut()}
+function bindOut(){$('adm-out').onclick=()=>{try{sessionStorage.removeItem(TKEY)}catch(_){}admLogin()}}
+function bindSave(){$('adm-save').onclick=async()=>{const msg=$('adm-msg');const bad=[];D.courses.forEach(c=>c.lectures.forEach((l,li)=>(l.q||[]).forEach((q,qi)=>{if(!q.t.trim()||q.o.some(o=>!o.trim())||q.a<0)bad.push(`${c.title} · ${l.title} · السؤال ${qi+1}`)})));
   if(bad.length){msg.textContent='أكمل هذه الأسئلة أولاً: '+bad.slice(0,3).join('، ');return}
-  msg.textContent='جارٍ الحفظ…';try{const r=await gh(FILE,{method:'PUT',body:JSON.stringify({message:'تحديث الأكاديمية من لوحة المشرف',content:b64e(JSON.stringify(D,null,1)),sha})});sha=r.content.sha;A=JSON.parse(JSON.stringify(D));msg.textContent='تم الحفظ. تظهر التعديلات للطلاب خلال دقيقة أو دقيقتين.'}catch(e){msg.textContent='تعذّر الحفظ: '+e.message}}
+  msg.textContent='جارٍ الحفظ…';try{const r=await gh(FILE,{method:'PUT',body:JSON.stringify({message:'تحديث الأكاديمية من لوحة المشرف',content:b64e(JSON.stringify(D,null,1)),sha})});sha=r.content.sha;A=JSON.parse(JSON.stringify(D));site();msg.textContent='تم الحفظ. تظهر التعديلات للطلاب خلال دقيقة أو دقيقتين.'}catch(e){msg.textContent='تعذّر الحفظ: '+e.message}}
 }
 /* ---------- التوجيه ---------- */
 async function route(h){
@@ -131,5 +154,14 @@ async function route(h){
  try{await load()}catch(e){root().innerHTML='<div class="tz-load">تعذّر تحميل الأكاديمية.</div>';return}
  let m;if((m=h.match(/^c-([\w]+)$/)))coursePage(m[1]);else if((m=h.match(/^l-([\w]+)-(\d+)$/)))lecture(m[1],+m[2]);else if((m=h.match(/^cert-([\w]+)$/)))certPage(m[1]);else if(h=='login')loginPage();else home();
 }
-window.ACADEMY={route};hdr();
+/* ---------- الإعلانات والمواد على الموقع ---------- */
+const WA='970597198376';
+function annHTML(a){const wa='https://wa.me/'+WA+'?text='+encodeURIComponent(`السلام عليكم، أرغب في التسجيل في دورة «${a.title}» بأكاديمية تِبيان.\nالاسم: \nالبلد: `);const open=(a.status||'').includes('مفتوح');
+ return `<article class="crs"><div class="cb"><span class="tag ${open?'ok':''}">${esc(a.status||'')}</span><h3>${esc(a.title)}</h3>${a.level?`<p class="lv">${esc(a.level)}</p>`:''}<p>${esc(a.desc||'')}</p>
+ <dl>${[['الموعد',a.date],['المنصة',a.platform],['الرسوم',a.fee],['المقدّم',a.by]].filter(x=>x[1]).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+ ${open?`<a class="btn pri" href="${wa}" target="_blank" rel="noopener">سجّل في الدورة عبر واتساب</a>`:''}${a.more?` <a class="btn" href="${esc(a.more)}"${/^https?:/.test(a.more)?' target="_blank" rel="noopener"':''}>${esc(a.moreLabel||'المزيد')}</a>`:''}</div></article>`}
+function matHTML(m){const u=m.url||'';const ext=/^https?:/.test(u);return `<li><a href="${esc(u)}"${ext||/\.pdf$/i.test(u)?' target="_blank" rel="noopener"':''}><b>${esc(m.title)}</b>${m.desc?`<span>${esc(m.desc)}</span>`:''}</a></li>`}
+function site(){const S=A;if(!S)return;const box=$('ann');if(box&&S.ann)box.innerHTML=S.ann.length?S.ann.map(annHTML).join(''):'<p class="sm">لا توجد دورات مفتوحة حالياً.</p>';
+ document.querySelectorAll('.mat[data-cat]').forEach(el=>{const L=(S.mat||[]).filter(m=>m.cat==el.dataset.cat);el.innerHTML=L.length?`<h3 class="ah3">${el.dataset.cat=='kutubi'?'مواد مضافة':'إضافات جديدة'}</h3><ul class="mat-l">${L.map(matHTML).join('')}</ul>`:''})}
+window.ACADEMY={route};hdr();load().then(site).catch(()=>{});
 })();

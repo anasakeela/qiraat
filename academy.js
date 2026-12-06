@@ -46,18 +46,39 @@ function coursePage(id){const c=course(id);if(!c){home();return}const p=prog(c);
  root().innerHTML=`<section class="card pg"><a class="tz-back" href="#academy">→ الأكاديمية</a><h2>${esc(c.title)}</h2><p>${esc(c.desc||'')}</p>${bar(p.pct)}<p class="sm">أنجزت ${an(p.done)} من ${an(p.n)} محاضرة${p.done?' · معدلك '+an(p.avg)+'٪':''}</p>
  <ol class="ac-lec">${c.lectures.map((l,i)=>{const r=rec(c.id,i),u=unlocked(c,i);const has=l.q&&l.q.length;return `<li class="${r&&r.passed?'ok':''}${u?'':' lk'}">${u?`<a href="#l-${c.id}-${i+1}">`:'<span>'}<b>${an(i+1)}</b><span>${esc(l.title)}</span><em>${r&&r.passed?'✓ '+an(r.best)+'٪':!u?'مقفلة':has?'لم تُختبر':'الاختبار قريباً'}</em>${u?'</a>':'</span>'}</li>`}).join('')}</ol>
  ${p.done==p.n&&p.n?`<div class="tz-good">أتممت الدورة بمعدل ${an(p.avg)}٪. ${p.avg>=A.pass?`<a href="#cert-${c.id}">استخرج شهادتك ←</a>`:'المعدل المطلوب للشهادة '+an(A.pass)+'٪، أعد اختبار بعض المحاضرات لرفع معدلك.'}</div>`:`<p class="sm">تُفتح كل محاضرة بعد النجاح في اختبار التي قبلها (${an(A.pass)}٪ فأكثر).</p>`}</section>`}
+const shuf=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const lst=(c,i)=>{const s=st();s[c]=s[c]||{l:{}};s[c].x=s[c].x||{};s[c].x[i]=s[c].x[i]||{w:0,ok:false,cnt:{}};return [s,s[c].x[i]]};
+function draw5(l,cnt){const per=Math.min(A.per||5,l.q.length);return shuf(l.q.map((q,k)=>k)).sort((a,b)=>(cnt[a]||0)-(cnt[b]||0)).slice(0,per).map(k=>{const q=l.q[k];const ord=shuf(q.o.map((o,j)=>j));return {k,t:q.t,o:ord.map(j=>q.o[j]),a:ord.indexOf(q.a),s:q.s}})}
+let YTP=null,YTT=null;
+function ytApi(){return new Promise((res,rej)=>{if(window.YT&&YT.Player)return res();const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev&&prev();res()};if(!document.getElementById('yt-api')){const sc=document.createElement('script');sc.id='yt-api';sc.src='https://www.youtube.com/iframe_api';sc.onerror=rej;document.head.appendChild(sc)}setTimeout(rej,9000)})}
 function lecture(id,n){const c=course(id);if(!c)return home();const i=n-1,l=c.lectures[i];if(!l)return coursePage(id);if(!unlocked(c,i))return coursePage(id);
- const r=rec(c.id,i),has=l.q&&l.q.length,lim=A.attempts||0,left=lim?lim-((r||{}).tries||0):Infinity;
+ clearInterval(YTT);const r=rec(c.id,i),has=l.q&&l.q.length,lim=A.attempts||0,left=lim?lim-((r||{}).tries||0):Infinity,need=A.watch||80;
+ const X=lst(c.id,i)[1];const seen=X.ok||need<=0||(r&&r.passed);
  root().innerHTML=`<section class="card pg"><a class="tz-back" href="#c-${c.id}">→ ${esc(c.title)}</a><h2>${esc(l.title)}</h2>
- <div class="vf ac-v"><iframe src="${embed(c,i)}" title="${esc(l.title)}" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+ <div class="vf ac-v"><iframe id="ac-yt" src="${embed(c,i)}&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" title="${esc(l.title)}" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
  <p class="sm"><a href="${watch(c,i)}" target="_blank" rel="noopener">افتح الدورة على يوتيوب</a> · المحاضرة رقم ${an(n)} في قائمة التشغيل.</p>
- <h3 class="ah3">اختبار المحاضرة</h3>
- ${!has?'<p class="sm">لم تُضف أسئلة هذه المحاضرة بعد.</p>':!user()?`<p>سجّل الدخول لتختبر نفسك وتُحفظ نتيجتك.</p>${loginForm()}`:left<=0&&!(r&&r.passed)?'<p class="tz-warn">انتهت محاولاتك لهذا الاختبار.</p>':`<form id="ac-q">${l.q.map((q,k)=>`<fieldset class="ac-qq"><legend>${an(k+1)}. ${esc(q.t)}</legend>${q.o.map((o,j)=>`<label><input type="radio" name="q${k}" value="${j}" required><span>${esc(o)}</span></label>`).join('')}</fieldset>`).join('')}
- <button class="btn pri" type="submit">تسليم الإجابات</button>${lim?` <span class="sm">المحاولات المتبقية: ${an(left)}</span>`:''}</form><div id="ac-r" aria-live="polite"></div>`}
+ <h3 class="ah3">اختبار المحاضرة</h3><div id="ac-qa"></div>
  ${r?`<p class="sm">أفضل نتيجة لك: ${an(r.best)}٪ · المحاولات: ${an(r.tries)}</p>`:''}</section>`;
- bindLogin('l-'+c.id+'-'+n);const f=$('ac-q');if(f)f.onsubmit=e=>{e.preventDefault();let ok=0;l.q.forEach((q,k)=>{const v=f.querySelector(`input[name=q${k}]:checked`);const fs=f.querySelectorAll('.ac-qq')[k];const good=v&&+v.value==q.a;if(good)ok++;fs.classList.add(good?'g':'b');fs.querySelectorAll('label')[q.a].classList.add('right');if(!good&&q.s!=null){const b=document.createElement('button');b.type='button';b.className='btn ac-rv';b.textContent='راجع الشرح عند الدقيقة '+fmt(q.s);b.onclick=()=>{const fr=document.querySelector('.ac-v iframe');if(fr){fr.src=embed(c,i)+'&start='+q.s+'&autoplay=1';fr.scrollIntoView({behavior:'smooth',block:'center'})}};fs.appendChild(b)}});
-  const score=Math.round(ok/l.q.length*100),pass=score>=A.pass;setRec(c.id,i,score,pass);f.querySelectorAll('input,button[type=submit]').forEach(x=>x.disabled=true);
-  const nx=c.lectures[i+1];$('ac-r').innerHTML=`<div class="${pass?'tz-good':'tz-warn'}">نتيجتك ${an(ok)} من ${an(l.q.length)} (${an(score)}٪). ${pass?(nx?`<a href="#l-${c.id}-${n+1}">انتقل إلى المحاضرة التالية ←</a>`:`<a href="#c-${c.id}">أتممت المحاضرات، عُد إلى صفحة الدورة ←</a>`):`تحتاج ${an(A.pass)}٪ للنجاح. <a href="#l-${c.id}-${n}" onclick="setTimeout(()=>ACADEMY.route('l-${c.id}-${n}'),0)">أعد المحاولة</a>`}</div>`}}
+ const qa=$('ac-qa');
+ const gate=()=>{if(!has){qa.innerHTML='<p class="sm">لم تُضف أسئلة هذه المحاضرة بعد.</p>';return}
+  if(!user()){qa.innerHTML=`<p>سجّل الدخول لتختبر نفسك وتُحفظ نتيجتك.</p>${loginForm()}`;bindLogin('l-'+c.id+'-'+n);return}
+  if(left<=0&&!(r&&r.passed)){qa.innerHTML='<p class="tz-warn">انتهت محاولاتك لهذا الاختبار.</p>';return}
+  const Y=lst(c.id,i)[1];if(Y.ok||need<=0||(r&&r.passed)){qa.innerHTML=`<p><button class="btn pri" type="button" id="ac-go">عرض الاختبار</button></p>`;$('ac-go').onclick=quiz;return}
+  qa.innerHTML=`<p>شاهد المحاضرة أولاً، ويظهر الاختبار بعد مشاهدة ${an(need)}٪ منها.</p><div id="ac-wb">${bar(0)}</div><p class="sm" id="ac-wt">لم تبدأ المشاهدة بعد.</p><p><button class="btn" type="button" disabled>عرض الاختبار</button></p>`};
+ const quiz=()=>{const [S0,Y]=lst(c.id,i);const Q=draw5(l,Y.cnt);
+  qa.innerHTML=`<form id="ac-q">${Q.map((q,k)=>`<fieldset class="ac-qq"><legend>${an(k+1)}. ${esc(q.t)}</legend>${q.o.map((o,j)=>`<label><input type="radio" name="q${k}" value="${j}" required><span>${esc(o)}</span></label>`).join('')}</fieldset>`).join('')}
+  <button class="btn pri" type="submit">تسليم الإجابات</button>${lim?` <span class="sm">المحاولات المتبقية: ${an(left)}</span>`:''}</form><div id="ac-r" aria-live="polite"></div>`;
+  const f=$('ac-q');f.onsubmit=e=>{e.preventDefault();let ok=0;Q.forEach((q,k)=>{const v=f.querySelector(`input[name=q${k}]:checked`);const fs=f.querySelectorAll('.ac-qq')[k];const good=v&&+v.value==q.a;if(good)ok++;fs.classList.add(good?'g':'b');fs.querySelectorAll('label')[q.a].classList.add('right');if(!good&&q.s!=null){const b=document.createElement('button');b.type='button';b.className='btn ac-rv';b.textContent='راجع الشرح عند الدقيقة '+fmt(q.s);b.onclick=()=>{const fr=$('ac-yt');if(fr){fr.src=embed(c,i)+'&start='+q.s+'&autoplay=1';fr.scrollIntoView({behavior:'smooth',block:'center'})}};fs.appendChild(b)}});
+   const score=Math.round(ok/Q.length*100),pass=score>=A.pass;setRec(c.id,i,score,pass);{const [S,Z]=lst(c.id,i);Q.forEach(q=>Z.cnt[q.k]=(Z.cnt[q.k]||0)+1);save(S)}
+   f.querySelectorAll('input,button[type=submit]').forEach(x=>x.disabled=true);
+   const nx=c.lectures[i+1];$('ac-r').innerHTML=`<div class="${pass?'tz-good':'tz-warn'}">نتيجتك ${an(ok)} من ${an(Q.length)} (${an(score)}٪). ${pass?(nx?`<a href="#l-${c.id}-${n+1}">انتقل إلى المحاضرة التالية ←</a>`:`<a href="#c-${c.id}">أتممت المحاضرات، عُد إلى صفحة الدورة ←</a>`):`تحتاج ${an(A.pass)}٪ للنجاح. راجع المحاضرة ثم <a href="#l-${c.id}-${n}" onclick="setTimeout(()=>ACADEMY.route('l-${c.id}-${n}'),0)">أعد الاختبار بأسئلة أخرى</a>`}</div>`}};
+ gate();
+ if(seen||!has)return;
+ ytApi().then(()=>{YTP=new YT.Player('ac-yt',{events:{onReady:()=>{YTT=setInterval(()=>{if(!$('ac-yt')){clearInterval(YTT);return}
+   let d=0;try{if(YTP.getPlayerState()!=1)return;d=YTP.getDuration()}catch(e){return}if(!d)return;
+   const [S,Z]=lst(c.id,i);Z.w=(Z.w||0)+1;const p=Math.min(100,Math.round(Z.w/d*100));if(p>=need)Z.ok=true;save(S);
+   const wb=$('ac-wb');if(wb){wb.innerHTML=bar(p);$('ac-wt').textContent='شاهدت '+an(p)+'٪ من المحاضرة.'}if(Z.ok){clearInterval(YTT);gate()}},1000)}}})})
+ .catch(()=>{const wt=$('ac-wt');if(!wt)return;wt.innerHTML='تعذّر قياس المشاهدة في هذا المتصفح. <label><input type="checkbox" id="ac-ack"> شاهدتُ المحاضرة كاملة</label>';$('ac-ack').onchange=e=>{if(e.target.checked){const [S,Z]=lst(c.id,i);Z.ok=true;save(S);gate()}}})}
 /* ---------- الشهادة ---------- */
 function serial(cid,name,date){let h=2166136261;for(const ch of cid+'|'+name+'|'+date){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return 'TB-'+date.replace(/-/g,'')+'-'+h.toString(36).toUpperCase().padStart(7,'0').slice(-7)}
 function certPage(id){const c=course(id);if(!c)return home();const p=prog(c);if(!(p.done==p.n&&p.n&&p.avg>=A.pass))return coursePage(id);
@@ -111,7 +132,7 @@ function admDraw(open){
  $('adm').innerHTML=`<section class="card pg"><div class="adm-top"><h2>لوحة المشرف</h2><span><button class="btn" id="adm-out" type="button">خروج</button></span></div>
  <div class="adm-tabs">${tabs.map(([k,t])=>`<button type="button" class="btn${TAB==k?' pri':''}" data-tab="${k}">${t}</button>`).join('')}</div>
  ${TAB!='courses'?`<p class="sm">${TAB=='ann'?'الإعلانات تظهر في الصفحة الرئيسية تحت «دورات تِبيان». زر التسجيل عبر واتساب يظهر فقط إذا كانت الحالة «التسجيل مفتوح».':'المواد تظهر في المكتبة داخل القسم الذي تختاره. ضع رابطاً (يوتيوب، Drive…) أو ارفع ملفاً.'}</p>${listEd(TAB,open)}`:`
- <div class="tz-form"><label class="f"><span>درجة النجاح (٪)</span><input id="adm-pass" type="number" min="1" max="100" value="${D.pass}"></label><label class="f"><span>عدد المحاولات لكل اختبار (٠ = غير محدود)</span><input id="adm-att" type="number" min="0" max="20" value="${D.attempts||0}"></label></div>
+ <div class="tz-form"><label class="f"><span>درجة النجاح (٪)</span><input id="adm-pass" type="number" min="1" max="100" value="${D.pass}"></label><label class="f"><span>عدد المحاولات لكل اختبار (٠ = غير محدود)</span><input id="adm-att" type="number" min="0" max="20" value="${D.attempts||0}"></label><label class="f"><span>عدد الأسئلة في كل اختبار</span><input id="adm-per" type="number" min="1" max="20" value="${D.per||5}"></label><label class="f"><span>نسبة المشاهدة قبل الاختبار (٪)</span><input id="adm-watch" type="number" min="0" max="100" value="${D.watch??80}"></label></div>
  ${D.courses.map((c,ci)=>`<details class="adm-c" ${open==ci?'open':''}><summary><b>${esc(c.title)}</b> <small>${an(c.lectures.length)} محاضرة</small></summary>
   <div class="tz-form"><label class="f"><span>اسم الدورة</span><input data-c="${ci}" data-k="title" value="${esc(c.title)}"></label><label class="f"><span>المقدّم</span><input data-c="${ci}" data-k="by" value="${esc(c.by)}"></label><label class="f full"><span>وصف مختصر</span><input data-c="${ci}" data-k="desc" value="${esc(c.desc)}"></label><label class="f full"><span>رابط قائمة التشغيل على يوتيوب</span><input data-c="${ci}" data-k="playlist" dir="ltr" value="https://www.youtube.com/playlist?list=${esc(c.playlist)}"></label></div>
   ${c.lectures.map((l,li)=>`<div class="adm-l"><div class="adm-lh"><b>${an(li+1)}</b><input data-c="${ci}" data-l="${li}" data-k="ltitle" value="${esc(l.title)}" aria-label="عنوان المحاضرة"><button class="btn" type="button" data-del-l="${ci}-${li}">حذف</button></div>
@@ -120,7 +141,7 @@ function admDraw(open){
   <p><button class="btn" type="button" data-add-l="${ci}">+ محاضرة</button> <button class="btn" type="button" data-del-c="${ci}">حذف الدورة</button></p></details>`).join('')}
  <p><button class="btn" type="button" id="adm-addc">+ دورة جديدة</button></p>`}
  <p class="adm-save"><button class="btn pri" type="button" id="adm-save">حفظ ونشر التعديلات</button> <span id="adm-msg" class="sm" aria-live="polite"></span></p>
- ${TAB=='courses'?'<p class="sm">ضع علامة الدائرة بجانب الخيار الصحيح في كل سؤال. السؤال بلا خيار صحيح لا يُحفظ.</p>':''}</section>`;
+ ${TAB=='courses'?'<p class="sm">ضع علامة الدائرة بجانب الخيار الصحيح في كل سؤال. السؤال بلا خيار صحيح لا يُحفظ. أضف لكل محاضرة أسئلة أكثر من عدد أسئلة الاختبار (مثلاً ١٠ أو ١٥)، فيأخذ كل اختبار منها أسئلة مختلفة عن المحاولة السابقة.</p>':''}</section>`;
  const W=$('adm');
  W.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{TAB=b.dataset.tab;admDraw()});
  W.querySelectorAll('[data-g]').forEach(inp=>inp.addEventListener(inp.tagName=='SELECT'?'change':'input',()=>{D[inp.dataset.g][+inp.dataset.i][inp.dataset.k]=inp.value}));
@@ -134,7 +155,7 @@ function admDraw(open){
  if(TAB!='courses'){bindSave();bindOut();return}
  W.querySelectorAll('input[data-k]').forEach(inp=>inp.addEventListener('input',()=>{const c=D.courses[+inp.dataset.c],k=inp.dataset.k;if(k=='playlist'){const m=inp.value.match(/list=([\w-]+)/);c.playlist=m?m[1]:inp.value.trim()}else if(k=='ltitle')c.lectures[+inp.dataset.l].title=inp.value;else if(k=='qt')c.lectures[+inp.dataset.l].q[+inp.dataset.q].t=inp.value;else if(k=='qo')c.lectures[+inp.dataset.l].q[+inp.dataset.q].o[+inp.dataset.o]=inp.value;else if(k=='qa'){if(inp.checked)c.lectures[+inp.dataset.l].q[+inp.dataset.q].a=+inp.value}else c[k]=inp.value}));
  W.querySelectorAll('input[data-k=qa]').forEach(inp=>inp.addEventListener('change',()=>{D.courses[+inp.dataset.c].lectures[+inp.dataset.l].q[+inp.dataset.q].a=+inp.value}));
- $('adm-pass').oninput=e=>D.pass=Math.min(100,Math.max(1,+e.target.value||75));$('adm-att').oninput=e=>D.attempts=Math.max(0,+e.target.value||0);
+ $('adm-pass').oninput=e=>D.pass=Math.min(100,Math.max(1,+e.target.value||75));$('adm-att').oninput=e=>D.attempts=Math.max(0,+e.target.value||0);$('adm-per').oninput=e=>D.per=Math.max(1,+e.target.value||5);$('adm-watch').oninput=e=>D.watch=Math.min(100,Math.max(0,+e.target.value||0));
  const act=(sel,fn)=>W.querySelectorAll(sel).forEach(b=>b.onclick=()=>{const v=b.getAttribute(sel.slice(1,-1)).split('-').map(Number);fn(...v)});
  act('[data-add-q]',(c,l)=>{const L=D.courses[c].lectures[l];L.q=L.q||[];L.q.push({t:'',o:['','','',''],a:-1});admDraw(c)});
  act('[data-del-q]',(c,l,q)=>{D.courses[c].lectures[l].q.splice(q,1);admDraw(c)});

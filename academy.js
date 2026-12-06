@@ -9,7 +9,11 @@ const REPO='anasakeela/qiraat',FILE='academy.json';
 let A=null;
 async function load(force){if(!A||force){const r=await fetch(FILE+'?t='+Date.now());A=await r.json()}return A}
 /* ---------- تقدم الطالب ---------- */
-const KEY='tibyan-academy';
+const UK='tibyan-user';
+const user=()=>{try{return JSON.parse(localStorage.getItem(UK)||'null')}catch(e){return null}};
+const KEY0='tibyan-academy';let KEY=KEY0;
+function useKey(){const u=user();KEY=u?KEY0+':'+u.phone:KEY0}
+useKey();
 const st=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}};
 const save=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
 const rec=(c,i)=>((st()[c]||{}).l||{})[i]||null; // {best,tries,passed}
@@ -22,6 +26,15 @@ const watch=(c,i)=>`https://www.youtube.com/playlist?list=${encodeURIComponent(c
 const root=()=>$('ac');
 const bar=p=>`<div class="pbar" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><span style="width:${p}%"></span></div>`;
 /* ---------- الواجهة ---------- */
+const fmt=t=>{t=+t||0;const m=Math.floor(t/60),x=t%60;return an(String(m).padStart(2,'0')+':'+String(x).padStart(2,'0'))};
+function hdr(){const a=document.querySelector('nav a[data-v=login]');if(!a)return;const u=user();a.textContent=u?u.name.split(' ')[0]:'تسجيل الدخول';a.title=u?'حسابك في الأكاديمية':'تسجيل الدخول إلى الأكاديمية'}
+function loginForm(back){return `<form id="ac-login" class="tz-form ac-login"><label class="f"><span>الاسم الكامل (كما يُكتب على الشهادة)</span><input id="lg-name" required minlength="5" maxlength="60" autocomplete="name"></label><label class="f"><span>رقم الجوال أو واتساب</span><input id="lg-phone" required inputmode="tel" pattern="[0-9+ ]{7,16}" autocomplete="tel" dir="ltr"></label><div class="f" style="align-self:end"><button class="btn pri" type="submit">دخول</button></div></form>`}
+function bindLogin(back){const f=$('ac-login');if(!f)return;f.onsubmit=e=>{e.preventDefault();const name=$('lg-name').value.trim().replace(/\s+/g,' ');const phone=$('lg-phone').value.replace(/[^0-9+]/g,'');if(phone.replace(/\D/g,'').length<7){$('lg-phone').setCustomValidity('أدخل رقماً صحيحاً');f.reportValidity();return}
+ const old=localStorage.getItem(KEY0),nk=KEY0+':'+phone;try{localStorage.setItem(UK,JSON.stringify({name,phone}));if(old&&!localStorage.getItem(nk)){localStorage.setItem(nk,old);localStorage.removeItem(KEY0)}}catch(e){}
+ useKey();hdr();location.hash=back||'academy';ACADEMY.route(back||'academy')}}
+function loginPage(){const u=user();
+ root().innerHTML=`<section class="card pg ac-lgp"><h2>${u?'حسابك في الأكاديمية':'تسجيل الدخول'}</h2>${u?`<p>مرحباً <b>${esc(u.name)}</b> · <span dir="ltr">${esc(u.phone)}</span></p><p><a class="btn pri" href="#academy">الدورات</a> <button class="btn" type="button" id="lg-out">تسجيل الخروج</button></p>`:`<p>أدخل اسمك ورقم جوالك لتبدأ الدورات وتُحفظ نتائجك باسمك، ويُكتب اسمك على الشهادة.</p>${loginForm()}`}<p class="sm">يُحفظ الحساب والتقدّم على هذا الجهاز. إذا سجّلت الدخول من جهاز آخر تبدأ من جديد هناك.</p></section>`;
+ bindLogin();const o=$('lg-out');if(o)o.onclick=()=>{try{localStorage.removeItem(UK)}catch(e){}useKey();hdr();loginPage()}}
 function home(){
  root().innerHTML=`<section class="card ac-hero"><span class="tag ok">مجانية · عن بُعد</span><h2>أكاديمية <b>تِبيان</b></h2><p>شاهد المحاضرات المسجلة، واجتز اختبار كل محاضرة، واحصل على شهادة إتمام الدورة عند نجاحك.</p></section>
  <div class="ac-svc">${[['المحاضرات','دروس مرئية مرتبة بالترتيب، تشاهدها في أي وقت.','M8 5v14l11-7z'],['الاختبارات','خمسة أسئلة بعد كل محاضرة، وتنتقل إلى التالية عند نجاحك.','M5 12l4 4 10-10'],['الشهادة','شهادة إتمام تصدر تلقائياً إذا بلغ معدلك '+an(A.pass)+'٪ فأكثر.','M6 3h12v8a6 6 0 0 1-12 0zM9 21h6M12 17v4']].map(([t,d,ic])=>`<div class="card ac-s"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="${ic}"/></svg></span><b>${t}</b><span>${d}</span></div>`).join('')}</div>
@@ -37,18 +50,18 @@ function lecture(id,n){const c=course(id);if(!c)return home();const i=n-1,l=c.le
  <div class="vf ac-v"><iframe src="${embed(c,i)}" title="${esc(l.title)}" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
  <p class="sm"><a href="${watch(c,i)}" target="_blank" rel="noopener">افتح الدورة على يوتيوب</a> · المحاضرة رقم ${an(n)} في قائمة التشغيل.</p>
  <h3 class="ah3">اختبار المحاضرة</h3>
- ${!has?'<p class="sm">لم تُضف أسئلة هذه المحاضرة بعد.</p>':left<=0&&!(r&&r.passed)?'<p class="tz-warn">انتهت محاولاتك لهذا الاختبار.</p>':`<form id="ac-q">${l.q.map((q,k)=>`<fieldset class="ac-qq"><legend>${an(k+1)}. ${esc(q.t)}</legend>${q.o.map((o,j)=>`<label><input type="radio" name="q${k}" value="${j}" required><span>${esc(o)}</span></label>`).join('')}</fieldset>`).join('')}
+ ${!has?'<p class="sm">لم تُضف أسئلة هذه المحاضرة بعد.</p>':!user()?`<p>سجّل الدخول لتختبر نفسك وتُحفظ نتيجتك.</p>${loginForm()}`:left<=0&&!(r&&r.passed)?'<p class="tz-warn">انتهت محاولاتك لهذا الاختبار.</p>':`<form id="ac-q">${l.q.map((q,k)=>`<fieldset class="ac-qq"><legend>${an(k+1)}. ${esc(q.t)}</legend>${q.o.map((o,j)=>`<label><input type="radio" name="q${k}" value="${j}" required><span>${esc(o)}</span></label>`).join('')}</fieldset>`).join('')}
  <button class="btn pri" type="submit">تسليم الإجابات</button>${lim?` <span class="sm">المحاولات المتبقية: ${an(left)}</span>`:''}</form><div id="ac-r" aria-live="polite"></div>`}
  ${r?`<p class="sm">أفضل نتيجة لك: ${an(r.best)}٪ · المحاولات: ${an(r.tries)}</p>`:''}</section>`;
- const f=$('ac-q');if(f)f.onsubmit=e=>{e.preventDefault();let ok=0;l.q.forEach((q,k)=>{const v=f.querySelector(`input[name=q${k}]:checked`);const fs=f.querySelectorAll('.ac-qq')[k];const good=v&&+v.value==q.a;if(good)ok++;fs.classList.add(good?'g':'b');fs.querySelectorAll('label')[q.a].classList.add('right')});
-  const score=Math.round(ok/l.q.length*100),pass=score>=A.pass;setRec(c.id,i,score,pass);f.querySelectorAll('input,button').forEach(x=>x.disabled=true);
+ bindLogin('l-'+c.id+'-'+n);const f=$('ac-q');if(f)f.onsubmit=e=>{e.preventDefault();let ok=0;l.q.forEach((q,k)=>{const v=f.querySelector(`input[name=q${k}]:checked`);const fs=f.querySelectorAll('.ac-qq')[k];const good=v&&+v.value==q.a;if(good)ok++;fs.classList.add(good?'g':'b');fs.querySelectorAll('label')[q.a].classList.add('right');if(!good&&q.s!=null){const b=document.createElement('button');b.type='button';b.className='btn ac-rv';b.textContent='راجع الشرح عند الدقيقة '+fmt(q.s);b.onclick=()=>{const fr=document.querySelector('.ac-v iframe');if(fr){fr.src=embed(c,i)+'&start='+q.s+'&autoplay=1';fr.scrollIntoView({behavior:'smooth',block:'center'})}};fs.appendChild(b)}});
+  const score=Math.round(ok/l.q.length*100),pass=score>=A.pass;setRec(c.id,i,score,pass);f.querySelectorAll('input,button[type=submit]').forEach(x=>x.disabled=true);
   const nx=c.lectures[i+1];$('ac-r').innerHTML=`<div class="${pass?'tz-good':'tz-warn'}">نتيجتك ${an(ok)} من ${an(l.q.length)} (${an(score)}٪). ${pass?(nx?`<a href="#l-${c.id}-${n+1}">انتقل إلى المحاضرة التالية ←</a>`:`<a href="#c-${c.id}">أتممت المحاضرات، عُد إلى صفحة الدورة ←</a>`):`تحتاج ${an(A.pass)}٪ للنجاح. <a href="#l-${c.id}-${n}" onclick="setTimeout(()=>ACADEMY.route('l-${c.id}-${n}'),0)">أعد المحاولة</a>`}</div>`}}
 /* ---------- الشهادة ---------- */
 function serial(cid,name,date){let h=2166136261;for(const ch of cid+'|'+name+'|'+date){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return 'TB-'+date.replace(/-/g,'')+'-'+h.toString(36).toUpperCase().padStart(7,'0').slice(-7)}
 function certPage(id){const c=course(id);if(!c)return home();const p=prog(c);if(!(p.done==p.n&&p.n&&p.avg>=A.pass))return coursePage(id);
  const s=st();const saved=(s[c.id]||{}).cert;
  root().innerHTML=`<section class="card pg"><a class="tz-back" href="#c-${c.id}">→ ${esc(c.title)}</a><h2>شهادة إتمام الدورة</h2>
- ${saved?'':`<p>اكتب اسمك كما تريده على الشهادة. لا يمكن تغييره بعد الإصدار.</p><form id="ac-n" class="tz-form"><label class="f"><span>الاسم الكامل</span><input id="ac-name" required minlength="5" maxlength="60" autocomplete="name"></label><div class="f" style="align-self:end"><button class="btn pri" type="submit">إصدار الشهادة</button></div></form>`}
+ ${saved?'':`<p>اكتب اسمك كما تريده على الشهادة. لا يمكن تغييره بعد الإصدار.</p><form id="ac-n" class="tz-form"><label class="f"><span>الاسم الكامل</span><input id="ac-name" value="${esc((user()||{}).name||'')}" required minlength="5" maxlength="60" autocomplete="name"></label><div class="f" style="align-self:end"><button class="btn pri" type="submit">إصدار الشهادة</button></div></form>`}
  <div id="ac-cert"></div></section>`;
  const show=cert=>{const cv=draw(c,cert);const url=cv.toDataURL('image/png');$('ac-cert').innerHTML=`<img class="ac-img" src="${url}" alt="شهادة إتمام دورة ${esc(c.title)} باسم ${esc(cert.name)}"><p><a class="btn pri" href="${url}" download="شهادة-${c.id}.png">تنزيل الشهادة (صورة)</a> <button class="btn" type="button" id="ac-pr">طباعة أو حفظ PDF</button></p><p class="sm">الرقم التسلسلي: <b dir="ltr">${cert.serial}</b></p>`;$('ac-pr').onclick=()=>{const w=$('ac-cert');document.body.classList.add('ac-printing');try{window.print()}catch(e){}setTimeout(()=>document.body.classList.remove('ac-printing'),600)}};
  if(saved)show(saved);
@@ -116,7 +129,7 @@ async function route(h){
  if(h=='admin'){admin();return}
  root().innerHTML='<div class="tz-load">جارٍ التحميل…</div>';
  try{await load()}catch(e){root().innerHTML='<div class="tz-load">تعذّر تحميل الأكاديمية.</div>';return}
- let m;if((m=h.match(/^c-([\w]+)$/)))coursePage(m[1]);else if((m=h.match(/^l-([\w]+)-(\d+)$/)))lecture(m[1],+m[2]);else if((m=h.match(/^cert-([\w]+)$/)))certPage(m[1]);else home();
+ let m;if((m=h.match(/^c-([\w]+)$/)))coursePage(m[1]);else if((m=h.match(/^l-([\w]+)-(\d+)$/)))lecture(m[1],+m[2]);else if((m=h.match(/^cert-([\w]+)$/)))certPage(m[1]);else if(h=='login')loginPage();else home();
 }
-window.ACADEMY={route};
+window.ACADEMY={route};hdr();
 })();

@@ -140,6 +140,26 @@ a.btn{text-decoration:none}
 a.bk{text-decoration:none}
 @media(min-width:1000px){main .secs{grid-template-columns:repeat(4,1fr)}}
 .hx-h2{inset-inline:7%}.hx-h2 p{font-size:clamp(19px,2.1vw,23px)}
+.tl .tz-form{margin:14px 0}.tl-cov{margin-top:14px}
+.tl-res{list-style:none;padding:0;margin:10px 0;display:grid;gap:10px}.tl-res li{display:flex;gap:14px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:18px;padding:12px 16px;background:#fff}
+.qt{font:400 22px/2 'Amiri Quran','Amiri',serif;margin:4px 0;color:#10243d}
+.tl-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:12px 0}.tl-box{border:1px solid var(--line);border-radius:18px;padding:14px 18px;background:#fdfcf8}.tl-box h3{font:600 16px Alexandria,sans-serif;color:var(--p);margin-bottom:6px}
+.tl-t td a{color:var(--p);white-space:nowrap}
+.tm-g{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.tm-c{border:1px solid var(--line);border-radius:18px;padding:14px 18px;background:#fff}.tm-c h3{font:600 16px Alexandria,sans-serif;color:var(--gold)}
+.tm-c mark{background:#f6e7b9;border-radius:6px;padding:0 4px;color:inherit}
+@media(max-width:700px){.tm-g{grid-template-columns:1fr}}
+.tj{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:12px 0}.tj>div{border:1px solid var(--line);border-radius:18px;padding:12px 16px;background:#fff}.tj dt{font:600 16px Alexandria,sans-serif;color:var(--p)}.tj dd{margin:4px 0 0;color:var(--ink2);font-size:14.5px}
+.tr-k{display:flex;gap:8px;margin:10px 0}.tr-k span{padding:4px 12px;border-radius:999px;font-size:13px}
+.tree,.tree ul{list-style:none;margin:0;padding:0}.tree{display:grid;gap:14px;margin-top:10px}
+.tr-q{border:1px solid var(--line);border-radius:22px;padding:14px;background:#fff}
+.tr-q>ul{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;position:relative}
+.tr-q>ul>li{border-inline-start:2px solid #e9d8a6;padding-inline-start:12px}
+.tr-q>ul>li>ul{margin-top:6px}
+.tr-n{display:flex;align-items:center;gap:10px}.tr-n span{width:30px;height:30px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;font-size:13px}.tr-n b{font:600 17px Alexandria,sans-serif;color:#10243d}.tr-n small{color:var(--gold);margin-inline-start:auto}
+span.tr-n{background:var(--p);color:#fff}.tr-r{display:inline-block;background:var(--p2);color:var(--p);border-radius:999px;padding:3px 14px}.tr-t{display:inline-block;background:var(--goldS);color:#8a6a1f;border-radius:999px;padding:3px 14px;font-size:14px}
+.tg-doc{border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;background:#fff}.tg-h{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:2px solid var(--gold);padding-bottom:8px;margin-bottom:10px}.tg-h b{font:600 18px Alexandria,sans-serif;color:var(--p)}
+@media print{body.tg-printing *{visibility:hidden}body.tg-printing #tg-doc,body.tg-printing #tg-doc *{visibility:visible}body.tg-printing #tg-doc{position:absolute;inset:0 0 auto 0;border:0}}
+.tl .tz-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end}.tl .tz-form .full{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -460,10 +480,11 @@ tbody tr.g td{border-top:2px solid #dfe4eb}
 .mtext a{color:var(--gold);text-decoration:none;font-size:.85em;padding:0 2px}.mtext a:hover{color:var(--p)}
 .load{color:var(--mut);text-align:center;padding:30px}
 </style>
+<section class="view" data-view="adawat"><div id="tl"></div></section>
 <section class="view" data-view="uloom"><div class="card pg">
 <h2>علوم القراءات</h2>
 <p>أبواب العلم القرائي مرتبةً: من التعريف بالقراءات العشر ورواتها، إلى الأصول والفرش والتحريرات.</p>
-<div class="secs" style="margin-top:14px"><a class="sec" href="#ashr"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5-6.5 4.5 2-7.5L2 9h7z"/></svg></span><span class="sb2"><b>القراءات العشر</b><span>تعريف بالقراءات العشر وأئمتها، والفرق بين العشر الصغرى والكبرى.</span></span></a><a class="sec" href="#qurra"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M6 19a2 2 0 1 0 0-.01M18 7a2 2 0 1 0 0-.01M6 17V9a4 4 0 0 1 4-4h6M18 9v6a4 4 0 0 1-4 4H8"/></svg></span><span class="sb2"><b>الروايات والطرق</b><span>القرّاء السبعة ورواتهم الأربعة عشر وطرقهم في الشاطبية.</span></span></a><a class="sec" href="#istilahat"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><span class="sb2"><b>أصول القراءات</b><span>مراتب المد لكل راوٍ، وأبواب الأصول التي تُبنى عليها الجداول.</span></span></a><a class="sec" href="#qiraat"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM9 8h7M9 11.5h5"/></svg></span><span class="sb2"><b>فرش الحروف</b><span>أداة وجوه القراءات السبع: خلاف القرّاء في الأصول والفرش عند كل آية.</span></span></a><a class="sec" href="#awjuh"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></span><span class="sb2"><b>التحريرات</b><span>الأوجه المقدَّمة في الأداء لكل راوٍ عند تعدد الأوجه.</span></span></a><a class="sec" href="#istilahat"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5"/></svg></span><span class="sb2"><b>الموسوعة القرائية</b><span>المصطلحات والرموز والجداول المستعملة في المنصة.</span></span></a></div>
+<div class="secs" style="margin-top:14px"><a class="sec" href="#adawat"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><span class="sb2"><b>أدوات تِبيان القرائية</b><span>الباحث القرائي، وموسوعة الأصول، وفرش الحروف، والمقارن بين الروايات، والمعجم، وشجرة القرّاء، ومولّد الجداول.</span></span></a><a class="sec" href="#ashr"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5-6.5 4.5 2-7.5L2 9h7z"/></svg></span><span class="sb2"><b>القراءات العشر</b><span>تعريف بالقراءات العشر وأئمتها، والفرق بين العشر الصغرى والكبرى.</span></span></a><a class="sec" href="#qurra"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M6 19a2 2 0 1 0 0-.01M18 7a2 2 0 1 0 0-.01M6 17V9a4 4 0 0 1 4-4h6M18 9v6a4 4 0 0 1-4 4H8"/></svg></span><span class="sb2"><b>الروايات والطرق</b><span>القرّاء السبعة ورواتهم الأربعة عشر وطرقهم في الشاطبية.</span></span></a><a class="sec" href="#istilahat"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><span class="sb2"><b>أصول القراءات</b><span>مراتب المد لكل راوٍ، وأبواب الأصول التي تُبنى عليها الجداول.</span></span></a><a class="sec" href="#qiraat"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM9 8h7M9 11.5h5"/></svg></span><span class="sb2"><b>فرش الحروف</b><span>أداة وجوه القراءات السبع: خلاف القرّاء في الأصول والفرش عند كل آية.</span></span></a><a class="sec" href="#awjuh"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></span><span class="sb2"><b>التحريرات</b><span>الأوجه المقدَّمة في الأداء لكل راوٍ عند تعدد الأوجه.</span></span></a><a class="sec" href="#istilahat"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5"/></svg></span><span class="sb2"><b>الموسوعة القرائية</b><span>المصطلحات والرموز والجداول المستعملة في المنصة.</span></span></a></div>
 </div></section>
 <section class="view" data-view="ashr"><div class="card pg">
 <h2>القراءات العشر</h2>
@@ -540,7 +561,7 @@ footer a{color:var(--p);text-decoration:none}footer a:hover{text-decoration:unde
 <div class="ft-g">
 <div class="ft-a"><div class="ft-l"><img src="icon-192.png" alt="" width="46" height="46"><div><b>تِبيان</b><small>منصة القراءات القرآنية</small></div></div><p>العلم القرائي والتأصيل والتعليم: علوم القراءات، ومكتبة قرآنية، وأكاديمية مجانية عن بُعد. غزة، فلسطين.</p>
 <div class="ft-s"><a href="https://wa.me/970597198376" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19.2z"/></svg></a><a href="https://www.facebook.com/ANAS.AKEELA" target="_blank" rel="noopener" aria-label="فيسبوك"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a><a href="#videos" aria-label="الشروحات المرئية"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></a></div></div>
-<div><h4>روابط سريعة</h4><a href="#home">الرئيسية</a><a href="#uloom">علوم القراءات</a><a href="#kutubi">المكتبة</a><a href="#about">عن تبيان</a></div>
+<div><h4>روابط سريعة</h4><a href="#home">الرئيسية</a><a href="#uloom">علوم القراءات</a><a href="#adawat">الأدوات القرائية</a><a href="#kutubi">المكتبة</a><a href="#about">عن تبيان</a></div>
 <div><h4>الأكاديمية</h4><a href="#academy">الدورات</a><a href="#login">تسجيل الدخول</a><a href="#join">الانضمام إلى الحلقات</a><a href="#admin">لوحة الإدارة</a></div>
 <div><h4>التواصل</h4><span>غزة · فلسطين</span><a href="https://wa.me/970597198376" target="_blank" rel="noopener" dir="ltr">+970 597 198 376</a><a href="https://www.facebook.com/ANAS.AKEELA" target="_blank" rel="noopener">فيسبوك: أنس حسام عكيلة</a></div>
 </div>
@@ -628,14 +649,15 @@ async function drawM(){const q=await loadQ();if(!q)return;$('m-s').value=ms;$('m
  b.innerHTML=`<p class="mhead">سورة ${SN[ms-1]}</p>`+(ms!=1&&ms!=9?'<p class="bsm">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>':'')+'<p class="mtext">'+vs.map((v,i)=>`${v.replace(/[&<>]/g,'')} <a href="#s${ms}-a${i+1}" title="أوجه القراءة">﴿${an(i+1)}﴾</a>`).join(' ')+'</p>'}
 $('m-s').addEventListener('change',e=>{ms=+e.target.value;drawM()});
 $('m-prev').addEventListener('click',()=>{if(ms>1){ms--;drawM()}});$('m-next').addEventListener('click',()=>{if(ms<114){ms++;drawM()}});
-function show(v){cur=v;{const b=document.getElementById('backbar');if(b)b.hidden=v=='home'}if(v=='mushaf')drawM();document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.dataset.view==v));document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v==(['mushaf','mutun','muallafat','videos'].includes(v)?'kutubi':['tool','qurra','awjuh','istilahat','ashr'].includes(v)?'uloom':v=='join'||v=='admin'?'academy':v)))}
-function route(){const h=location.hash.slice(1);if(!h){show('home');return}if(h=='academy'||h=='login'||h=='admin'||/^(c|cert)-\w+$/.test(h)||/^l-\w+-\d+$/.test(h)){show(h=='admin'?'admin':'academy');scrollTo(0,0);if(window.ACADEMY)ACADEMY.route(h);return}if(VIEWS.includes(h)){show(h);scrollTo(0,0);return}show('tool');if(h=='qiraat'){scrollTo(0,0);return}const m=h.match(/^s(\d+)-a(\d+)$/);if(m&&(+m[1]!=su||+m[2]!=ai))go(+m[1],+m[2])}
+function show(v){cur=v;{const b=document.getElementById('backbar');if(b)b.hidden=v=='home'}if(v=='mushaf')drawM();document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.dataset.view==v));document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v==(['mushaf','mutun','muallafat','videos'].includes(v)?'kutubi':['tool','qurra','awjuh','istilahat','ashr','adawat'].includes(v)?'uloom':v=='join'||v=='admin'?'academy':v)))}
+function route(){const h=location.hash.slice(1);if(!h){show('home');return}if(h=='adawat'||/^t-[a-z]+$/.test(h)){show('adawat');scrollTo(0,0);if(window.TOOLS)TOOLS.route(h);return}if(h=='academy'||h=='login'||h=='admin'||/^(c|cert)-\w+$/.test(h)||/^l-\w+-\d+$/.test(h)){show(h=='admin'?'admin':'academy');scrollTo(0,0);if(window.ACADEMY)ACADEMY.route(h);return}if(VIEWS.includes(h)){show(h);scrollTo(0,0);return}show('tool');if(h=='qiraat'){scrollTo(0,0);return}const m=h.match(/^s(\d+)-a(\d+)$/);if(m&&(+m[1]!=su||+m[2]!=ai))go(+m[1],+m[2])}
 function jl(){const v=id=>($(id).value||'').trim();const t='السلام عليكم، أرغب في التسجيل في أكاديمية تِبيان:\nالاسم: '+v('j-n')+'\nالعمر: '+v('j-a')+'\nالبلد: '+v('j-c')+'\nالمجال: '+v('j-t')+'\nمقدار الحفظ: '+v('j-h')+'\nرقم التواصل: '+v('j-p')+(v('j-x')?'\nملاحظات: '+v('j-x'):'');$('j-send').href='https://wa.me/970597198376?text='+encodeURIComponent(t)}
 ['j-n','j-a','j-c','j-t','j-h','j-p','j-x'].forEach(i=>$(i).addEventListener('input',jl));$('j-t').addEventListener('change',jl);jl();
 let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst').hidden=false});
 $('inst').addEventListener('click',async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(_){}dp=null;$('inst').hidden=true});
 if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 const m0=location.hash.match(/^#s(\d+)-a(\d+)$/);
+window.QAPI={D,R,RN,ALL,SN,SC,who,loadQ};
 if(m0){cur='tool';go(+m0[1],+m0[2])}else draw();
 route();
 addEventListener('hashchange',route);
@@ -646,10 +668,12 @@ const parent=()=>{const h=location.hash.slice(1);let m;
  if((m=h.match(/^l-(\w+)-\d+$/))||(m=h.match(/^cert-(\w+)$/)))return 'c-'+m[1];
  if(/^c-\w+$/.test(h)||h=='join')return 'academy';
  if(['mushaf','mutun','muallafat','videos'].includes(h))return 'kutubi';
- if(['qurra','awjuh','istilahat','ashr','qiraat'].includes(h)||/^s\d+-a\d+$/.test(h))return 'uloom';
+ if(/^t-/.test(h))return 'adawat';if(['qurra','awjuh','istilahat','ashr','qiraat','adawat'].includes(h)||/^s\d+-a\d+$/.test(h))return 'uloom';
  return 'home'};
 document.getElementById('bk').onclick=()=>{location.hash=parent()};}</script>
 <script src="academy.js"></script>
+<script src="tools.js"></script>
+<script>{const h=location.hash.slice(1);if(h=="adawat"||/^t-[a-z]+$/.test(h))TOOLS.route(h)}</script>
 <script>{const h=location.hash.slice(1);if(h=="academy"||h=="login"||h=="admin"||/^(c|cert)-\w+$/.test(h)||/^l-\w+-\d+$/.test(h))ACADEMY.route(h)}</script>
 </body>
 </html>

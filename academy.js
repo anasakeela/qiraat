@@ -34,7 +34,8 @@ function bindLogin(back){const f=$('ac-login');if(!f)return;f.onsubmit=e=>{e.pre
  const old=localStorage.getItem(KEY0),nk=KEY0+':'+phone;try{localStorage.setItem(UK,JSON.stringify({name,phone}));if(old&&!localStorage.getItem(nk)){localStorage.setItem(nk,old);localStorage.removeItem(KEY0)}}catch(e){}
  useKey();hdr();location.hash=back||'academy';ACADEMY.route(back||'academy')}}
 function loginPage(){const u=user();
- root().innerHTML=`<section class="card pg ac-lgp"><h2>${u?'حسابك في الأكاديمية':'تسجيل الدخول'}</h2>${u?`<p>مرحباً <b>${esc(u.name)}</b> · <span dir="ltr">${esc(u.phone)}</span></p><p><a class="btn pri" href="#academy">الدورات</a> <button class="btn" type="button" id="lg-out">تسجيل الخروج</button></p>`:`<p>أدخل اسمك ورقم جوالك لتبدأ الدورات وتُحفظ نتائجك باسمك، ويُكتب اسمك على الشهادة.</p>${loginForm()}`}<p class="sm">يُحفظ الحساب والتقدّم على هذا الجهاز. إذا سجّلت الدخول من جهاز آخر تبدأ من جديد هناك.</p></section>`;
+ root().innerHTML=`<section class="card pg ac-lgp"><h2>${u?'حسابك في الأكاديمية':'تسجيل الدخول'}</h2>${u?`<p>مرحباً <b>${esc(u.name)}</b> · <span dir="ltr">${esc(u.phone)}</span></p><p><a class="btn pri" href="#academy">الدورات</a> <button class="btn" type="button" id="lg-out">تسجيل الخروج</button></p>`:`<p>أدخل اسمك ورقم جوالك لتبدأ الدورات وتُحفظ نتائجك باسمك، ويُكتب اسمك على الشهادة.</p>${loginForm()}`}<p class="sm">يُحفظ الحساب والتقدّم على هذا الجهاز. إذا سجّلت الدخول من جهاز آخر تبدأ من جديد هناك.</p></section>
+ <section class="card pg ac-staff"><h3 class="ah3">دخول الإدارة</h3><p><a class="btn" href="#admin">الدخول إلى لوحة الإدارة ←</a></p></section>`;
  bindLogin();const o=$('lg-out');if(o)o.onclick=()=>{try{localStorage.removeItem(UK)}catch(e){}useKey();hdr();loginPage()}}
 function home(){
  root().innerHTML=`<section class="card ac-hero"><span class="tag ok">مجانية · عن بُعد</span><h2>أكاديمية <b>تِبيان</b></h2><p>شاهد المحاضرات المسجلة، واجتز اختبار كل محاضرة، واحصل على شهادة إتمام الدورة عند نجاحك.</p></section>
@@ -111,13 +112,16 @@ const tok=()=>{try{return sessionStorage.getItem(TKEY)||''}catch(e){return ''}};
 async function gh(path,opt={}){const r=await fetch('https://api.github.com/repos/'+REPO+'/contents/'+path,{...opt,headers:{Authorization:'Bearer '+tok(),Accept:'application/vnd.github+json',...(opt.headers||{})}});if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,140));return r.json()}
 const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
 const b64e=s=>{const b=new TextEncoder().encode(s);let x='';b.forEach(c=>x+=String.fromCharCode(c));return btoa(x)};
-function admLogin(msg){$('adm').innerHTML=`<section class="card pg"><h2>لوحة المشرف</h2><p>لوحة إدارة الدورات والاختبارات، وإعلانات الدورات في الرئيسية، ومواد المكتبة. تُحفظ التعديلات مباشرة في مستودع الموقع على GitHub، وتظهر للطلاب بعد دقيقة أو دقيقتين.</p>
+function admLogin(msg){$('adm').innerHTML=`<section class="card pg"><h2>لوحة الإدارة</h2>
  ${msg?`<p class="tz-warn">${esc(msg)}</p>`:''}<form id="adm-f" class="tz-form"><label class="f full"><span>مفتاح GitHub الخاص بك (Fine-grained token)</span><input id="adm-t" type="password" required autocomplete="off" dir="ltr" placeholder="github_pat_…"></label><div class="f"><button class="btn pri" type="submit">دخول</button></div></form>
  <details class="tz-more"><summary>كيف أحصل على المفتاح؟</summary><ol class="lst"><li>افتح github.com/settings/personal-access-tokens/new.</li><li>اختر Only select repositories، ثم مستودع <b dir="ltr">${REPO}</b>.</li><li>من Repository permissions اجعل Contents على Read and write.</li><li>اضغط Generate token وانسخه هنا.</li></ol><p class="sm">يبقى المفتاح في هذه النافذة فقط ويُمسح عند إغلاقها. لا ترسله لأحد.</p></details></section>`;
  $('adm-f').onsubmit=async e=>{e.preventDefault();try{sessionStorage.setItem(TKEY,$('adm-t').value.trim())}catch(_){}admin()}}
-async function admin(){if(!tok())return admLogin();$('adm').innerHTML='<div class="tz-load">جارٍ التحميل…</div>';
- try{const f=await gh(FILE);sha=f.sha;D=JSON.parse(b64d(f.content))}catch(e){try{sessionStorage.removeItem(TKEY)}catch(_){}return admLogin('تعذّر الدخول: تأكد من المفتاح وصلاحياته. ('+e.message+')')}
+async function admin(){$('adm').innerHTML='<div class="tz-load">جارٍ التحميل…</div>';
+ try{if(tok()){const f=await gh(FILE);sha=f.sha;D=JSON.parse(b64d(f.content))}else{await load(true);D=JSON.parse(JSON.stringify(A));sha=null}}catch(e){try{sessionStorage.removeItem(TKEY)}catch(_){}await load(true).catch(()=>{});D=JSON.parse(JSON.stringify(A||{courses:[]}));sha=null}
  admDraw()}
+async function ensureTok(msg){if(tok()&&sha)return true;
+ if(!tok()){const box=$('adm-key');if(box.hidden){box.hidden=false;$('adm-k').focus();msg.textContent='';return false}const v=$('adm-k').value.trim();if(!v){$('adm-k').focus();return false}try{sessionStorage.setItem(TKEY,v)}catch(_){}}
+ try{const f=await gh(FILE);sha=f.sha;$('adm-key').hidden=true;return true}catch(e){try{sessionStorage.removeItem(TKEY)}catch(_){}$('adm-key').hidden=false;$('adm-k').value='';msg.textContent='المفتاح غير صحيح.';return false}}
 let TAB='courses';
 const FIELDS={ann:[['title','عنوان الدورة'],['status','الحالة','sel',['التسجيل مفتوح','قريباً','اكتمل العدد','انتهت']],['level','الفئة المستهدفة'],['desc','الوصف','area'],['date','الموعد'],['platform','المنصة'],['fee','الرسوم'],['by','المقدّم'],['more','رابط إضافي (اختياري)'],['moreLabel','نص الرابط الإضافي']],
  mat:[['title','العنوان'],['cat','القسم','sel',Object.keys(CATS)],['desc','وصف مختصر','area'],['url','الرابط أو الملف']]};
@@ -139,7 +143,7 @@ function admDraw(open){
    <button class="btn" type="button" data-add-q="${ci}-${li}">+ سؤال</button></div>`).join('')}
   <p><button class="btn" type="button" data-add-l="${ci}">+ محاضرة</button> <button class="btn" type="button" data-del-c="${ci}">حذف الدورة</button></p></details>`).join('')}
  <p><button class="btn" type="button" id="adm-addc">+ دورة جديدة</button></p>`}
- <p class="adm-save"><button class="btn pri" type="button" id="adm-save">حفظ ونشر التعديلات</button> <span id="adm-msg" class="sm" aria-live="polite"></span></p>
+ <div id="adm-key" class="tz-form" hidden><label class="f"><span>مفتاح الحفظ</span><input id="adm-k" type="password" autocomplete="off" dir="ltr"></label></div><p class="adm-save"><button class="btn pri" type="button" id="adm-save">حفظ ونشر التعديلات</button> <span id="adm-msg" class="sm" aria-live="polite"></span></p>
  ${TAB=='courses'?'<p class="sm">ضع علامة الدائرة بجانب الخيار الصحيح في كل سؤال. السؤال بلا خيار صحيح لا يُحفظ. أضف لكل محاضرة أسئلة أكثر من عدد أسئلة الاختبار (مثلاً ١٠ أو ١٥)، فيأخذ كل اختبار منها أسئلة مختلفة عن المحاولة السابقة.</p>':''}</section>`;
  const W=$('adm');
  W.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{TAB=b.dataset.tab;admDraw()});
@@ -148,9 +152,9 @@ function admDraw(open){
  W.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const [k,i]=b.dataset.rm.split('-');D[k].splice(+i,1);admDraw()});
  W.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const [k,i,j]=b.dataset.mv.split('-');const L=D[k];[L[i],L[j]]=[L[j],L[i]];admDraw(+j)});
  W.querySelectorAll('[data-up]').forEach(inp=>inp.onchange=async()=>{const f=inp.files[0];if(!f)return;const i=+inp.dataset.up,msg=$('adm-msg');if(f.size>25e6){msg.textContent='الملف أكبر من ٢٥ ميغابايت.';return}
-  msg.textContent='جارٍ رفع الملف…';try{const buf=new Uint8Array(await f.arrayBuffer());let x='';for(let k=0;k<buf.length;k+=32768)x+=String.fromCharCode.apply(null,buf.subarray(k,k+32768));
+  if(!(await ensureTok(msg))){msg.textContent='أدخل مفتاح الحفظ ثم اختر الملف مرة أخرى.';return}msg.textContent='جارٍ رفع الملف…';try{const buf=new Uint8Array(await f.arrayBuffer());let x='';for(let k=0;k<buf.length;k+=32768)x+=String.fromCharCode.apply(null,buf.subarray(k,k+32768));
   const ext=(f.name.match(/\.\w+$/)||[''])[0].toLowerCase();const path='files/'+Date.now().toString(36)+ext;
-  await gh(path,{method:'PUT',body:JSON.stringify({message:'رفع ملف: '+f.name,content:btoa(x)})});D.mat[i].url=path;admDraw(i);$('adm-msg').textContent='رُفع الملف. اضغط «حفظ ونشر» لإظهاره.'}catch(e){msg.textContent='تعذّر رفع الملف: '+e.message}});
+  await gh(path,{method:'PUT',body:JSON.stringify({message:'رفع ملف: '+f.name,content:btoa(x)})});D.mat[i].url=path;admDraw(i);$('adm-msg').textContent='رُفع الملف. اضغط «حفظ ونشر» لإظهاره.'}catch(e){msg.textContent='تعذّر رفع الملف.'}});
  if(TAB!='courses'){bindSave();bindOut();return}
  W.querySelectorAll('input[data-k]').forEach(inp=>inp.addEventListener('input',()=>{const c=D.courses[+inp.dataset.c],k=inp.dataset.k;if(k=='playlist'){const m=inp.value.match(/list=([\w-]+)/);c.playlist=m?m[1]:inp.value.trim()}else if(k=='ltitle')c.lectures[+inp.dataset.l].title=inp.value;else if(k=='qt')c.lectures[+inp.dataset.l].q[+inp.dataset.q].t=inp.value;else if(k=='qo')c.lectures[+inp.dataset.l].q[+inp.dataset.q].o[+inp.dataset.o]=inp.value;else if(k=='qa'){if(inp.checked)c.lectures[+inp.dataset.l].q[+inp.dataset.q].a=+inp.value}else c[k]=inp.value}));
  W.querySelectorAll('input[data-k=qa]').forEach(inp=>inp.addEventListener('change',()=>{D.courses[+inp.dataset.c].lectures[+inp.dataset.l].q[+inp.dataset.q].a=+inp.value}));
@@ -163,14 +167,14 @@ function admDraw(open){
  act('[data-del-c]',c=>{D.courses.splice(c,1);admDraw()});
  $('adm-addc').onclick=()=>{D.courses.push({id:'c'+Date.now().toString(36),title:'دورة جديدة',by:'أ. أنس حسام عكيلة',desc:'',playlist:'',lectures:[{title:'المحاضرة 1',q:[]}]});admDraw(D.courses.length-1)};
  bindSave();bindOut()}
-function bindOut(){$('adm-out').onclick=()=>{try{sessionStorage.removeItem(TKEY)}catch(_){}admLogin()}}
+function bindOut(){$('adm-out').onclick=()=>{try{sessionStorage.removeItem(TKEY)}catch(_){}location.hash='home'}}
 function bindSave(){$('adm-save').onclick=async()=>{const msg=$('adm-msg');const bad=[];D.courses.forEach(c=>c.lectures.forEach((l,li)=>(l.q||[]).forEach((q,qi)=>{if(!q.t.trim()||q.o.some(o=>!o.trim())||q.a<0)bad.push(`${c.title} · ${l.title} · السؤال ${qi+1}`)})));
   if(bad.length){msg.textContent='أكمل هذه الأسئلة أولاً: '+bad.slice(0,3).join('، ');return}
-  msg.textContent='جارٍ الحفظ…';try{const r=await gh(FILE,{method:'PUT',body:JSON.stringify({message:'تحديث الأكاديمية من لوحة المشرف',content:b64e(JSON.stringify(D,null,1)),sha})});sha=r.content.sha;A=JSON.parse(JSON.stringify(D));site();msg.textContent='تم الحفظ. تظهر التعديلات للطلاب خلال دقيقة أو دقيقتين.'}catch(e){msg.textContent='تعذّر الحفظ: '+e.message}}
+  msg.textContent='جارٍ الحفظ…';if(!(await ensureTok(msg)))return;try{const r=await gh(FILE,{method:'PUT',body:JSON.stringify({message:'تحديث الأكاديمية من لوحة المشرف',content:b64e(JSON.stringify(D,null,1)),sha})});sha=r.content.sha;A=JSON.parse(JSON.stringify(D));site();msg.textContent='تم الحفظ ✓'}catch(e){msg.textContent='تعذّر الحفظ، حاول مرة أخرى.'}}
 }
 /* ---------- التوجيه ---------- */
 async function route(h){
- if(h=='admin'){location.hash='home';return}
+ if(h=='admin'){admin();return}
  root().innerHTML='<div class="tz-load">جارٍ التحميل…</div>';
  try{await load()}catch(e){root().innerHTML='<div class="tz-load">تعذّر تحميل الأكاديمية.</div>';return}
  let m;if((m=h.match(/^c-([\w]+)$/)))coursePage(m[1]);else if((m=h.match(/^l-([\w]+)-(\d+)$/)))lecture(m[1],+m[2]);else if((m=h.match(/^cert-([\w]+)$/)))certPage(m[1]);else if(h=='login')loginPage();else home();

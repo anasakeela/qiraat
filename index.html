@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>وجوه القراءات السبع</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#173d68"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="وجوه القراءات">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@100;200;300;400&family=Tajawal:wght@300;400;500&family=Amiri+Quran&display=swap" rel="stylesheet">
 <style>
@@ -89,6 +90,10 @@ select:hover,input:hover{border-color:#d0d6df}
 .share h3 .ico{color:var(--p)}
 .sb{display:flex;flex-wrap:wrap;gap:8px}
 .sb a{text-decoration:none}
+.sh h3{display:flex;align-items:center;gap:8px}
+.sd{margin:0 0 10px;font-size:14px;color:var(--ink2)}.sd a{color:var(--p)}
+.btn.pri{background:var(--p);color:#fff;border-color:var(--p)}.btn.pri:hover{background:#0f2e52}
+#inst{margin-bottom:10px}
 .lnk{margin:10px 0 0;font-size:13px;color:var(--mut);word-break:break-all}
 .steps{margin:0;padding-inline-start:18px;font-size:14px;color:var(--ink2)}
 .steps li{margin-bottom:4px}
@@ -98,27 +103,31 @@ select:hover,input:hover{border-color:#d0d6df}
 <section class="card intro">
 <h2>ما <b>القراءات السبع</b>؟</h2>
 <p class="lead">القراءات علمٌ بكيفية أداء كلمات القرآن واختلافها معزوّاً إلى ناقله. والقراءات السبع قراءاتُ سبعة أئمة اختارهم ابن مجاهد، ونظمها الإمام الشاطبي في «حرز الأماني» المعروفة بالشاطبية. وهي كلها متواترة، ولكل قارئ راويان من طريق واحد، فتكون أربع عشرة رواية.</p>
-<div class="jump"><a href="#qurra" class="btn">القرّاء ورواتهم</a><a href="#awjuh" class="btn">الأوجه المقدَّمة</a><a href="#istilahat" class="btn">الاصطلاحات</a></div>
 <p class="scope">تعرض الأداة عند كل آية خلاف القرّاء في الفرش والأصول معاً، كالإبدال والنقل والإمالة والصلة والإدغام، ليقرأ الطالب الآية كاملة برواية من يريد.</p>
 <button class="btn go" id="start"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>ابدأ التصفح</button>
 </section>
 
-<section class="card share" aria-label="مشاركة الأداة وتثبيتها">
-<div>
-<h3><svg class="ico" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/></svg>شارك الأداة</h3>
+<section class="card share" aria-label="إرسال الأداة وتثبيتها">
+<div class="sh">
+<h3><svg class="ico" viewBox="0 0 24 24"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19.2z"/><path d="M9 9.5c.3 2 2.5 4.3 4.6 4.8l1.2-1.2 1.7.8-.4 1.6c-3.6.4-7.6-3.6-7.2-7.2l1.6-.4.8 1.7z"/></svg>أرسلها للمتخصصين</h3>
+<p class="sd">رسالة جاهزة لمشايخ الإقراء والمتخصصين، فيها تعريف بالأداة ورابطها وطلب مراجعتها.</p>
 <div class="sb">
+<a class="btn pri" id="wa" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19.2z"/><path d="M9 9.5c.3 2 2.5 4.3 4.6 4.8l1.2-1.2 1.7.8-.4 1.6c-3.6.4-7.6-3.6-7.2-7.2l1.6-.4.8 1.7z"/></svg>إرسال عبر واتساب</a>
 <button class="btn" id="copy"><svg class="ico" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span>نسخ الرابط</span></button>
-<a class="btn" id="wa" target="_blank" rel="noopener">واتساب</a>
 <a class="btn" id="tg" target="_blank" rel="noopener">تيليغرام</a>
 <a class="btn" id="fb" target="_blank" rel="noopener">فيسبوك</a>
 </div>
-<p class="lnk" id="lnk"></p>
+<p class="lnk"><span id="lnk"></span></p>
+<p class="sd">عندك ملاحظة على وجه أو آية؟ <a id="fbk" target="_blank" rel="noopener">راسل المعدّ على واتساب</a> <span dir="ltr">+970 597 198 376</span></p>
 </div>
-<div>
-<h3><svg class="ico" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>ثبّتها على هاتفك</h3>
+<div class="sh">
+<h3><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>ثبّتها على جهازك</h3>
+<p class="sd">تعمل بعد التثبيت كتطبيق مستقل بأيقونة خاصة.</p>
+<button class="btn pri" id="inst" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>تثبيت الآن</button>
 <ol class="steps">
-<li><b>آيفون:</b> افتح الرابط في Safari، ثم زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».</li>
-<li><b>أندرويد:</b> افتح الرابط في Chrome، ثم القائمة ⋮، ثم «إضافة إلى الشاشة الرئيسية».</li>
+<li><b>اللابتوب:</b> افتح الموقع في Chrome أو Edge، ثم اضغط أيقونة التثبيت في شريط العنوان، أو القائمة ⋮ ثم «تثبيت».</li>
+<li><b>أندرويد:</b> افتحه في Chrome، ثم القائمة ⋮، ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li>
+<li><b>آيفون:</b> افتحه في Safari، ثم زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».</li>
 </ol>
 </div>
 </section>
@@ -366,8 +375,10 @@ $('q').addEventListener('input',e=>{const q=plain(e.target.value.trim());if(!q){
  $('res').innerHTML=hits.length?`<p class="msg ok" style="flex-basis:100%">${an(hits.length)} نتيجة</p>`+hits.slice(0,30).map(([s,a])=>`<button class="chipb" data-go="${s}-${a}">${SN[s-1]} ${an(a)}</button>`).join(''):'<p class="msg">لا توجد نتيجة في الآيات المُدخلة.</p>'});
 $('res').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const[s,a]=b.dataset.go.split('-').map(Number);go(s,a);document.querySelector('.ayah-card').scrollIntoView({behavior:'smooth',block:'start'})});
 const URL0='https://anasakeela.github.io/qiraat/',MSG='وجوه القراءات السبع: أداة تعرض خلاف القراء عند كل آية – إعداد أ. أنس حسام عكيلة';
+const SPEC='السلام عليكم ورحمة الله وبركاته،\nأضع بين أيديكم أداة «وجوه القراءات السبع»، تعرض عند كل آية خلاف القرّاء السبعة ورواتهم في الأصول والفرش من طريق الشاطبية، مع المصحف والمتون وتراجم القرّاء.\nأرجو التكرم بمراجعتها وإفادتي بملاحظاتكم.\n'+URL0+'\nإعداد: أ. أنس حسام عكيلة – غزة، فلسطين';
 $('lnk').textContent=URL0;
-$('wa').href='https://wa.me/?text='+encodeURIComponent(MSG+'\n'+URL0);
+$('wa').href='https://wa.me/?text='+encodeURIComponent(SPEC);
+$('fbk').href='https://wa.me/970597198376?text='+encodeURIComponent('السلام عليكم، لدي ملاحظة على أداة وجوه القراءات السبع:\n');
 $('tg').href='https://t.me/share/url?url='+encodeURIComponent(URL0)+'&text='+encodeURIComponent(MSG);
 $('fb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(URL0);
 $('copy').addEventListener('click',async()=>{const sp=$('copy').querySelector('span');try{await navigator.clipboard.writeText(URL0);sp.textContent='تم النسخ ✓'}catch(e){sp.textContent='انسخه من الأسفل'}setTimeout(()=>sp.textContent='نسخ الرابط',2200)});
@@ -382,6 +393,9 @@ $('m-prev').addEventListener('click',()=>{if(ms>1){ms--;drawM()}});$('m-next').a
 function show(v){if(v=='mushaf')drawM();document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.dataset.view==v));document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v==(['mushaf','mutun','muallafat'].includes(v)?'kutubi':v)))}
 function route(){const h=location.hash.slice(1);if(VIEWS.includes(h)){show(h);scrollTo(0,0);return}show('tool');const m=h.match(/^s(\d+)-a(\d+)$/);if(m&&(+m[1]!=su||+m[2]!=ai))go(+m[1],+m[2])}
 document.querySelector('.tabs a[data-v="tool"]').addEventListener('click',e=>{e.preventDefault();try{history.pushState(null,'','#s'+su+'-a'+ai)}catch(_){}route();scrollTo(0,0)});
+let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst').hidden=false});
+$('inst').addEventListener('click',async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(_){}dp=null;$('inst').hidden=true});
+if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 const m0=location.hash.match(/^#s(\d+)-a(\d+)$/);
 if(m0)go(+m0[1],+m0[2]);else{const keep=location.hash;go(1,1);if(VIEWS.includes(keep.slice(1)))try{history.replaceState(null,'',keep)}catch(_){}}
 route();

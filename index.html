@@ -35,6 +35,86 @@ h1,h2,h3,.num-big{font-family:Alexandria,Tajawal,sans-serif;font-weight:300;marg
 .mat-l a{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line,#e5dccb);border-radius:12px;text-decoration:none;color:inherit}
 .mat-l a:hover{border-color:var(--gold)}.mat-l span{font-size:.88em;opacity:.75}
 .backbar{margin:14px 0 -4px}.bk{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px 0 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--p);font:400 14px Tajawal,sans-serif;cursor:pointer}.bk:hover{border-color:var(--p)}.bk svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+
+/* ===== تصميم ٢: رأس وواجهة وتذييل ===== */
+.wrap{max-width:1160px}
+body{background:radial-gradient(1200px 600px at 85% -10%,#faf3e1 0,transparent 60%),radial-gradient(900px 500px at 0% 10%,#eef3f9 0,transparent 60%),#f8f8f6}
+.top{background:#fffffff0;box-shadow:0 1px 0 var(--line),0 6px 24px #0f1b2d08;border:0}
+.top .wrap{min-height:76px;gap:18px}
+.top .tabs{flex:1;justify-content:center;border:0;gap:6px}
+.top .tabs a{border:0;padding:8px 14px;border-radius:999px;font-size:15.5px;color:var(--ink2)}
+.top .tabs a.on{background:var(--p2);color:var(--p)}
+.hd-act{display:flex;gap:10px;align-items:center}
+.hd-login{margin:0;background:transparent;color:var(--p);border:1px solid #d7dde6;min-height:46px;padding:0 20px;font-size:15px}
+.hd-login:hover{background:var(--p2)}.hd-login.in{border-color:var(--p)}
+.hd-cta{display:inline-flex;align-items:center;min-height:46px;padding:0 24px;border-radius:999px;background:var(--p);color:#fff;text-decoration:none;font:500 15px Tajawal,sans-serif;white-space:nowrap}
+.hd-cta:hover{background:#0f2c4d}
+@media(max-width:960px){.top .wrap{flex-wrap:wrap;min-height:0;padding-block:10px;row-gap:6px}.top .tabs{order:3;flex-basis:100%;justify-content:flex-start;overflow-x:auto}.hd-act{margin-inline-start:auto}.hd-cta{display:none}}
+.btn.pill{border-radius:999px;min-height:52px;padding:0 28px;font-size:16px}
+.hx{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(28px,6vw,70px) 0 clamp(20px,4vw,40px)}
+.hx-loc,.hx-tag{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:999px;background:#fff;box-shadow:var(--sh);font-size:14.5px;color:var(--ink)}
+.hx-loc i,.hx-tag i{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.hx h2{font:700 clamp(36px,6vw,64px)/1.2 Alexandria,sans-serif;color:#10243d;margin:22px 0 16px}
+.hx h2 b{color:var(--gold);font-weight:700}
+.hx-t>p{color:var(--ink2);font-size:clamp(16px,1.6vw,18.5px);line-height:1.9;max-width:52ch;margin:0}
+.hx-b{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 30px}
+.hx-n small{color:var(--mut);font-size:13.5px}
+.hx-n div{display:flex;gap:clamp(20px,4vw,48px);margin-top:6px}
+.hx-n span{display:flex;flex-direction:column;color:var(--ink2);font-size:14px}
+.hx-n b{font:600 clamp(28px,3.4vw,38px)/1.3 Alexandria,sans-serif;color:var(--gold)}
+.hx-c{background:#fff;border-radius:28px;padding:clamp(22px,3vw,34px);box-shadow:0 2px 4px #0f1b2d0a,0 24px 60px #0f1b2d1a;transform:rotate(-2deg);border-top:3px solid #e9d8a6;text-align:center}
+.hx-c .hx-tag{background:var(--soft);box-shadow:none;font-size:13px;color:var(--ink2)}
+.hx-g{display:block;color:var(--gold);font-size:13.5px;margin-top:14px}
+.hx-h{font:400 clamp(24px,3vw,32px)/1.7 'Amiri Quran','Amiri',serif;color:#10243d;margin:6px 0 0}
+.hx-q{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px;text-align:start}
+.hx-q a{display:flex;flex-direction:column;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fdfcf8;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+.hx-q a:hover{border-color:var(--gold);transform:translateY(-2px)}
+.hx-q b{font:500 14.5px Alexandria,sans-serif;color:var(--p)}.hx-q span{font-size:12.5px;color:var(--mut)}
+.hx-f{display:block;margin-top:16px;color:var(--mut);font-size:13px}
+@media(max-width:860px){.hx{grid-template-columns:1fr}.hx-c{transform:none}}
+.sh2{text-align:center;margin:clamp(34px,6vw,64px) auto 22px;max-width:720px}
+.eyb{display:inline-flex;align-items:center;gap:12px;color:var(--gold);font:500 14.5px Tajawal,sans-serif}
+.eyb:before,.eyb:after{content:"";width:36px;height:1.5px;background:var(--gold);opacity:.6}
+.sh2 h2{font:700 clamp(28px,4vw,42px)/1.35 Alexandria,sans-serif;color:#10243d;margin-top:8px}
+.sh2 h2 b{color:var(--gold);font-weight:700}
+.sh2 p{color:var(--ink2);margin:10px 0 0}
+.secs{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.sec{padding:24px;border-radius:20px;border:1px solid #eeece6;box-shadow:0 1px 2px #0f1b2d08,0 10px 30px #0f1b2d0a;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.sec:hover{transform:translateY(-3px);box-shadow:0 2px 4px #0f1b2d0a,0 18px 40px #0f1b2d14;border-color:#e9d8a6}
+.sec .si2{width:52px;height:52px;border-radius:14px;background:var(--goldS);color:var(--gold);display:grid;place-items:center}
+.sec .si2 .ico{width:24px;height:24px}
+.sec b{font:600 18px Alexandria,sans-serif;color:#10243d}
+.hx-ann{margin-bottom:8px}
+.crss{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.crs{background:#fff;border:1px solid #eeece6;border-radius:20px;padding:0;overflow:hidden;box-shadow:0 1px 2px #0f1b2d08,0 10px 30px #0f1b2d0a}
+.crs .cb{padding:22px 24px 24px}
+.crs .band{background:linear-gradient(90deg,#c9a640,#b08a2e);color:#fff;text-align:center;font:500 13.5px Tajawal,sans-serif;padding:7px}
+.crs h3{font:600 20px/1.5 Alexandria,sans-serif;color:#10243d}
+.crs .tag{border-radius:999px;padding:3px 12px}
+.card.pg{border-radius:20px}
+.ft{background:radial-gradient(800px 300px at 90% 0,#1d4a7d 0,transparent 70%),#0e2440;color:#c9d4e2;margin-top:clamp(40px,7vw,80px);padding:clamp(36px,6vw,64px) 0 26px;font-size:14.5px;text-align:start}
+.ft a{color:#c9d4e2;text-decoration:none}.ft a:hover{color:#fff}
+.ft-g{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:30px}
+.ft-g>div{display:flex;flex-direction:column;gap:10px}
+.ft h4{margin:0 0 6px;font:600 17px Alexandria,sans-serif;color:#fff;display:flex;align-items:center;gap:10px}
+.ft h4:before{content:"";width:4px;height:18px;border-radius:2px;background:var(--gold)}
+.ft-l{display:flex;align-items:center;gap:12px}.ft-l img{border-radius:12px}.ft-l b{display:block;font:700 22px Alexandria,sans-serif;color:#fff}.ft-l small{color:#9fb0c6}
+.ft-a p{margin:4px 0;color:#9fb0c6;line-height:1.9}
+.ft-s{display:flex;gap:10px;margin-top:6px}
+.ft-s a{width:42px;height:42px;border-radius:12px;background:#ffffff12;display:grid;place-items:center}
+.ft-s a:hover{background:#ffffff24}
+.ft-s svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linejoin:round}
+.ft-b{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid #ffffff1a;margin-top:34px;padding-top:20px;color:#8c9db3;font-size:13.5px}
+.ft-v{font-family:'Amiri Quran','Amiri',serif;color:#d9bf73;font-size:17px}
+@media(max-width:860px){.ft-g{grid-template-columns:1fr 1fr}.ft-a{grid-column:1/-1}}
+.totop{position:fixed;inset-inline-end:22px;bottom:22px;width:50px;height:50px;border-radius:14px;border:0;background:var(--p);color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px #0f1b2d33;cursor:pointer;z-index:6}
+.totop[hidden]{display:none}.totop svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+.top .tt small{display:none}.top .tabs{scrollbar-width:none}.top .tabs::-webkit-scrollbar{display:none}
+.crs{display:flex;flex-direction:column}
+.secs{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.ft-b{padding-inline-end:70px}
+@media(max-width:1100px){.top .wrap{flex-wrap:wrap;min-height:0;padding-block:10px;row-gap:6px}.top .tabs{order:3;flex-basis:100%;justify-content:flex-start;overflow-x:auto}.hd-act{margin-inline-start:auto}}
+a.btn{text-decoration:none}
 </style>
 </head>
 <body>
@@ -49,9 +129,9 @@ h1,h2,h3,.num-big{font-family:Alexandria,Tajawal,sans-serif;font-weight:300;marg
 <header class="top"><div class="wrap">
 <div class="logo"><img src="icon-192.png" alt="" width="38" height="38"></div>
 <div class="tt"><h1>تِبيان</h1><small>منصة القراءات القرآنية · العلم القرائي والتأصيل والتعليم</small></div>
-<a href="#login" id="hd-login" class="hd-login"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>تسجيل الدخول</span></a>
+<nav class="tabs" aria-label="أقسام المنصة"><a href="#home" data-v="home">الرئيسية</a><a href="#uloom" data-v="uloom">علوم القراءات</a><a href="#kutubi" data-v="kutubi">المكتبة</a><a href="#academy" data-v="academy">الأكاديمية</a><a href="#about" data-v="about">عن تبيان</a></nav><div class="hd-act"><a href="#login" id="hd-login" class="hd-login"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>تسجيل الدخول</span></a><a href="#academy" class="hd-cta">ابدأ التعلّم</a></div>
 </div>
-<nav class="tabs wrap" aria-label="أقسام المنصة"><a href="#home" data-v="home">الرئيسية</a><a href="#uloom" data-v="uloom">علوم القراءات</a><a href="#kutubi" data-v="kutubi">المكتبة</a><a href="#academy" data-v="academy">الأكاديمية</a><a href="#about" data-v="about">عن تبيان</a></nav></header>
+</header>
 
 <style>
 main{padding-block:24px 8px;display:grid;gap:18px}
@@ -151,14 +231,22 @@ select:hover,input:hover{border-color:#d0d6df}
 .jf .full{grid-column:1/-1}#j-send{text-decoration:none}
 </style>
 <section class="view" data-view="home">
-<section class="card hero2">
-<h2>منصة <b>تِبيان</b> للقراءات القرآنية</h2>
-<p>العلم القرائي تأصيلاً وتعليماً: علوم القراءات وأدواتها، ومكتبة قرآنية، وأكاديمية لتعليم القراءات.</p>
+<section class="hx">
+<div class="hx-t"><span class="hx-loc"><i></i>غزة · فلسطين</span>
+<h2>منصة <b>تِبيان</b><br>للقراءات القرآنية</h2>
+<p>العلم القرائي تأصيلاً وتعليماً: علوم القراءات وأدواتها، ومكتبة قرآنية، وأكاديمية مجانية لتعليم التجويد والقراءات عن بُعد.</p>
+<div class="hx-b"><a class="btn pri pill" href="#academy">ابدأ التعلّم</a><a class="btn pill" href="#about">تعرّف علينا <span aria-hidden="true">←</span></a></div>
+<div class="hx-n"><small>المنصة بالأرقام</small><div><span><b>١٠</b>قرّاء متواترون</span><span><b>٢٠</b>راوياً</span><span><b>٣</b>دورات مجانية</span></div></div></div>
+<div class="hx-c"><span class="hx-tag"><i></i>منصة القراءات القرآنية</span><small class="hx-g">تِبيان</small>
+<p class="hx-h">«خيرُكم مَن تعلَّم القرآنَ وعلَّمَه»</p><small class="hx-g">رواه البخاري</small>
+<div class="hx-q"><a href="#tool"><b>فرش الحروف</b><span>وجوه القراءات آيةً آية</span></a><a href="#academy"><b>الأكاديمية</b><span>محاضرات واختبارات وشهادة</span></a><a href="#mushaf"><b>مصحف حفص</b><span>تصفّح صفحات المصحف</span></a><a href="#kutubi"><b>المكتبة</b><span>المتون والإصدارات</span></a></div>
+<small class="hx-f">✓ تعليم قرائي بمنهجية علمية موثّقة</small></div>
 </section>
+<div class="sh2"><span class="eyb">أقسام المنصة</span><h2>ماذا تجد في <b>تِبيان</b>؟</h2><p>علوم القراءات وأدواتها، ومكتبة قرآنية، وأكاديمية لتعليم القراءات، في مكان واحد.</p></div>
 <div class="secs"><a class="sec" href="#uloom"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM9 8h7M9 11.5h5"/></svg></span><span class="sb2"><b>علوم القراءات</b><span>القراءات العشر، والروايات والطرق، والأصول، وفرش الحروف آيةً آية، والتحريرات، والموسوعة القرائية.</span></span></a><a class="sec" href="#kutubi"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16 5l3.5-1 3 15-3.5 1z"/></svg></span><span class="sb2"><b>المكتبة القرآنية</b><span>إصدارات تبيان، والمتون والمراجع، ومصحف حفص.</span></span></a><a class="sec" href="#academy"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM7 10.5V16c3 2 7 2 10 0v-5.5"/></svg></span><span class="sb2"><b>الأكاديمية</b><span>الدورات التعليمية والتسجيل والالتحاق.</span></span></a><a class="sec" href="#about"><span class="si2"><svg class="ico" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 11v6M12 7.5v.01"/></svg></span><span class="sb2"><b>عن تبيان</b><span>التعريف والرسالة والرؤية والإشراف العلمي والتواصل.</span></span></a></div>
-<section class="card pg"><h2 style="font-size:22px">أحدث الإصدارات</h2><div class="rel"><a href="#muallafat" class="rb"><img src="cover-qawl.jpg" alt="غلاف كتاب القول الأيسر" loading="lazy"><span>القول الأيسر</span></a><a href="#muallafat" class="rb"><img src="cover-bughya.jpg" alt="غلاف كتاب بغية الطلاب" loading="lazy"><span>بغية الطلاب</span></a><a href="#muallafat" class="rb"><img src="cover-tuhfat.jpg" alt="غلاف كتاب تحفة المحفظين" loading="lazy"><span>تحفة المحفظين</span></a></div></section>
-<section class="card pg"><h2 style="font-size:22px">المشرف العام</h2><div class="sup"><img src="anas-akeela.jpg" alt="أ. أنس حسام عكيلة" loading="lazy"><div><span class="tag ok">المشرف العام</span><b>أ. أنس حسام عكيلة</b><span>غزة، فلسطين</span></div></div></section>
-<section class="card pg"><h2 style="font-size:22px">دورات تِبيان</h2><p>دورات مجانية عن بُعد عبر Google Meet، يُحدَّد موعد كل دورة عند اكتمال العدد. سجّل الآن ليصلك الموعد.</p><div class="crss" id="ann"><article class="crs"><div class="cb"><span class="tag ok">التسجيل مفتوح</span><h3>شرح المقدمة الجزرية</h3><p class="lv">لطلاب التجويد ومعلّمي القرآن</p><p>مخارج الحروف وصفاتها، وأحكام التجويد، والوقف والابتداء، والمقطوع والموصول، وهاءات التأنيث، على متن الإمام ابن الجزري.</p>
+<div class="sh2"><span class="eyb">المكتبة</span><h2>أحدث <b>الإصدارات</b></h2></div><section class="card pg"><div class="rel"><a href="#muallafat" class="rb"><img src="cover-qawl.jpg" alt="غلاف كتاب القول الأيسر" loading="lazy"><span>القول الأيسر</span></a><a href="#muallafat" class="rb"><img src="cover-bughya.jpg" alt="غلاف كتاب بغية الطلاب" loading="lazy"><span>بغية الطلاب</span></a><a href="#muallafat" class="rb"><img src="cover-tuhfat.jpg" alt="غلاف كتاب تحفة المحفظين" loading="lazy"><span>تحفة المحفظين</span></a></div></section>
+<div class="sh2"><span class="eyb">الإشراف العلمي</span><h2>المشرف <b>العام</b></h2></div><section class="card pg"><div class="sup"><img src="anas-akeela.jpg" alt="أ. أنس حسام عكيلة" loading="lazy"><div><span class="tag ok">المشرف العام</span><b>أ. أنس حسام عكيلة</b><span>غزة، فلسطين</span></div></div></section>
+<div class="sh2"><span class="eyb">الأخبار والإعلانات</span><h2>إعلانات <b>الدورات</b></h2><p>دورات مجانية عن بُعد عبر Google Meet، يُحدَّد موعد كل دورة عند اكتمال العدد. سجّل الآن ليصلك الموعد.</p></div><section class="hx-ann"><div class="crss" id="ann"><article class="crs"><div class="cb"><span class="tag ok">التسجيل مفتوح</span><h3>شرح المقدمة الجزرية</h3><p class="lv">لطلاب التجويد ومعلّمي القرآن</p><p>مخارج الحروف وصفاتها، وأحكام التجويد، والوقف والابتداء، والمقطوع والموصول، وهاءات التأنيث، على متن الإمام ابن الجزري.</p>
 <dl><dt>الموعد</dt><dd>يُحدَّد عند اكتمال العدد</dd><dt>المنصة</dt><dd>Google Meet</dd><dt>الرسوم</dt><dd>مجانية</dd><dt>المقدّم</dt><dd>أ. أنس حسام عكيلة</dd></dl>
 <a class="btn pri" href="https://wa.me/970597198376?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D9%81%D9%8A%20%D8%AF%D9%88%D8%B1%D8%A9%20%C2%AB%D8%B4%D8%B1%D8%AD%20%D8%A7%D9%84%D9%85%D9%82%D8%AF%D9%85%D8%A9%20%D8%A7%D9%84%D8%AC%D8%B2%D8%B1%D9%8A%D8%A9%C2%BB%20%D8%A8%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%AA%D9%90%D8%A8%D9%8A%D8%A7%D9%86.%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%20%0A%D8%A7%D9%84%D8%A8%D9%84%D8%AF%3A%20" target="_blank" rel="noopener">سجّل في الدورة عبر واتساب</a> <a class="btn" href="#videos">شاهد الدروس المسجلة</a></div></article><article class="crs"><div class="cb"><span class="tag ok">التسجيل مفتوح</span><h3>بغية الطلاب في شرح تحفة الأطفال</h3><p class="lv">للمبتدئين في التجويد</p><p>أحكام النون الساكنة والتنوين، والميم الساكنة، واللامات، والمثلين والمتقاربين، والمدود، برواية حفص من طريق الشاطبية، على كتاب «بغية الطلاب».</p>
 <dl><dt>الموعد</dt><dd>يُحدَّد عند اكتمال العدد</dd><dt>المنصة</dt><dd>Google Meet</dd><dt>الرسوم</dt><dd>مجانية</dd><dt>المقدّم</dt><dd>أ. أنس حسام عكيلة</dd></dl>
@@ -416,10 +504,18 @@ footer .warn{display:flex;gap:10px;align-items:flex-start;text-align:start;paddi
 footer .warn .ico{color:var(--gold);margin-top:2px}
 footer a{color:var(--p);text-decoration:none}footer a:hover{text-decoration:underline}
 </style>
-<footer class="wrap">
-
-إعداد أ. أنس حسام عكيلة – غزة، فلسطين · واتساب <span dir="ltr">+970 597 198 376</span> · <a href="https://www.facebook.com/ANAS.AKEELA">فيسبوك</a> · <a href="#admin">لوحة الإدارة</a>
-</footer>
+<footer class="ft"><div class="wrap">
+<div class="ft-g">
+<div class="ft-a"><div class="ft-l"><img src="icon-192.png" alt="" width="46" height="46"><div><b>تِبيان</b><small>منصة القراءات القرآنية</small></div></div><p>العلم القرائي والتأصيل والتعليم: علوم القراءات، ومكتبة قرآنية، وأكاديمية مجانية عن بُعد. غزة، فلسطين.</p>
+<div class="ft-s"><a href="https://wa.me/970597198376" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19.2z"/></svg></a><a href="https://www.facebook.com/ANAS.AKEELA" target="_blank" rel="noopener" aria-label="فيسبوك"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a><a href="#videos" aria-label="الشروحات المرئية"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></a></div></div>
+<div><h4>روابط سريعة</h4><a href="#home">الرئيسية</a><a href="#uloom">علوم القراءات</a><a href="#kutubi">المكتبة</a><a href="#about">عن تبيان</a></div>
+<div><h4>الأكاديمية</h4><a href="#academy">الدورات</a><a href="#login">تسجيل الدخول</a><a href="#join">الانضمام إلى الحلقات</a><a href="#admin">لوحة الإدارة</a></div>
+<div><h4>التواصل</h4><span>غزة · فلسطين</span><a href="https://wa.me/970597198376" target="_blank" rel="noopener" dir="ltr">+970 597 198 376</a><a href="https://www.facebook.com/ANAS.AKEELA" target="_blank" rel="noopener">فيسبوك: أنس حسام عكيلة</a></div>
+</div>
+<div class="ft-b"><span>© ٢٠٢٦ تِبيان · إعداد أ. أنس حسام عكيلة</span><span class="ft-v">﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾</span></div>
+</div></footer>
+<button type="button" class="totop" id="totop" aria-label="إلى الأعلى" hidden><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<script>{const t=document.getElementById('totop');addEventListener('scroll',()=>{t.hidden=scrollY<500},{passive:true});t.onclick=()=>scrollTo({top:0,behavior:'smooth'})}</script>
 
 <script>
 {

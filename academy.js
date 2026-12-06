@@ -179,7 +179,7 @@ async function route(h){
 /* ---------- الإعلانات والمواد على الموقع ---------- */
 const WA='970597198376';
 function annHTML(a){const wa='https://wa.me/'+WA+'?text='+encodeURIComponent(`السلام عليكم، أرغب في التسجيل في دورة «${a.title}» بأكاديمية تِبيان.\nالاسم: \nالبلد: `);const open=(a.status||'').includes('مفتوح');
- return `<article class="crs"><div class="cb"><span class="tag ${open?'ok':''}">${esc(a.status||'')}</span><h3>${esc(a.title)}</h3>${a.level?`<p class="lv">${esc(a.level)}</p>`:''}<p>${esc(a.desc||'')}</p>
+ return `<article class="crs">${open?'<div class="band">التسجيل مفتوح</div>':''}<div class="cb"><span class="tag ${open?'ok':''}">${esc(a.status||'')}</span><h3>${esc(a.title)}</h3>${a.level?`<p class="lv">${esc(a.level)}</p>`:''}<p>${esc(a.desc||'')}</p>
  <dl>${[['الموعد',a.date],['المنصة',a.platform],['الرسوم',a.fee],['المقدّم',a.by]].filter(x=>x[1]).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
  ${open?`<a class="btn pri" href="${wa}" target="_blank" rel="noopener">سجّل في الدورة عبر واتساب</a>`:''}${a.more?` <a class="btn" href="${esc(a.more)}"${/^https?:/.test(a.more)?' target="_blank" rel="noopener"':''}>${esc(a.moreLabel||'المزيد')}</a>`:''}</div></article>`}
 function matHTML(m){const u=m.url||'';const ext=/^https?:/.test(u);return `<li><a href="${esc(u)}"${ext||/\.pdf$/i.test(u)?' target="_blank" rel="noopener"':''}><b>${esc(m.title)}</b>${m.desc?`<span>${esc(m.desc)}</span>`:''}</a></li>`}

@@ -186,11 +186,12 @@ let AJ=null,ajSha=null,ajS=2,ajA=21,ajW=null;
 const AJF='awjuh.json';
 const QA=()=>window.QAPI;
 async function ajLoad(){try{if(tok()){const f=await gh(AJF);ajSha=f.sha;AJ=JSON.parse(b64d(f.content))}else{const r=await fetch(AJF+'?t='+Date.now());AJ=await r.json();ajSha=null}}catch(e){AJ=AJ||{v:1,sources:{},verses:{}}}}
-async function ajSave(msg,what){if(!(await ensureTokFile(msg)))return false;msg.textContent='جارٍ الحفظ…';
+let ajRetry=null;
+async function ajSave(msg,what){if(!(await ensureTokFile(msg))){ajRetry=async()=>{if(await ajSave($('aj-msg'),what)){delete AJ._dirty;ajRetry=null;await ajDraw();$('aj-msg').textContent='تم الحفظ ✓'}};return false}msg.textContent='جارٍ الحفظ…';
  try{const body={message:what,content:b64e(JSON.stringify(AJ,null,0)),sha:ajSha};const r=await gh(AJF,{method:'PUT',body:JSON.stringify(body)});ajSha=r.content.sha;msg.textContent='تم الحفظ ✓';return true}catch(e){msg.textContent='تعذّر الحفظ، حاول مرة أخرى.';return false}}
 const why=e=>/^401/.test(e.message)?'المفتاح غير صحيح أو انتهت صلاحيته. أنشئ مفتاحاً جديداً وانسخه كاملاً.':/^(403|404)/.test(e.message)?'المفتاح يعمل، لكنه لا يملك صلاحية على مستودع qiraat. تأكد من اختيار qiraat، وصلاحية Contents: Read and write.':'تعذّر الاتصال بـ GitHub ('+e.message+'). تأكد من الإنترنت، وافتح الموقع في المتصفح نفسه لا داخل Claude، ثم حاول مرة أخرى.';
 async function ensureTokFile(msg){if(tok()&&ajSha)return true;const box=$('aj-key');
- if(!tok()){if(box.hidden){box.hidden=false;$('aj-k').focus();msg.textContent='أدخل مفتاح الحفظ ثم اضغط مرة أخرى.';return false}const v=$('aj-k').value.replace(/[^\x21-\x7E]/g,'');if(!v)return false;try{sessionStorage.setItem(TKEY,v)}catch(_){}}
+ if(!tok()){if(box.hidden){box.hidden=false;$('aj-k').focus();msg.textContent='الصق مفتاح الحفظ ثم اضغط «حفظ».';return false}const v=$('aj-k').value.replace(/[^\x21-\x7E]/g,'');if(!v)return false;try{sessionStorage.setItem(TKEY,v)}catch(_){}}
  try{const f=await gh(AJF);ajSha=f.sha;const fresh=JSON.parse(b64d(f.content));box.hidden=true;
   if(JSON.stringify(fresh.verses)!==JSON.stringify(AJ.verses)&&!AJ._dirty){AJ=fresh}return true}catch(e){try{sessionStorage.removeItem(TKEY)}catch(_){}box.hidden=false;$('aj-k').value='';msg.textContent=why(e);return false}}
 async function ajInit(){if(!AJ){$('aj').innerHTML='<div class="tz-load">جارٍ التحميل…</div>';await ajLoad()}ajDraw()}
@@ -219,7 +220,7 @@ async function ajDraw(){const {SN,SC,R10,RN,loadQ}=QA();const Q=await loadQ();co
   <label class="f"><span>الجزء والصفحة</span><input id="aj-p" placeholder="مثال: ج١ ص٤٥"></label>
   <label class="f"><span>الرابط (للمواقع)</span><input id="aj-u" dir="ltr" placeholder="https://"></label>
   <div class="f full"><button class="btn pri" type="submit">حفظ الوجه (مسودة)</button></div></form></details>
- <div id="aj-key" class="tz-form" hidden><label class="f"><span>مفتاح الحفظ</span><input id="aj-k" type="password" autocomplete="off" dir="ltr"></label></div>
+ <div id="aj-key" class="tz-form aj-key" hidden><label class="f"><span>مفتاح الحفظ</span><input id="aj-k" type="password" autocomplete="off" dir="ltr"></label><div class="f" style="align-self:end"><button class="btn pri" type="button" id="aj-kgo">حفظ</button></div></div>
  <p id="aj-msg" class="sm" aria-live="polite"></p>`;
  $('aj-s').onchange=e=>{ajS=+e.target.value;ajA=1;ajW=null;ajDraw()};$('aj-a').onchange=e=>{ajA=+e.target.value;ajW=null;ajDraw()};
  $('aj-nextd').onclick=()=>{const ks=Object.keys(AJ.verses).filter(k=>AJ.verses[k].some(x=>x.st!='ok')).map(k=>k.split(':').map(Number)).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const n=ks.find(([s,a])=>s>ajS||(s==ajS&&a>ajA))||ks[0];if(n){[ajS,ajA]=n;ajW=null;ajDraw()}else $('aj-msg').textContent='لا أوجه قيد المراجعة.'};
@@ -227,6 +228,7 @@ async function ajDraw(){const {SN,SC,R10,RN,loadQ}=QA();const Q=await loadQ();co
  document.querySelectorAll('.aj-x').forEach(b=>b.onclick=()=>{b.classList.contains('on')?(b.classList.contains('kh')?b.classList.remove('on','kh'):b.classList.add('kh')):b.classList.add('on')});
  $('aj-base').onchange=e=>document.querySelector('.aj-rv').style.display=e.target.checked?'none':'';
  const msg=$('aj-msg');
+ $('aj-kgo').onclick=()=>{if(ajRetry)ajRetry();else msg.textContent='اضغط «اعتماد» على الوجه المطلوب.'};$('aj-k').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('aj-kgo').click()}};
  document.querySelectorAll('[data-ok]').forEach(b=>b.onclick=async()=>{L[+b.dataset.ok].st='ok';AJ._dirty=1;if(await ajSave(msg,'اعتماد وجه: '+key)){delete AJ._dirty;await ajDraw();$('aj-msg').textContent='تم الحفظ ✓'}});
  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{const x=L[+b.dataset.del];if(!confirm('حذف هذا الوجه؟'))return;L.splice(+b.dataset.del,1);if(!L.length)delete AJ.verses[key];AJ._dirty=1;if(await ajSave(msg,'حذف وجه: '+key)){delete AJ._dirty;await ajDraw();$('aj-msg').textContent='تم الحفظ ✓'}});
  const oa=$('aj-okall');if(oa)oa.onclick=async()=>{L.forEach(x=>x.st='ok');AJ._dirty=1;if(await ajSave(msg,'اعتماد أوجه الآية: '+key)){delete AJ._dirty;await ajDraw();$('aj-msg').textContent='تم الحفظ ✓'}};

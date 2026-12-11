@@ -120,8 +120,8 @@ async function admin(){$('adm').innerHTML='<div class="tz-load">جارٍ الت�
  try{if(tok()){const f=await gh(FILE);sha=f.sha;D=JSON.parse(b64d(f.content))}else{await load(true);D=JSON.parse(JSON.stringify(A));sha=null}}catch(e){try{sessionStorage.removeItem(TKEY)}catch(_){}await load(true).catch(()=>{});D=JSON.parse(JSON.stringify(A||{courses:[]}));sha=null}
  admDraw()}
 async function ensureTok(msg){if(tok()&&sha)return true;
- if(!tok()){const box=$('adm-key');if(box.hidden){box.hidden=false;$('adm-k').focus();msg.textContent='';return false}const v=$('adm-k').value.trim();if(!v){$('adm-k').focus();return false}try{sessionStorage.setItem(TKEY,v)}catch(_){}}
- try{const f=await gh(FILE);sha=f.sha;$('adm-key').hidden=true;return true}catch(e){try{sessionStorage.removeItem(TKEY)}catch(_){}$('adm-key').hidden=false;$('adm-k').value='';msg.textContent='المفتاح غير صحيح.';return false}}
+ if(!tok()){const box=$('adm-key');if(box.hidden){box.hidden=false;$('adm-k').focus();msg.textContent='';return false}const v=$('adm-k').value.replace(/[^\x21-\x7E]/g,'');if(!v){$('adm-k').focus();return false}try{sessionStorage.setItem(TKEY,v)}catch(_){}}
+ try{const f=await gh(FILE);sha=f.sha;$('adm-key').hidden=true;return true}catch(e){try{sessionStorage.removeItem(TKEY)}catch(_){}$('adm-key').hidden=false;$('adm-k').value='';msg.textContent=why(e);return false}}
 let TAB='awjuh';
 const FIELDS={ann:[['title','عنوان الدورة'],['status','الحالة','sel',['التسجيل مفتوح','قريباً','اكتمل العدد','انتهت']],['level','الفئة المستهدفة'],['desc','الوصف','area'],['date','الموعد'],['platform','المنصة'],['fee','الرسوم'],['by','المقدّم'],['more','رابط إضافي (اختياري)'],['moreLabel','نص الرابط الإضافي']],
  mat:[['title','العنوان'],['cat','القسم','sel',Object.keys(CATS)],['desc','وصف مختصر','area'],['url','الرابط أو الملف']]};
@@ -188,10 +188,11 @@ const QA=()=>window.QAPI;
 async function ajLoad(){try{if(tok()){const f=await gh(AJF);ajSha=f.sha;AJ=JSON.parse(b64d(f.content))}else{const r=await fetch(AJF+'?t='+Date.now());AJ=await r.json();ajSha=null}}catch(e){AJ=AJ||{v:1,sources:{},verses:{}}}}
 async function ajSave(msg,what){if(!(await ensureTokFile(msg)))return false;msg.textContent='جارٍ الحفظ…';
  try{const body={message:what,content:b64e(JSON.stringify(AJ,null,0)),sha:ajSha};const r=await gh(AJF,{method:'PUT',body:JSON.stringify(body)});ajSha=r.content.sha;msg.textContent='تم الحفظ ✓';return true}catch(e){msg.textContent='تعذّر الحفظ، حاول مرة أخرى.';return false}}
+const why=e=>/^401/.test(e.message)?'المفتاح غير صحيح أو انتهت صلاحيته. أنشئ مفتاحاً جديداً وانسخه كاملاً.':/^(403|404)/.test(e.message)?'المفتاح يعمل، لكنه لا يملك صلاحية على مستودع qiraat. تأكد من اختيار qiraat، وصلاحية Contents: Read and write.':'تعذّر الاتصال بـ GitHub ('+e.message.slice(0,3)+'). حاول مرة أخرى.';
 async function ensureTokFile(msg){if(tok()&&ajSha)return true;const box=$('aj-key');
- if(!tok()){if(box.hidden){box.hidden=false;$('aj-k').focus();msg.textContent='أدخل مفتاح الحفظ ثم اضغط مرة أخرى.';return false}const v=$('aj-k').value.trim();if(!v)return false;try{sessionStorage.setItem(TKEY,v)}catch(_){}}
+ if(!tok()){if(box.hidden){box.hidden=false;$('aj-k').focus();msg.textContent='أدخل مفتاح الحفظ ثم اضغط مرة أخرى.';return false}const v=$('aj-k').value.replace(/[^\x21-\x7E]/g,'');if(!v)return false;try{sessionStorage.setItem(TKEY,v)}catch(_){}}
  try{const f=await gh(AJF);ajSha=f.sha;const fresh=JSON.parse(b64d(f.content));box.hidden=true;
-  if(JSON.stringify(fresh.verses)!==JSON.stringify(AJ.verses)&&!AJ._dirty){AJ=fresh}return true}catch(e){try{sessionStorage.removeItem(TKEY)}catch(_){}box.hidden=false;$('aj-k').value='';msg.textContent='المفتاح غير صحيح.';return false}}
+  if(JSON.stringify(fresh.verses)!==JSON.stringify(AJ.verses)&&!AJ._dirty){AJ=fresh}return true}catch(e){try{sessionStorage.removeItem(TKEY)}catch(_){}box.hidden=false;$('aj-k').value='';msg.textContent=why(e);return false}}
 async function ajInit(){if(!AJ){$('aj').innerHTML='<div class="tz-load">جارٍ التحميل…</div>';await ajLoad()}ajDraw()}
 async function ajDraw(){const {SN,SC,R10,RN,loadQ}=QA();const Q=await loadQ();const key=ajS+':'+ajA,L=(AJ.verses[key]||[]);const ws=Q[ajS-1][ajA-1].split(' ');
  const all=Object.entries(AJ.verses).flatMap(([k,l])=>l.map(x=>[k,x]));const nd=all.filter(([,x])=>x.st!='ok').length,nk=all.length-nd;

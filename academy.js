@@ -109,7 +109,7 @@ function draw(c,cert){const W=1600,H=1130,cv=document.createElement('canvas');cv
 const TKEY='tibyan-gh-token';
 let D=null,sha=null;
 const tok=()=>{try{return sessionStorage.getItem(TKEY)||''}catch(e){return ''}};
-async function gh(path,opt={}){const r=await fetch('https://api.github.com/repos/'+REPO+'/contents/'+path,{...opt,headers:{Authorization:'Bearer '+tok(),Accept:'application/vnd.github+json',...(opt.headers||{})}});if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,140));return r.json()}
+async function gh(path,opt={}){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),30000);let r;try{r=await fetch('https://api.github.com/repos/'+REPO+'/contents/'+path+(opt.method?'':'?t='+Date.now()),{...opt,signal:ac.signal,cache:'no-store',headers:{Authorization:'Bearer '+tok(),Accept:'application/vnd.github+json',...(opt.headers||{})}})}catch(e){throw new Error(e.name=='AbortError'?'انتهت مهلة الاتصال':'لا اتصال')}finally{clearTimeout(tm)}if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,140));return r.json()}
 const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
 const b64e=s=>{const b=new TextEncoder().encode(s);let x='';b.forEach(c=>x+=String.fromCharCode(c));return btoa(x)};
 function admLogin(msg){$('adm').innerHTML=`<section class="card pg"><h2>لوحة الإدارة</h2>
@@ -188,7 +188,7 @@ const QA=()=>window.QAPI;
 async function ajLoad(){try{if(tok()){const f=await gh(AJF);ajSha=f.sha;AJ=JSON.parse(b64d(f.content))}else{const r=await fetch(AJF+'?t='+Date.now());AJ=await r.json();ajSha=null}}catch(e){AJ=AJ||{v:1,sources:{},verses:{}}}}
 async function ajSave(msg,what){if(!(await ensureTokFile(msg)))return false;msg.textContent='جارٍ الحفظ…';
  try{const body={message:what,content:b64e(JSON.stringify(AJ,null,0)),sha:ajSha};const r=await gh(AJF,{method:'PUT',body:JSON.stringify(body)});ajSha=r.content.sha;msg.textContent='تم الحفظ ✓';return true}catch(e){msg.textContent='تعذّر الحفظ، حاول مرة أخرى.';return false}}
-const why=e=>/^401/.test(e.message)?'المفتاح غير صحيح أو انتهت صلاحيته. أنشئ مفتاحاً جديداً وانسخه كاملاً.':/^(403|404)/.test(e.message)?'المفتاح يعمل، لكنه لا يملك صلاحية على مستودع qiraat. تأكد من اختيار qiraat، وصلاحية Contents: Read and write.':'تعذّر الاتصال بـ GitHub ('+e.message.slice(0,3)+'). حاول مرة أخرى.';
+const why=e=>/^401/.test(e.message)?'المفتاح غير صحيح أو انتهت صلاحيته. أنشئ مفتاحاً جديداً وانسخه كاملاً.':/^(403|404)/.test(e.message)?'المفتاح يعمل، لكنه لا يملك صلاحية على مستودع qiraat. تأكد من اختيار qiraat، وصلاحية Contents: Read and write.':'تعذّر الاتصال بـ GitHub ('+e.message+'). تأكد من الإنترنت، وافتح الموقع في المتصفح نفسه لا داخل Claude، ثم حاول مرة أخرى.';
 async function ensureTokFile(msg){if(tok()&&ajSha)return true;const box=$('aj-key');
  if(!tok()){if(box.hidden){box.hidden=false;$('aj-k').focus();msg.textContent='أدخل مفتاح الحفظ ثم اضغط مرة أخرى.';return false}const v=$('aj-k').value.replace(/[^\x21-\x7E]/g,'');if(!v)return false;try{sessionStorage.setItem(TKEY,v)}catch(_){}}
  try{const f=await gh(AJF);ajSha=f.sha;const fresh=JSON.parse(b64d(f.content));box.hidden=true;

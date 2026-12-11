@@ -14,7 +14,7 @@ const link=(s,a)=>`#s${s}-a${a}`;
 const ref=(s,a)=>`${SN[s-1]} ${ar(a)}`;
 /* القراءات في الكلمة: لكل راوٍ ما يقرأ به */
 function rowsOf(V,i){const kk=V.k[i],ws=V.w.split(' '),wi=parseInt(i),bs=kk.find(v=>v.base),k=kk.filter(v=>!v.base),named=new Set(k.flatMap(v=>v.r)),kh=k.flatMap(v=>v.kh||[]);
- const base=ALL.filter(x=>!named.has(x)||kh.includes(x));
+ const base=(V.ten?window.QAPI.ALL10:ALL).filter(x=>!named.has(x)||kh.includes(x));
  return [...k.map(v=>({t:v.t||ws[wi],n:v.n,ids:v.r,kh:[...(v.kh||[]),...(v.kx||[])]})),{t:ws[wi],n:bs?bs.n:'كما في الآية',ids:base,kh,base:1}].filter(r=>r.ids.length)}
 const USUL=/صلة|مد|البدل|إمالة|الإمالة|تقليل|التقليل|إبدال|الإبدال|تسهيل|التسهيل|النقل|السكت|تغليظ|ترقيق|إدغام|الإدغام|الإظهار|وقفا|وقفاً|الوقف/;
 function entries(){const out=[];SURAHS().forEach(s=>D[s].forEach((V,a)=>{if(!V)return;const ws=V.w.split(' ');Object.keys(V.k).forEach(i=>{const rs=rowsOf(V,i);const nb=rs.filter(r=>!r.base);

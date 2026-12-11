@@ -122,7 +122,7 @@ async function admin(){$('adm').innerHTML='<div class="tz-load">جارٍ الت�
 async function ensureTok(msg){if(tok()&&sha)return true;
  if(!tok()){const box=$('adm-key');if(box.hidden){box.hidden=false;$('adm-k').focus();msg.textContent='';return false}const v=$('adm-k').value.trim();if(!v){$('adm-k').focus();return false}try{sessionStorage.setItem(TKEY,v)}catch(_){}}
  try{const f=await gh(FILE);sha=f.sha;$('adm-key').hidden=true;return true}catch(e){try{sessionStorage.removeItem(TKEY)}catch(_){}$('adm-key').hidden=false;$('adm-k').value='';msg.textContent='المفتاح غير صحيح.';return false}}
-let TAB='courses';
+let TAB='awjuh';
 const FIELDS={ann:[['title','عنوان الدورة'],['status','الحالة','sel',['التسجيل مفتوح','قريباً','اكتمل العدد','انتهت']],['level','الفئة المستهدفة'],['desc','الوصف','area'],['date','الموعد'],['platform','المنصة'],['fee','الرسوم'],['by','المقدّم'],['more','رابط إضافي (اختياري)'],['moreLabel','نص الرابط الإضافي']],
  mat:[['title','العنوان'],['cat','القسم','sel',Object.keys(CATS)],['desc','وصف مختصر','area'],['url','الرابط أو الملف']]};
 const NEW={ann:()=>({title:'دورة جديدة',status:'التسجيل مفتوح',level:'',desc:'',date:'يُحدَّد عند اكتمال العدد',platform:'Google Meet',fee:'مجانية',by:'أ. أنس حسام عكيلة',more:'',moreLabel:''}),mat:()=>({title:'مادة جديدة',cat:'muallafat',desc:'',url:''})};
@@ -131,10 +131,10 @@ function listEd(key,open){const L=D[key]=D[key]||[];return L.map((o,i)=>`<detail
  ${key=='mat'?`<label class="f full"><span>أو ارفع ملفاً (PDF أو صورة أو صوت، حتى ٢٥ ميغابايت)</span><input type="file" data-up="${i}"></label>`:''}</div>
  <p>${i>0?`<button class="btn" type="button" data-mv="${key}-${i}-${i-1}">↑ تقديم</button> `:''}<button class="btn" type="button" data-rm="${key}-${i}">حذف</button></p></details>`).join('')+`<p><button class="btn" type="button" data-new="${key}">+ ${key=='ann'?'إعلان دورة':'مادة'}</button></p>`}
 function admDraw(open){
- const tabs=[['courses','الدورات والاختبارات'],['ann','إعلانات الدورات'],['mat','المواد']];
+ const tabs=[['awjuh','إدخال الأوجه ومراجعتها'],['courses','الدورات والاختبارات'],['ann','إعلانات الدورات'],['mat','المواد']];
  $('adm').innerHTML=`<section class="card pg"><div class="adm-top"><h2>لوحة المشرف</h2><span><button class="btn" id="adm-out" type="button">خروج</button></span></div>
  <div class="adm-tabs">${tabs.map(([k,t])=>`<button type="button" class="btn${TAB==k?' pri':''}" data-tab="${k}">${t}</button>`).join('')}</div>
- ${TAB!='courses'?`<p class="sm">${TAB=='ann'?'الإعلانات تظهر في الصفحة الرئيسية تحت «دورات تِبيان». زر التسجيل عبر واتساب يظهر فقط إذا كانت الحالة «التسجيل مفتوح».':'المواد تظهر في المكتبة داخل القسم الذي تختاره. ضع رابطاً (يوتيوب، Drive…) أو ارفع ملفاً.'}</p>${listEd(TAB,open)}`:`
+ ${TAB=='awjuh'?'<div id="aj"></div>':TAB!='courses'?`<p class="sm">${TAB=='ann'?'الإعلانات تظهر في الصفحة الرئيسية تحت «دورات تِبيان». زر التسجيل عبر واتساب يظهر فقط إذا كانت الحالة «التسجيل مفتوح».':'المواد تظهر في المكتبة داخل القسم الذي تختاره. ضع رابطاً (يوتيوب، Drive…) أو ارفع ملفاً.'}</p>${listEd(TAB,open)}`:`
  <div class="tz-form"><label class="f"><span>درجة النجاح (٪)</span><input id="adm-pass" type="number" min="1" max="100" value="${D.pass}"></label><label class="f"><span>عدد المحاولات لكل اختبار (٠ = غير محدود)</span><input id="adm-att" type="number" min="0" max="20" value="${D.attempts||0}"></label><label class="f"><span>عدد الأسئلة في كل اختبار</span><input id="adm-per" type="number" min="1" max="20" value="${D.per||5}"></label><label class="f"><span>نسبة المشاهدة قبل الاختبار (٪)</span><input id="adm-watch" type="number" min="0" max="100" value="${D.watch??80}"></label></div>
  ${D.courses.map((c,ci)=>`<details class="adm-c" ${open==ci?'open':''}><summary><b>${esc(c.title)}</b> <small>${an(c.lectures.length)} محاضرة</small></summary>
   <div class="tz-form"><label class="f"><span>اسم الدورة</span><input data-c="${ci}" data-k="title" value="${esc(c.title)}"></label><label class="f"><span>المقدّم</span><input data-c="${ci}" data-k="by" value="${esc(c.by)}"></label><label class="f full"><span>وصف مختصر</span><input data-c="${ci}" data-k="desc" value="${esc(c.desc)}"></label><label class="f full"><span>رابط قائمة التشغيل على يوتيوب</span><input data-c="${ci}" data-k="playlist" dir="ltr" value="https://www.youtube.com/playlist?list=${esc(c.playlist)}"></label></div>
@@ -143,7 +143,7 @@ function admDraw(open){
    <button class="btn" type="button" data-add-q="${ci}-${li}">+ سؤال</button></div>`).join('')}
   <p><button class="btn" type="button" data-add-l="${ci}">+ محاضرة</button> <button class="btn" type="button" data-del-c="${ci}">حذف الدورة</button></p></details>`).join('')}
  <p><button class="btn" type="button" id="adm-addc">+ دورة جديدة</button></p>`}
- <div id="adm-key" class="tz-form" hidden><label class="f"><span>مفتاح الحفظ</span><input id="adm-k" type="password" autocomplete="off" dir="ltr"></label></div><p class="adm-save"><button class="btn pri" type="button" id="adm-save">حفظ ونشر التعديلات</button> <span id="adm-msg" class="sm" aria-live="polite"></span></p>
+ ${TAB=='awjuh'?'':`<div id="adm-key" class="tz-form" hidden><label class="f"><span>مفتاح الحفظ</span><input id="adm-k" type="password" autocomplete="off" dir="ltr"></label></div><p class="adm-save"><button class="btn pri" type="button" id="adm-save">حفظ ونشر التعديلات</button> <span id="adm-msg" class="sm" aria-live="polite"></span></p>`}
  ${TAB=='courses'?'<p class="sm">ضع علامة الدائرة بجانب الخيار الصحيح في كل سؤال. السؤال بلا خيار صحيح لا يُحفظ. أضف لكل محاضرة أسئلة أكثر من عدد أسئلة الاختبار (مثلاً ١٠ أو ١٥)، فيأخذ كل اختبار منها أسئلة مختلفة عن المحاولة السابقة.</p>':''}</section>`;
  const W=$('adm');
  W.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{TAB=b.dataset.tab;admDraw()});
@@ -155,6 +155,7 @@ function admDraw(open){
   if(!(await ensureTok(msg))){msg.textContent='أدخل مفتاح الحفظ ثم اختر الملف مرة أخرى.';return}msg.textContent='جارٍ رفع الملف…';try{const buf=new Uint8Array(await f.arrayBuffer());let x='';for(let k=0;k<buf.length;k+=32768)x+=String.fromCharCode.apply(null,buf.subarray(k,k+32768));
   const ext=(f.name.match(/\.\w+$/)||[''])[0].toLowerCase();const path='files/'+Date.now().toString(36)+ext;
   await gh(path,{method:'PUT',body:JSON.stringify({message:'رفع ملف: '+f.name,content:btoa(x)})});D.mat[i].url=path;admDraw(i);$('adm-msg').textContent='رُفع الملف. اضغط «حفظ ونشر» لإظهاره.'}catch(e){msg.textContent='تعذّر رفع الملف.'}});
+ if(TAB=='awjuh'){bindOut();ajInit();return}
  if(TAB!='courses'){bindSave();bindOut();return}
  W.querySelectorAll('input[data-k]').forEach(inp=>inp.addEventListener('input',()=>{const c=D.courses[+inp.dataset.c],k=inp.dataset.k;if(k=='playlist'){const m=inp.value.match(/list=([\w-]+)/);c.playlist=m?m[1]:inp.value.trim()}else if(k=='ltitle')c.lectures[+inp.dataset.l].title=inp.value;else if(k=='qt')c.lectures[+inp.dataset.l].q[+inp.dataset.q].t=inp.value;else if(k=='qo')c.lectures[+inp.dataset.l].q[+inp.dataset.q].o[+inp.dataset.o]=inp.value;else if(k=='qa'){if(inp.checked)c.lectures[+inp.dataset.l].q[+inp.dataset.q].a=+inp.value}else c[k]=inp.value}));
  W.querySelectorAll('input[data-k=qa]').forEach(inp=>inp.addEventListener('change',()=>{D.courses[+inp.dataset.c].lectures[+inp.dataset.l].q[+inp.dataset.q].a=+inp.value}));
@@ -179,6 +180,62 @@ async function route(h){
  try{await load()}catch(e){root().innerHTML='<div class="tz-load">تعذّر تحميل الأكاديمية.</div>';return}
  let m;if((m=h.match(/^c-([\w]+)$/)))coursePage(m[1]);else if((m=h.match(/^l-([\w]+)-(\d+)$/)))lecture(m[1],+m[2]);else if((m=h.match(/^cert-([\w]+)$/)))certPage(m[1]);else if(h=='login')loginPage();else home();
 }
+
+/* ---------- إدخال الأوجه القرائية ومراجعتها (awjuh.json) ---------- */
+let AJ=null,ajSha=null,ajS=2,ajA=21,ajW=null;
+const AJF='awjuh.json';
+const QA=()=>window.QAPI;
+async function ajLoad(){try{if(tok()){const f=await gh(AJF);ajSha=f.sha;AJ=JSON.parse(b64d(f.content))}else{const r=await fetch(AJF+'?t='+Date.now());AJ=await r.json();ajSha=null}}catch(e){AJ=AJ||{v:1,sources:{},verses:{}}}}
+async function ajSave(msg,what){if(!(await ensureTokFile(msg)))return false;msg.textContent='جارٍ الحفظ…';
+ try{const body={message:what,content:b64e(JSON.stringify(AJ,null,0)),sha:ajSha};const r=await gh(AJF,{method:'PUT',body:JSON.stringify(body)});ajSha=r.content.sha;msg.textContent='تم الحفظ ✓';return true}catch(e){msg.textContent='تعذّر الحفظ، حاول مرة أخرى.';return false}}
+async function ensureTokFile(msg){if(tok()&&ajSha)return true;const box=$('aj-key');
+ if(!tok()){if(box.hidden){box.hidden=false;$('aj-k').focus();msg.textContent='أدخل مفتاح الحفظ ثم اضغط مرة أخرى.';return false}const v=$('aj-k').value.trim();if(!v)return false;try{sessionStorage.setItem(TKEY,v)}catch(_){}}
+ try{const f=await gh(AJF);ajSha=f.sha;const fresh=JSON.parse(b64d(f.content));box.hidden=true;
+  if(JSON.stringify(fresh.verses)!==JSON.stringify(AJ.verses)&&!AJ._dirty){AJ=fresh}return true}catch(e){try{sessionStorage.removeItem(TKEY)}catch(_){}box.hidden=false;$('aj-k').value='';msg.textContent='المفتاح غير صحيح.';return false}}
+async function ajInit(){if(!AJ){$('aj').innerHTML='<div class="tz-load">جارٍ التحميل…</div>';await ajLoad()}ajDraw()}
+async function ajDraw(){const {SN,SC,R10,RN,loadQ}=QA();const Q=await loadQ();const key=ajS+':'+ajA,L=(AJ.verses[key]||[]);const ws=Q[ajS-1][ajA-1].split(' ');
+ const all=Object.entries(AJ.verses).flatMap(([k,l])=>l.map(x=>[k,x]));const nd=all.filter(([,x])=>x.st!='ok').length,nk=all.length-nd;
+ const groups={};L.forEach((x,i)=>{(groups[x.w+'#'+x.g]=groups[x.w+'#'+x.g]||[]).push([x,i])});
+ const srcOpt=Object.entries(AJ.sources).map(([id,v])=>`<option value="${id}">${esc(v.t)}</option>`).join('');
+ $('aj').innerHTML=`<p class="sm">قاعدة الأوجه: ${an(all.length)} وجهاً، منها ${an(nk)} معتمد و${an(nd)} قيد المراجعة. كل وجه يُدخل مع مصدره، ولا يظهر للطلاب على أنه معتمد حتى تعتمده.</p>
+ <div class="tz-form aj-sel"><label class="f"><span>السورة</span><select id="aj-s">${SN.map((n,i)=>`<option value="${i+1}" ${i+1==ajS?'selected':''}>${an(i+1)}. ${n}</option>`).join('')}</select></label><label class="f"><span>الآية</span><select id="aj-a">${Array.from({length:SC[ajS-1]},(_,i)=>`<option value="${i+1}" ${i+1==ajA?'selected':''}>${an(i+1)}${AJ.verses[ajS+':'+(i+1)]?' ✦':''}</option>`).join('')}</select></label>
+ <div class="f" style="align-self:end"><button class="btn" type="button" id="aj-nextd">الآية التالية قيد المراجعة ←</button></div></div>
+ <p class="aj-ay">${ws.map((w,i)=>`<button type="button" class="aj-w${ajW==i?' on':''}${L.some(x=>x.w==i)?' has':''}" data-w="${i}">${w}</button>`).join(' ')}</p>
+ <h3 class="ah3">أوجه الآية (${an(L.length)})</h3>
+ ${Object.keys(groups).length?Object.entries(groups).sort((a,b)=>parseInt(a[0])-parseInt(b[0])).map(([k,G])=>`<div class="aj-g"><div class="aj-gh"><b>${ws[G[0][0].w]}</b> <span class="sm">${esc(G[0][0].g)} · ${G[0][0].cat=='farsh'?'فرش':'أصول'}</span></div>
+  ${G.map(([x,i])=>`<div class="aj-r ${x.st=='ok'?'ok':''}"><div><b>${x.base?'الباقون':esc(x.r.map(id=>RN[id]+((x.kh||[]).includes(id)?' (بخلف)':'')).join('، '))}</b>: ${esc(x.n)}${x.t?` <span class="aj-t">${esc(x.t)}</span>`:''}<br><small class="sm">${(x.src||[]).map(z=>esc((AJ.sources[z.s]||{}).t||z.s)+(z.p?' · '+esc(z.p):'')).join('، ')}</small></div>
+  <div class="aj-b">${x.st=='ok'?'<span class="tag ok">معتمد</span>':`<button class="btn pri" type="button" data-ok="${i}">اعتماد</button>`}<button class="btn" type="button" data-del="${i}">حذف</button></div></div>`).join('')}</div>`).join('')+`<p><button class="btn pri" type="button" id="aj-okall">اعتماد كل أوجه الآية</button></p>`:'<p class="sm">لا أوجه مُدخلة لهذه الآية. اختر كلمة من الآية لإضافة وجه.</p>'}
+ <details class="aj-add" ${ajW!=null?'open':''}><summary class="btn">+ إضافة وجه${ajW!=null?' لكلمة «'+ws[ajW]+'»':''}</summary>
+ <form id="aj-f" class="tz-form">
+  <label class="f"><span>الكلمة</span><select id="aj-w">${ws.map((w,i)=>`<option value="${i}" ${ajW==i?'selected':''}>${an(i+1)}. ${w}</option>`).join('')}</select></label>
+  <label class="f"><span>الباب</span><input id="aj-g" list="aj-bab" required placeholder="مثال: ميم الجمع"><datalist id="aj-bab">${['ميم الجمع','هاء الكناية','المد والقصر','مد البدل','الهمزتان','الهمز المفرد','النقل والسكت','وقف حمزة','الهمز المتطرف وقفاً','الإدغام الكبير','الإدغام الصغير','الغنة','الإمالة','هاء التأنيث','الراءات','اللامات','ياءات الإضافة','ياءات الزوائد','الوقف على المرسوم','فرش'].map(b=>`<option value="${b}">`).join('')}</datalist></label>
+  <label class="f"><span>النوع</span><select id="aj-c"><option value="usul">أصول</option><option value="farsh">فرش</option></select></label>
+  <label class="f full"><span>الوجه (الوصف)</span><input id="aj-n" required placeholder="مثال: بصلة ميم الجمع وصلاً"></label>
+  <label class="f"><span>الكلمة بهذا الوجه (اختياري)</span><input id="aj-t" placeholder="مثال: لَكُمُو"></label>
+  <label class="f"><span><input type="checkbox" id="aj-base"> هذا وصف قراءة الباقين</span></label>
+  <div class="f full aj-rv"><span>الرواة (اضغط مرة للرواية، ومرتين لـ«بخلف عنه»)</span>${R10.map(([q,rs])=>`<div class="aj-q"><b>${q}</b>${rs.map(([id,n])=>`<button type="button" class="aj-x" data-id="${id}">${n}</button>`).join('')}</div>`).join('')}</div>
+  <label class="f full"><span>المصدر</span><select id="aj-src">${srcOpt}</select></label>
+  <label class="f"><span>الجزء والصفحة</span><input id="aj-p" placeholder="مثال: ج١ ص٤٥"></label>
+  <label class="f"><span>الرابط (للمواقع)</span><input id="aj-u" dir="ltr" placeholder="https://"></label>
+  <div class="f full"><button class="btn pri" type="submit">حفظ الوجه (مسودة)</button></div></form></details>
+ <div id="aj-key" class="tz-form" hidden><label class="f"><span>مفتاح الحفظ</span><input id="aj-k" type="password" autocomplete="off" dir="ltr"></label></div>
+ <p id="aj-msg" class="sm" aria-live="polite"></p>`;
+ $('aj-s').onchange=e=>{ajS=+e.target.value;ajA=1;ajW=null;ajDraw()};$('aj-a').onchange=e=>{ajA=+e.target.value;ajW=null;ajDraw()};
+ $('aj-nextd').onclick=()=>{const ks=Object.keys(AJ.verses).filter(k=>AJ.verses[k].some(x=>x.st!='ok')).map(k=>k.split(':').map(Number)).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const n=ks.find(([s,a])=>s>ajS||(s==ajS&&a>ajA))||ks[0];if(n){[ajS,ajA]=n;ajW=null;ajDraw()}else $('aj-msg').textContent='لا أوجه قيد المراجعة.'};
+ document.querySelectorAll('.aj-w').forEach(b=>b.onclick=()=>{ajW=+b.dataset.w;ajDraw()});
+ document.querySelectorAll('.aj-x').forEach(b=>b.onclick=()=>{b.classList.contains('on')?(b.classList.contains('kh')?b.classList.remove('on','kh'):b.classList.add('kh')):b.classList.add('on')});
+ $('aj-base').onchange=e=>document.querySelector('.aj-rv').style.display=e.target.checked?'none':'';
+ const msg=$('aj-msg');
+ document.querySelectorAll('[data-ok]').forEach(b=>b.onclick=async()=>{L[+b.dataset.ok].st='ok';AJ._dirty=1;if(await ajSave(msg,'اعتماد وجه: '+key)){delete AJ._dirty;await ajDraw();$('aj-msg').textContent='تم الحفظ ✓'}});
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{const x=L[+b.dataset.del];if(!confirm('حذف هذا الوجه؟'))return;L.splice(+b.dataset.del,1);if(!L.length)delete AJ.verses[key];AJ._dirty=1;if(await ajSave(msg,'حذف وجه: '+key)){delete AJ._dirty;await ajDraw();$('aj-msg').textContent='تم الحفظ ✓'}});
+ const oa=$('aj-okall');if(oa)oa.onclick=async()=>{L.forEach(x=>x.st='ok');AJ._dirty=1;if(await ajSave(msg,'اعتماد أوجه الآية: '+key)){delete AJ._dirty;await ajDraw();$('aj-msg').textContent='تم الحفظ ✓'}};
+ $('aj-f').onsubmit=async e=>{e.preventDefault();const base=$('aj-base').checked;const on=[...document.querySelectorAll('.aj-x.on')];
+  if(!base&&!on.length){msg.textContent='اختر راوياً واحداً على الأقل.';return}
+  const x={w:+$('aj-w').value,g:$('aj-g').value.trim(),cat:$('aj-c').value,r:base?[]:on.map(b=>b.dataset.id),n:$('aj-n').value.trim(),src:[{s:$('aj-src').value}],st:'draft'};
+  const kh=on.filter(b=>b.classList.contains('kh')).map(b=>b.dataset.id);if(kh.length&&!base)x.kh=kh;if(base)x.base=1;const t=$('aj-t').value.trim();if(t&&!base)x.t=t;
+  const p=$('aj-p').value.trim(),u=$('aj-u').value.trim();if(p)x.src[0].p=p;if(u)x.src[0].u=u;
+  if(!p&&!u){msg.textContent='اذكر الجزء والصفحة أو الرابط، فلا يُدخل وجه بلا توثيق.';return}
+  (AJ.verses[key]=AJ.verses[key]||[]).push(x);AJ._dirty=1;if(await ajSave(msg,'إضافة وجه: '+key)){delete AJ._dirty;ajW=x.w;await ajDraw();$('aj-msg').textContent='حُفظ الوجه مسودةً ✓'}else{AJ.verses[key].pop()}}}
 /* ---------- الإعلانات والمواد على الموقع ---------- */
 const WA='970597198376';
 function annHTML(a){const wa='https://wa.me/'+WA+'?text='+encodeURIComponent(`السلام عليكم، أرغب في التسجيل في دورة «${a.title}» بأكاديمية تِبيان.\nالاسم: \nالبلد: `);const open=(a.status||'').includes('مفتوح');

@@ -646,7 +646,7 @@ const NOTE_I='<svg class="ico" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3.5 
 window.SN=SN;let su=1,ai=1,cur='home';const VIEWS=['home','qurra','awjuh','istilahat','kutubi','mutun','mushaf','muallafat','join','admin','videos','uloom','ashr','academy','about'];
 const total=Object.values(D).reduce((a,v)=>a+v.length,0);
 $('st1').textContent=an(total);
-const RN={};R10.forEach(([q,rs])=>rs.forEach(([id,n])=>RN[id]=n=='الدوري'?'الدوري عن '+(q=='الكسائي'?'الكسائي':'أبي عمرو'):n));
+const RN={};R10.forEach(([q,rs])=>rs.forEach(([id,n])=>RN[id]=n=='الدوري'?'الدوري عن '+(q=='الكسائي'?'الكسائي':'أبي عمرو'):n=='خلف'?'خلف عن حمزة':n));
 function who(ids,kh,RR){const out=[];(RR||R).forEach(([q,rs])=>{const h=rs.filter(([id])=>ids.includes(id));
  if(h.length==2&&!h.some(([id])=>kh.includes(id)))out.push(q);else h.forEach(([id])=>out.push(RN[id]+(kh.includes(id)?' بخلف عنه':'')))});
  return out.length>1?out.slice(0,-1).join('، ')+' و'+out[out.length-1]:out[0]}

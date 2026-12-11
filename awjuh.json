@@ -1,1 +1,3341 @@
-{"v":1,"about":"قاعدة أوجه القراءات العشر الصغرى (الشاطبية والدرة). كل سجل: w رقم الكلمة في الآية، g الباب، cat أصول/فرش، r الرواة، n وصف الوجه، t نص الكلمة بالوجه، kh من له الخلف، base قراءة الباقين، src المصادر، st الحالة (draft مسودة / ok معتمد).","sources":{"nq":{"t":"موسوعة القراءات القرآنية (nquran.com) – العشر الصغرى","k":"site"},"shumus":{"t":"الشموس النيرات في جمع القراءات العشر المتواترات","k":"book"},"manara":{"t":"منارة السائرين في جمع القراءات العشر الصغرى – كوثر الخولي","k":"book"},"nour":{"t":"مصحف نور الإسلام في جمع قراءات خير الكلام – بكر التركماني وفايق البصري","k":"book"},"ithaf":{"t":"إتحاف المهرة في جمع القراءات العشر من طريقي الشاطبية والدرة – قدري بن محمد","k":"book"},"adwa":{"t":"أضواء الفجر في جمع القراءات العشر – عبد الحميد يوسف منصور","k":"book"},"nadra":{"t":"نضرة النعيم في جمع وتحرير القراءات العشر الصغرى – محمود الزبيبي","k":"book"},"amami":{"t":"جمع القراءات العشر الصغرى من طريقي الشاطبية والدرة – محمد العمامي","k":"book"},"nashr":{"t":"النشر في القراءات العشر – ابن الجزري","k":"book"},"tahbir":{"t":"تحبير التيسير في القراءات العشر – ابن الجزري","k":"book"},"budur":{"t":"البدور الزاهرة في القراءات العشر المتواترة – عبد الفتاح القاضي","k":"book"},"shatibiyya":{"t":"حرز الأماني ووجه التهاني (الشاطبية) – الإمام الشاطبي","k":"book"},"durra":{"t":"الدرة المضية في القراءات الثلاث المرضية – ابن الجزري","k":"book"},"taysir":{"t":"التيسير في القراءات السبع – أبو عمرو الداني","k":"book"}},"verses":{"2:21":[{"w":0,"g":"وقف حمزة","cat":"usul","r":["kh","kd"],"n":"بتحقيق الهمزة وصلاً، وله وقفاً التحقيق والتسهيل مع المد والقصر","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=21"}],"st":"draft"},{"w":0,"g":"وقف حمزة","cat":"usul","r":[],"base":1,"n":"بتحقيق الهمزة وصلاً ووقفاً","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=21"}],"st":"draft"},{"w":5,"g":"الإدغام الكبير","cat":"usul","r":["s"],"n":"بالإدغام الكبير (القاف في الكاف)","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=21"}],"st":"draft"},{"w":5,"g":"الإدغام الكبير","cat":"usul","r":[],"base":1,"n":"بالإظهار","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=21"}],"st":"draft"},{"w":5,"g":"ميم الجمع","cat":"usul","r":["q","b","qn","aw","aj"],"n":"بصلة ميم الجمع وصلاً","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=21"}],"st":"draft","kh":["q"],"t":"خَلَقَكُمُو"},{"w":5,"g":"ميم الجمع","cat":"usul","r":[],"base":1,"n":"بترك الصلة","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=21"}],"st":"draft"},{"w":8,"g":"ميم الجمع","cat":"usul","r":["q","b","qn","aw","aj"],"n":"بصلة ميم الجمع وصلاً","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=21"}],"st":"draft","kh":["q"],"t":"قَبْلِكُمُو"},{"w":8,"g":"ميم الجمع","cat":"usul","r":[],"base":1,"n":"بترك الصلة","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=21"}],"st":"ok"},{"w":9,"g":"ميم الجمع","cat":"usul","r":["q","b","qn","aw","aj"],"n":"بصلة ميم الجمع وصلاً","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=21"}],"st":"ok","kh":["q"],"t":"لَعَلَّكُمُو"},{"w":9,"g":"ميم الجمع","cat":"usul","r":[],"base":1,"n":"بترك الصلة","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=21"}],"st":"ok"}],"2:22":[{"w":1,"g":"الإدغام الكبير","cat":"usul","r":["s"],"n":"بالإدغام الكبير في «لكم»","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"}],"st":"draft","kh":"جَعَل لَّكُمُ"},{"w":1,"g":"الإدغام الكبير","cat":"usul","r":[],"base":1,"n":"بالإظهار","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"}],"st":"draft"},{"w":3,"g":"النقل والسكت","cat":"usul","r":["w"],"n":"بالنقل مع ترك السكت","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"}],"st":"draft"},{"w":3,"g":"النقل والسكت","cat":"usul","r":["kh"],"n":"بالسكت وصلاً، ووقفاً بالسكت والنقل","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"}],"st":"draft"},{"w":3,"g":"النقل والسكت","cat":"usul","r":["kd"],"n":"بالسكت وعدمه وصلاً، ووقفاً بالسكت والنقل","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"}],"st":"draft"},{"w":3,"g":"النقل والسكت","cat":"usul","r":[],"base":1,"n":"بترك السكت مع تحقيق الهمزة وصلاً ووقفاً","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"}],"st":"draft"},{"w":4,"g":"الراءات","cat":"usul","r":["w"],"n":"بترقيق الراء في الحالين","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"}],"st":"draft"},{"w":4,"g":"الراءات","cat":"usul","r":[],"base":1,"n":"بتفخيم الراء","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"}],"st":"draft"},{"w":4,"g":"الغنة","cat":"usul","r":["kh"],"n":"بالإدغام بلا غنة","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"}],"st":"draft"},{"w":4,"g":"الغنة","cat":"usul","r":[],"base":1,"n":"بالإدغام مع الغنة","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"}],"st":"draft"},{"w":5,"g":"الهمز المتطرف وقفاً","cat":"usul","r":["h","kh","kd"],"n":"بتحقيق الهمزة وصلاً، ووقفاً بإبدالها ألفاً مع القصر والتوسط والطول","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"}],"st":"draft"},{"w":5,"g":"الهمز المتطرف وقفاً","cat":"usul","r":[],"base":1,"n":"بتحقيق الهمزة وصلاً ووقفاً","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"}],"st":"draft"},{"w":6,"g":"وقف حمزة","cat":"usul","r":["kh","kd"],"n":"بتحقيق الهمزة وصلاً، ووقفاً بالتسهيل مع المد والقصر","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"}],"st":"draft"},{"w":6,"g":"وقف حمزة","cat":"usul","r":[],"base":1,"n":"بتحقيق الهمزة وصلاً ووقفاً","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"}],"st":"draft"},{"w":6,"g":"الغنة","cat":"usul","r":["kh"],"n":"بالإدغام بلا غنة","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"}],"st":"draft"},{"w":6,"g":"الغنة","cat":"usul","r":[],"base":1,"n":"بالإدغام مع الغنة","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"}],"st":"draft"},{"w":7,"g":"وقف حمزة","cat":"usul","r":["kh","kd"],"n":"بتحقيق الهمزة وصلاً، ووقفاً بالتسهيل والتحقيق","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"}],"st":"draft"},{"w":7,"g":"وقف حمزة","cat":"usul","r":[],"base":1,"n":"بتحقيق الهمزة وصلاً ووقفاً","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"}],"st":"draft"},{"w":9,"g":"الهمز المتطرف وقفاً","cat":"usul","r":["h","kh","kd"],"n":"بتحقيق الهمزة وصلاً، ووقفاً بالإبدال مع القصر والتوسط والطول، وبالتسهيل بالروم مع المد والقصر","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"}],"st":"draft"},{"w":9,"g":"الهمز المتطرف وقفاً","cat":"usul","r":[],"base":1,"n":"بتحقيق الهمزة وصلاً ووقفاً","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"}],"st":"draft"},{"w":10,"g":"وقف حمزة","cat":"usul","r":["kh","kd"],"n":"بتحقيق الهمزة وصلاً، ووقفاً بالتسهيل مع المد والقصر","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"}],"st":"draft"},{"w":10,"g":"وقف حمزة","cat":"usul","r":[],"base":1,"n":"بتحقيق الهمزة وصلاً ووقفاً","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"}],"st":"draft"},{"w":11,"g":"وقف حمزة","cat":"usul","r":["kh","kd"],"n":"بتحقيق الهمزة وصلاً، ووقفاً بالتسهيل والتحقيق","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"}],"st":"draft"},{"w":11,"g":"وقف حمزة","cat":"usul","r":[],"base":1,"n":"بتحقيق الهمزة وصلاً ووقفاً","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"}],"st":"draft"},{"w":16,"g":"ميم الجمع","cat":"usul","r":["q","b","qn","aw","aj"],"n":"بصلة ميم الجمع وصلاً","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"}],"st":"draft","kh":["q"],"t":"لَكُمُو"},{"w":16,"g":"ميم الجمع","cat":"usul","r":[],"base":1,"n":"بترك الصلة","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"}],"st":"draft"},{"w":20,"g":"الغنة","cat":"usul","r":["kh"],"n":"بالإدغام بلا غنة","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"}],"st":"draft"},{"w":20,"g":"الغنة","cat":"usul","r":[],"base":1,"n":"بالإدغام مع الغنة","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"}],"st":"draft"},{"w":21,"g":"وقف حمزة","cat":"usul","r":["kh","kd"],"n":"بتحقيق الهمزة وصلاً، ووقفاً بالتسهيل والتحقيق","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"}],"st":"draft"},{"w":21,"g":"وقف حمزة","cat":"usul","r":[],"base":1,"n":"بتحقيق الهمزة وصلاً ووقفاً","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"}],"st":"draft"},{"w":21,"g":"ميم الجمع","cat":"usul","r":["q","b","qn","aw","aj"],"n":"بصلة ميم الجمع وصلاً","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"}],"st":"draft","kh":["q"],"t":"وَأَنتُمُو"},{"w":21,"g":"ميم الجمع","cat":"usul","r":[],"base":1,"n":"بترك الصلة","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"}],"st":"draft"}],"2:23":[{"w":0,"g":"وقف حمزة","cat":"usul","r":["kh","kd"],"n":"بتحقيق الهمزة وصلاً، ووقفاً بالتسهيل والتحقيق","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=23"}],"st":"draft"},{"w":0,"g":"وقف حمزة","cat":"usul","r":[],"base":1,"n":"بتحقيق الهمزة وصلاً ووقفاً","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=23"}],"st":"draft"},{"w":1,"g":"ميم الجمع","cat":"usul","r":["q","b","qn","aw","aj"],"n":"بصلة ميم الجمع وصلاً","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=23"}],"st":"draft","kh":["q"],"t":"كُنتُمُو"},{"w":1,"g":"ميم الجمع","cat":"usul","r":[],"base":1,"n":"بترك الصلة","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=23"}],"st":"draft"},{"w":8,"g":"الهمز المفرد","cat":"usul","r":["w","s","aw","aj"],"n":"بإبدال الهمزة الساكنة ألفاً","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=23"}],"st":"draft","kh":"فَاتُوا"},{"w":8,"g":"الهمز المفرد","cat":"usul","r":["kh","kd"],"n":"بالتحقيق وصلاً، وبالإبدال وقفاً","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=23"}],"st":"draft"},{"w":8,"g":"الهمز المفرد","cat":"usul","r":[],"base":1,"n":"بتحقيق الهمزة وصلاً ووقفاً","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=23"}],"st":"draft"},{"w":9,"g":"هاء التأنيث","cat":"usul","r":["ah","dk"],"n":"بإمالة هاء التأنيث وما قبلها وقفاً","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=23"}],"st":"draft","kh":["ah","dk"]},{"w":9,"g":"هاء التأنيث","cat":"usul","r":[],"base":1,"n":"بفتح هاء التأنيث","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=23"}],"st":"draft"},{"w":13,"g":"وقف حمزة","cat":"usul","r":["kh","kd"],"n":"بتحقيق الهمزة وصلاً، ووقفاً بالتسهيل مع المد والقصر","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=23"}],"st":"draft"},{"w":13,"g":"وقف حمزة","cat":"usul","r":[],"base":1,"n":"بتحقيق الهمزة وصلاً ووقفاً","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=23"}],"st":"draft"},{"w":13,"g":"ميم الجمع","cat":"usul","r":["q","b","qn","aw","aj"],"n":"بصلة ميم الجمع وصلاً","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=23"}],"st":"draft","kh":["q"],"t":"شُهَدَاءَكُمُو"},{"w":13,"g":"ميم الجمع","cat":"usul","r":[],"base":1,"n":"بترك الصلة","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=23"}],"st":"draft"},{"w":18,"g":"ميم الجمع","cat":"usul","r":["q","b","qn","aw","aj"],"n":"بصلة ميم الجمع وصلاً","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=23"}],"st":"draft","kh":["q"],"t":"كُنتُمُو"},{"w":18,"g":"ميم الجمع","cat":"usul","r":[],"base":1,"n":"بترك الصلة","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=23"}],"st":"draft"}],"2:24":[{"w":0,"g":"وقف حمزة","cat":"usul","r":["kh","kd"],"n":"بتحقيق الهمزة وصلاً، ووقفاً بالتسهيل والتحقيق","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=24"}],"st":"draft"},{"w":0,"g":"وقف حمزة","cat":"usul","r":[],"base":1,"n":"بتحقيق الهمزة وصلاً ووقفاً","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=24"}],"st":"draft"},{"w":10,"g":"هاء التأنيث","cat":"usul","r":["ah","dk"],"n":"بإمالة هاء التأنيث وما قبلها وقفاً","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=24"}],"st":"draft","kh":["ah","dk"]},{"w":10,"g":"هاء التأنيث","cat":"usul","r":[],"base":1,"n":"بفتح هاء التأنيث","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=24"}],"st":"draft"},{"w":12,"g":"الإمالة","cat":"usul","r":["w"],"n":"بالتقليل","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=24"}],"st":"draft"},{"w":12,"g":"الإمالة","cat":"usul","r":["d","s","rw","dk"],"n":"بالإمالة","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=24"}],"st":"draft"},{"w":12,"g":"الإمالة","cat":"usul","r":[],"base":1,"n":"بالفتح","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=24"}],"st":"draft"}],"2:25":[{"w":2,"g":"مد البدل","cat":"usul","r":["w"],"n":"بتثليث مد البدل","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"}],"st":"draft"},{"w":2,"g":"مد البدل","cat":"usul","r":[],"base":1,"n":"بقصر البدل","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"}],"st":"draft"},{"w":6,"g":"ميم الجمع","cat":"usul","r":["q","b","qn","aw","aj"],"n":"بصلة ميم الجمع وصلاً","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"}],"st":"draft","kh":["q"],"t":"لَهُمُو"},{"w":6,"g":"ميم الجمع","cat":"usul","r":[],"base":1,"n":"بترك الصلة","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"}],"st":"draft"},{"w":11,"g":"النقل والسكت","cat":"usul","r":["w"],"n":"بالنقل مع ترك السكت","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"}],"st":"draft"},{"w":11,"g":"النقل والسكت","cat":"usul","r":["kh"],"n":"بالسكت وصلاً، ووقفاً بالسكت والنقل","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"}],"st":"draft"},{"w":11,"g":"النقل والسكت","cat":"usul","r":["kd"],"n":"بالسكت وعدمه وصلاً، ووقفاً بالسكت والنقل","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"}],"st":"draft"},{"w":11,"g":"النقل والسكت","cat":"usul","r":[],"base":1,"n":"بترك السكت مع تحقيق الهمزة وصلاً ووقفاً","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"}],"st":"draft"},{"w":16,"g":"هاء التأنيث","cat":"usul","r":["ah","dk"],"n":"بإمالة هاء التأنيث وما قبلها وقفاً","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"}],"st":"draft","kh":["ah","dk"]},{"w":16,"g":"هاء التأنيث","cat":"usul","r":[],"base":1,"n":"بفتح هاء التأنيث","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"}],"st":"draft"},{"w":24,"g":"وقف حمزة","cat":"usul","r":["kh","kd"],"n":"بتحقيق الهمزة وصلاً، ووقفاً بالتسهيل والتحقيق","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"}],"st":"draft"},{"w":24,"g":"وقف حمزة","cat":"usul","r":[],"base":1,"n":"بتحقيق الهمزة وصلاً ووقفاً","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"}],"st":"draft"},{"w":26,"g":"الغنة","cat":"usul","r":["kh"],"n":"بالإدغام بلا غنة","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"}],"st":"draft"},{"w":26,"g":"الغنة","cat":"usul","r":[],"base":1,"n":"بالإدغام مع الغنة","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"}],"st":"draft"},{"w":27,"g":"ميم الجمع","cat":"usul","r":["q","b","qn","aw","aj"],"n":"بصلة ميم الجمع وصلاً","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"}],"st":"draft","kh":["q"],"t":"وَلَهُمُو"},{"w":27,"g":"ميم الجمع","cat":"usul","r":[],"base":1,"n":"بترك الصلة","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"}],"st":"draft"},{"w":30,"g":"هاء التأنيث","cat":"usul","r":["ah","dk"],"n":"بإمالة هاء التأنيث وما قبلها وقفاً","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"}],"st":"draft","kh":["ah","dk"]},{"w":30,"g":"هاء التأنيث","cat":"usul","r":[],"base":1,"n":"بفتح هاء التأنيث","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"}],"st":"draft"},{"w":30,"g":"الغنة","cat":"usul","r":["kh"],"n":"بالإدغام بلا غنة","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"}],"st":"draft"},{"w":30,"g":"الغنة","cat":"usul","r":[],"base":1,"n":"بالإدغام مع الغنة","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"}],"st":"draft"},{"w":31,"g":"ميم الجمع","cat":"usul","r":["q","b","qn","aw","aj"],"n":"بصلة ميم الجمع وصلاً","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"}],"st":"draft","kh":["q"],"t":"وَهُمُو"},{"w":31,"g":"ميم الجمع","cat":"usul","r":[],"base":1,"n":"بترك الصلة","src":[{"s":"nq","u":"https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"}],"st":"draft"}]},"_dirty":1}
+{
+"v": 1,
+"about": "قاعدة أوجه القراءات العشر الصغرى (الشاطبية والدرة). كل سجل: w رقم الكلمة في الآية، g الباب، cat أصول/فرش، r الرواة، n وصف الوجه، t نص الكلمة بالوجه، kh من له الخلف، base قراءة الباقين، src المصادر، st الحالة (draft مسودة / ok معتمد).",
+"sources": {
+"nq": {
+"t": "موسوعة القراءات القرآنية (nquran.com) – العشر الصغرى",
+"k": "site"
+},
+"shumus": {
+"t": "الشموس النيرات في جمع القراءات العشر المتواترات",
+"k": "book"
+},
+"manara": {
+"t": "منارة السائرين في جمع القراءات العشر الصغرى – كوثر الخولي",
+"k": "book"
+},
+"nour": {
+"t": "مصحف نور الإسلام في جمع قراءات خير الكلام – بكر التركماني وفايق البصري",
+"k": "book"
+},
+"ithaf": {
+"t": "إتحاف المهرة في جمع القراءات العشر من طريقي الشاطبية والدرة – قدري بن محمد",
+"k": "book"
+},
+"adwa": {
+"t": "أضواء الفجر في جمع القراءات العشر – عبد الحميد يوسف منصور",
+"k": "book"
+},
+"nadra": {
+"t": "نضرة النعيم في جمع وتحرير القراءات العشر الصغرى – محمود الزبيبي",
+"k": "book"
+},
+"amami": {
+"t": "جمع القراءات العشر الصغرى من طريقي الشاطبية والدرة – محمد العمامي",
+"k": "book"
+},
+"nashr": {
+"t": "النشر في القراءات العشر – ابن الجزري",
+"k": "book"
+},
+"tahbir": {
+"t": "تحبير التيسير في القراءات العشر – ابن الجزري",
+"k": "book"
+},
+"budur": {
+"t": "البدور الزاهرة في القراءات العشر المتواترة – عبد الفتاح القاضي",
+"k": "book"
+},
+"shatibiyya": {
+"t": "حرز الأماني ووجه التهاني (الشاطبية) – الإمام الشاطبي",
+"k": "book"
+},
+"durra": {
+"t": "الدرة المضية في القراءات الثلاث المرضية – ابن الجزري",
+"k": "book"
+},
+"taysir": {
+"t": "التيسير في القراءات السبع – أبو عمرو الداني",
+"k": "book"
+}
+},
+"verses": {
+"2:21": [
+{
+"w": 0,
+"g": "وقف حمزة",
+"cat": "usul",
+"r": [
+"kh",
+"kd"
+],
+"n": "بتحقيق الهمزة وصلاً، وله وقفاً التحقيق والتسهيل مع المد والقصر",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=21"
+}
+],
+"st": "draft"
+},
+{
+"w": 0,
+"g": "وقف حمزة",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بتحقيق الهمزة وصلاً ووقفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=21"
+}
+],
+"st": "draft"
+},
+{
+"w": 5,
+"g": "الإدغام الكبير",
+"cat": "usul",
+"r": [
+"s"
+],
+"n": "بالإدغام الكبير (القاف في الكاف)",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=21"
+}
+],
+"st": "draft"
+},
+{
+"w": 5,
+"g": "الإدغام الكبير",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بالإظهار",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=21"
+}
+],
+"st": "draft"
+},
+{
+"w": 5,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [
+"q",
+"b",
+"qn",
+"aw",
+"aj"
+],
+"n": "بصلة ميم الجمع وصلاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=21"
+}
+],
+"st": "draft",
+"kh": [
+"q"
+],
+"t": "خَلَقَكُمُو"
+},
+{
+"w": 5,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بترك الصلة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=21"
+}
+],
+"st": "draft"
+},
+{
+"w": 8,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [
+"q",
+"b",
+"qn",
+"aw",
+"aj"
+],
+"n": "بصلة ميم الجمع وصلاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=21"
+}
+],
+"st": "draft",
+"kh": [
+"q"
+],
+"t": "قَبْلِكُمُو"
+},
+{
+"w": 8,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بترك الصلة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=21"
+}
+],
+"st": "ok"
+},
+{
+"w": 9,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [
+"q",
+"b",
+"qn",
+"aw",
+"aj"
+],
+"n": "بصلة ميم الجمع وصلاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=21"
+}
+],
+"st": "ok",
+"kh": [
+"q"
+],
+"t": "لَعَلَّكُمُو"
+},
+{
+"w": 9,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بترك الصلة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=21"
+}
+],
+"st": "ok"
+}
+],
+"2:22": [
+{
+"w": 1,
+"g": "الإدغام الكبير",
+"cat": "usul",
+"r": [
+"s"
+],
+"n": "بالإدغام الكبير في «لكم»",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"
+}
+],
+"st": "draft",
+"kh": "جَعَل لَّكُمُ"
+},
+{
+"w": 1,
+"g": "الإدغام الكبير",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بالإظهار",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"
+}
+],
+"st": "draft"
+},
+{
+"w": 3,
+"g": "النقل والسكت",
+"cat": "usul",
+"r": [
+"w"
+],
+"n": "بالنقل مع ترك السكت",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"
+}
+],
+"st": "draft"
+},
+{
+"w": 3,
+"g": "النقل والسكت",
+"cat": "usul",
+"r": [
+"kh"
+],
+"n": "بالسكت وصلاً، ووقفاً بالسكت والنقل",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"
+}
+],
+"st": "draft"
+},
+{
+"w": 3,
+"g": "النقل والسكت",
+"cat": "usul",
+"r": [
+"kd"
+],
+"n": "بالسكت وعدمه وصلاً، ووقفاً بالسكت والنقل",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"
+}
+],
+"st": "draft"
+},
+{
+"w": 3,
+"g": "النقل والسكت",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بترك السكت مع تحقيق الهمزة وصلاً ووقفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"
+}
+],
+"st": "draft"
+},
+{
+"w": 4,
+"g": "الراءات",
+"cat": "usul",
+"r": [
+"w"
+],
+"n": "بترقيق الراء في الحالين",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"
+}
+],
+"st": "draft"
+},
+{
+"w": 4,
+"g": "الراءات",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بتفخيم الراء",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"
+}
+],
+"st": "draft"
+},
+{
+"w": 4,
+"g": "الغنة",
+"cat": "usul",
+"r": [
+"kh"
+],
+"n": "بالإدغام بلا غنة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"
+}
+],
+"st": "draft"
+},
+{
+"w": 4,
+"g": "الغنة",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بالإدغام مع الغنة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"
+}
+],
+"st": "draft"
+},
+{
+"w": 5,
+"g": "الهمز المتطرف وقفاً",
+"cat": "usul",
+"r": [
+"h",
+"kh",
+"kd"
+],
+"n": "بتحقيق الهمزة وصلاً، ووقفاً بإبدالها ألفاً مع القصر والتوسط والطول",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"
+}
+],
+"st": "draft"
+},
+{
+"w": 5,
+"g": "الهمز المتطرف وقفاً",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بتحقيق الهمزة وصلاً ووقفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"
+}
+],
+"st": "draft"
+},
+{
+"w": 6,
+"g": "وقف حمزة",
+"cat": "usul",
+"r": [
+"kh",
+"kd"
+],
+"n": "بتحقيق الهمزة وصلاً، ووقفاً بالتسهيل مع المد والقصر",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"
+}
+],
+"st": "draft"
+},
+{
+"w": 6,
+"g": "وقف حمزة",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بتحقيق الهمزة وصلاً ووقفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"
+}
+],
+"st": "draft"
+},
+{
+"w": 6,
+"g": "الغنة",
+"cat": "usul",
+"r": [
+"kh"
+],
+"n": "بالإدغام بلا غنة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"
+}
+],
+"st": "draft"
+},
+{
+"w": 6,
+"g": "الغنة",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بالإدغام مع الغنة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"
+}
+],
+"st": "draft"
+},
+{
+"w": 7,
+"g": "وقف حمزة",
+"cat": "usul",
+"r": [
+"kh",
+"kd"
+],
+"n": "بتحقيق الهمزة وصلاً، ووقفاً بالتسهيل والتحقيق",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"
+}
+],
+"st": "draft"
+},
+{
+"w": 7,
+"g": "وقف حمزة",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بتحقيق الهمزة وصلاً ووقفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"
+}
+],
+"st": "draft"
+},
+{
+"w": 9,
+"g": "الهمز المتطرف وقفاً",
+"cat": "usul",
+"r": [
+"h",
+"kh",
+"kd"
+],
+"n": "بتحقيق الهمزة وصلاً، ووقفاً بالإبدال مع القصر والتوسط والطول، وبالتسهيل بالروم مع المد والقصر",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"
+}
+],
+"st": "draft"
+},
+{
+"w": 9,
+"g": "الهمز المتطرف وقفاً",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بتحقيق الهمزة وصلاً ووقفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"
+}
+],
+"st": "draft"
+},
+{
+"w": 10,
+"g": "وقف حمزة",
+"cat": "usul",
+"r": [
+"kh",
+"kd"
+],
+"n": "بتحقيق الهمزة وصلاً، ووقفاً بالتسهيل مع المد والقصر",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"
+}
+],
+"st": "draft"
+},
+{
+"w": 10,
+"g": "وقف حمزة",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بتحقيق الهمزة وصلاً ووقفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"
+}
+],
+"st": "draft"
+},
+{
+"w": 11,
+"g": "وقف حمزة",
+"cat": "usul",
+"r": [
+"kh",
+"kd"
+],
+"n": "بتحقيق الهمزة وصلاً، ووقفاً بالتسهيل والتحقيق",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"
+}
+],
+"st": "draft"
+},
+{
+"w": 11,
+"g": "وقف حمزة",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بتحقيق الهمزة وصلاً ووقفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"
+}
+],
+"st": "draft"
+},
+{
+"w": 16,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [
+"q",
+"b",
+"qn",
+"aw",
+"aj"
+],
+"n": "بصلة ميم الجمع وصلاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"
+}
+],
+"st": "draft",
+"kh": [
+"q"
+],
+"t": "لَكُمُو"
+},
+{
+"w": 16,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بترك الصلة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"
+}
+],
+"st": "draft"
+},
+{
+"w": 20,
+"g": "الغنة",
+"cat": "usul",
+"r": [
+"kh"
+],
+"n": "بالإدغام بلا غنة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"
+}
+],
+"st": "draft"
+},
+{
+"w": 20,
+"g": "الغنة",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بالإدغام مع الغنة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"
+}
+],
+"st": "draft"
+},
+{
+"w": 21,
+"g": "وقف حمزة",
+"cat": "usul",
+"r": [
+"kh",
+"kd"
+],
+"n": "بتحقيق الهمزة وصلاً، ووقفاً بالتسهيل والتحقيق",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"
+}
+],
+"st": "draft"
+},
+{
+"w": 21,
+"g": "وقف حمزة",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بتحقيق الهمزة وصلاً ووقفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"
+}
+],
+"st": "draft"
+},
+{
+"w": 21,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [
+"q",
+"b",
+"qn",
+"aw",
+"aj"
+],
+"n": "بصلة ميم الجمع وصلاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"
+}
+],
+"st": "draft",
+"kh": [
+"q"
+],
+"t": "وَأَنتُمُو"
+},
+{
+"w": 21,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بترك الصلة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=22"
+}
+],
+"st": "draft"
+}
+],
+"2:23": [
+{
+"w": 0,
+"g": "وقف حمزة",
+"cat": "usul",
+"r": [
+"kh",
+"kd"
+],
+"n": "بتحقيق الهمزة وصلاً، ووقفاً بالتسهيل والتحقيق",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=23"
+}
+],
+"st": "draft"
+},
+{
+"w": 0,
+"g": "وقف حمزة",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بتحقيق الهمزة وصلاً ووقفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=23"
+}
+],
+"st": "draft"
+},
+{
+"w": 1,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [
+"q",
+"b",
+"qn",
+"aw",
+"aj"
+],
+"n": "بصلة ميم الجمع وصلاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=23"
+}
+],
+"st": "draft",
+"kh": [
+"q"
+],
+"t": "كُنتُمُو"
+},
+{
+"w": 1,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بترك الصلة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=23"
+}
+],
+"st": "draft"
+},
+{
+"w": 8,
+"g": "الهمز المفرد",
+"cat": "usul",
+"r": [
+"w",
+"s",
+"aw",
+"aj"
+],
+"n": "بإبدال الهمزة الساكنة ألفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=23"
+}
+],
+"st": "draft",
+"kh": "فَاتُوا"
+},
+{
+"w": 8,
+"g": "الهمز المفرد",
+"cat": "usul",
+"r": [
+"kh",
+"kd"
+],
+"n": "بالتحقيق وصلاً، وبالإبدال وقفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=23"
+}
+],
+"st": "draft"
+},
+{
+"w": 8,
+"g": "الهمز المفرد",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بتحقيق الهمزة وصلاً ووقفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=23"
+}
+],
+"st": "draft"
+},
+{
+"w": 9,
+"g": "هاء التأنيث",
+"cat": "usul",
+"r": [
+"ah",
+"dk"
+],
+"n": "بإمالة هاء التأنيث وما قبلها وقفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=23"
+}
+],
+"st": "draft",
+"kh": [
+"ah",
+"dk"
+]
+},
+{
+"w": 9,
+"g": "هاء التأنيث",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بفتح هاء التأنيث",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=23"
+}
+],
+"st": "draft"
+},
+{
+"w": 13,
+"g": "وقف حمزة",
+"cat": "usul",
+"r": [
+"kh",
+"kd"
+],
+"n": "بتحقيق الهمزة وصلاً، ووقفاً بالتسهيل مع المد والقصر",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=23"
+}
+],
+"st": "draft"
+},
+{
+"w": 13,
+"g": "وقف حمزة",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بتحقيق الهمزة وصلاً ووقفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=23"
+}
+],
+"st": "draft"
+},
+{
+"w": 13,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [
+"q",
+"b",
+"qn",
+"aw",
+"aj"
+],
+"n": "بصلة ميم الجمع وصلاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=23"
+}
+],
+"st": "draft",
+"kh": [
+"q"
+],
+"t": "شُهَدَاءَكُمُو"
+},
+{
+"w": 13,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بترك الصلة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=23"
+}
+],
+"st": "draft"
+},
+{
+"w": 18,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [
+"q",
+"b",
+"qn",
+"aw",
+"aj"
+],
+"n": "بصلة ميم الجمع وصلاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=23"
+}
+],
+"st": "draft",
+"kh": [
+"q"
+],
+"t": "كُنتُمُو"
+},
+{
+"w": 18,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بترك الصلة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=23"
+}
+],
+"st": "draft"
+}
+],
+"2:24": [
+{
+"w": 0,
+"g": "وقف حمزة",
+"cat": "usul",
+"r": [
+"kh",
+"kd"
+],
+"n": "بتحقيق الهمزة وصلاً، ووقفاً بالتسهيل والتحقيق",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=24"
+}
+],
+"st": "draft"
+},
+{
+"w": 0,
+"g": "وقف حمزة",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بتحقيق الهمزة وصلاً ووقفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=24"
+}
+],
+"st": "draft"
+},
+{
+"w": 10,
+"g": "هاء التأنيث",
+"cat": "usul",
+"r": [
+"ah",
+"dk"
+],
+"n": "بإمالة هاء التأنيث وما قبلها وقفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=24"
+}
+],
+"st": "draft",
+"kh": [
+"ah",
+"dk"
+]
+},
+{
+"w": 10,
+"g": "هاء التأنيث",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بفتح هاء التأنيث",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=24"
+}
+],
+"st": "draft"
+},
+{
+"w": 12,
+"g": "الإمالة",
+"cat": "usul",
+"r": [
+"w"
+],
+"n": "بالتقليل",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=24"
+}
+],
+"st": "draft"
+},
+{
+"w": 12,
+"g": "الإمالة",
+"cat": "usul",
+"r": [
+"d",
+"s",
+"rw",
+"dk"
+],
+"n": "بالإمالة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=24"
+}
+],
+"st": "draft"
+},
+{
+"w": 12,
+"g": "الإمالة",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بالفتح",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=24"
+}
+],
+"st": "draft"
+}
+],
+"2:25": [
+{
+"w": 2,
+"g": "مد البدل",
+"cat": "usul",
+"r": [
+"w"
+],
+"n": "بتثليث مد البدل",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"
+}
+],
+"st": "draft"
+},
+{
+"w": 2,
+"g": "مد البدل",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بقصر البدل",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"
+}
+],
+"st": "draft"
+},
+{
+"w": 6,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [
+"q",
+"b",
+"qn",
+"aw",
+"aj"
+],
+"n": "بصلة ميم الجمع وصلاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"
+}
+],
+"st": "draft",
+"kh": [
+"q"
+],
+"t": "لَهُمُو"
+},
+{
+"w": 6,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بترك الصلة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"
+}
+],
+"st": "draft"
+},
+{
+"w": 11,
+"g": "النقل والسكت",
+"cat": "usul",
+"r": [
+"w"
+],
+"n": "بالنقل مع ترك السكت",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"
+}
+],
+"st": "draft"
+},
+{
+"w": 11,
+"g": "النقل والسكت",
+"cat": "usul",
+"r": [
+"kh"
+],
+"n": "بالسكت وصلاً، ووقفاً بالسكت والنقل",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"
+}
+],
+"st": "draft"
+},
+{
+"w": 11,
+"g": "النقل والسكت",
+"cat": "usul",
+"r": [
+"kd"
+],
+"n": "بالسكت وعدمه وصلاً، ووقفاً بالسكت والنقل",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"
+}
+],
+"st": "draft"
+},
+{
+"w": 11,
+"g": "النقل والسكت",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بترك السكت مع تحقيق الهمزة وصلاً ووقفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"
+}
+],
+"st": "draft"
+},
+{
+"w": 16,
+"g": "هاء التأنيث",
+"cat": "usul",
+"r": [
+"ah",
+"dk"
+],
+"n": "بإمالة هاء التأنيث وما قبلها وقفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"
+}
+],
+"st": "draft",
+"kh": [
+"ah",
+"dk"
+]
+},
+{
+"w": 16,
+"g": "هاء التأنيث",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بفتح هاء التأنيث",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"
+}
+],
+"st": "draft"
+},
+{
+"w": 24,
+"g": "وقف حمزة",
+"cat": "usul",
+"r": [
+"kh",
+"kd"
+],
+"n": "بتحقيق الهمزة وصلاً، ووقفاً بالتسهيل والتحقيق",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"
+}
+],
+"st": "draft"
+},
+{
+"w": 24,
+"g": "وقف حمزة",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بتحقيق الهمزة وصلاً ووقفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"
+}
+],
+"st": "draft"
+},
+{
+"w": 26,
+"g": "الغنة",
+"cat": "usul",
+"r": [
+"kh"
+],
+"n": "بالإدغام بلا غنة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"
+}
+],
+"st": "draft"
+},
+{
+"w": 26,
+"g": "الغنة",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بالإدغام مع الغنة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"
+}
+],
+"st": "draft"
+},
+{
+"w": 27,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [
+"q",
+"b",
+"qn",
+"aw",
+"aj"
+],
+"n": "بصلة ميم الجمع وصلاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"
+}
+],
+"st": "draft",
+"kh": [
+"q"
+],
+"t": "وَلَهُمُو"
+},
+{
+"w": 27,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بترك الصلة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"
+}
+],
+"st": "draft"
+},
+{
+"w": 30,
+"g": "هاء التأنيث",
+"cat": "usul",
+"r": [
+"ah",
+"dk"
+],
+"n": "بإمالة هاء التأنيث وما قبلها وقفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"
+}
+],
+"st": "draft",
+"kh": [
+"ah",
+"dk"
+]
+},
+{
+"w": 30,
+"g": "هاء التأنيث",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بفتح هاء التأنيث",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"
+}
+],
+"st": "draft"
+},
+{
+"w": 30,
+"g": "الغنة",
+"cat": "usul",
+"r": [
+"kh"
+],
+"n": "بالإدغام بلا غنة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"
+}
+],
+"st": "draft"
+},
+{
+"w": 30,
+"g": "الغنة",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بالإدغام مع الغنة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"
+}
+],
+"st": "draft"
+},
+{
+"w": 31,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [
+"q",
+"b",
+"qn",
+"aw",
+"aj"
+],
+"n": "بصلة ميم الجمع وصلاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"
+}
+],
+"st": "draft",
+"kh": [
+"q"
+],
+"t": "وَهُمُو"
+},
+{
+"w": 31,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بترك الصلة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=25"
+}
+],
+"st": "draft"
+}
+],
+"2:26": [
+{
+"w": 4,
+"g": "الغنة",
+"cat": "usul",
+"r": [
+"kh"
+],
+"n": "بالإدغام بلا غنة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=26"
+}
+],
+"st": "draft"
+},
+{
+"w": 4,
+"g": "الغنة",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بالإدغام مع الغنة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=26"
+}
+],
+"st": "draft"
+},
+{
+"w": 8,
+"g": "هاء التأنيث",
+"cat": "usul",
+"r": [
+"ah",
+"dk"
+],
+"n": "بإمالة هاء التأنيث وما قبلها وقفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=26"
+}
+],
+"st": "draft",
+"kh": [
+"ah",
+"dk"
+]
+},
+{
+"w": 8,
+"g": "هاء التأنيث",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بفتح هاء التأنيث",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=26"
+}
+],
+"st": "draft"
+},
+{
+"w": 11,
+"g": "وقف حمزة",
+"cat": "usul",
+"r": [
+"kh",
+"kd"
+],
+"n": "بتحقيق الهمزة وصلاً، ووقفاً بالتسهيل والتحقيق",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=26"
+}
+],
+"st": "draft"
+},
+{
+"w": 11,
+"g": "وقف حمزة",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بتحقيق الهمزة وصلاً ووقفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=26"
+}
+],
+"st": "draft"
+},
+{
+"w": 13,
+"g": "مد البدل",
+"cat": "usul",
+"r": [
+"w"
+],
+"n": "بتثليث مد البدل",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=26"
+}
+],
+"st": "draft"
+},
+{
+"w": 13,
+"g": "مد البدل",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بقصر البدل",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=26"
+}
+],
+"st": "draft"
+},
+{
+"w": 18,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [
+"q",
+"b",
+"qn",
+"aw",
+"aj"
+],
+"n": "بصلة ميم الجمع وصلاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=26"
+}
+],
+"st": "draft",
+"kh": [
+"q"
+],
+"t": "رَبِّهِمُو"
+},
+{
+"w": 18,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بترك الصلة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=26"
+}
+],
+"st": "draft"
+},
+{
+"w": 19,
+"g": "وقف حمزة",
+"cat": "usul",
+"r": [
+"kh",
+"kd"
+],
+"n": "بتحقيق الهمزة وصلاً، ووقفاً بالتسهيل والتحقيق",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=26"
+}
+],
+"st": "draft"
+},
+{
+"w": 19,
+"g": "وقف حمزة",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بتحقيق الهمزة وصلاً ووقفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=26"
+}
+],
+"st": "draft"
+},
+{
+"w": 27,
+"g": "الغنة",
+"cat": "usul",
+"r": [
+"kh"
+],
+"n": "بالإدغام بلا غنة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=26"
+}
+],
+"st": "draft"
+},
+{
+"w": 27,
+"g": "الغنة",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بالإدغام مع الغنة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=26"
+}
+],
+"st": "draft"
+},
+{
+"w": 30,
+"g": "الراءات",
+"cat": "usul",
+"r": [
+"w"
+],
+"n": "بترقيق الراء في الحالين",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=26"
+}
+],
+"st": "draft"
+},
+{
+"w": 30,
+"g": "الراءات",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بتفخيم الراء",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=26"
+}
+],
+"st": "draft"
+},
+{
+"w": 30,
+"g": "الغنة",
+"cat": "usul",
+"r": [
+"kh"
+],
+"n": "بالإدغام بلا غنة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=26"
+}
+],
+"st": "draft"
+},
+{
+"w": 30,
+"g": "الغنة",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بالإدغام مع الغنة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=26"
+}
+],
+"st": "draft"
+},
+{
+"w": 33,
+"g": "الراءات",
+"cat": "usul",
+"r": [
+"w"
+],
+"n": "بترقيق الراء في الحالين",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=26"
+}
+],
+"st": "draft"
+},
+{
+"w": 33,
+"g": "الراءات",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بتفخيم الراء",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=26"
+}
+],
+"st": "draft"
+},
+{
+"w": 33,
+"g": "الغنة",
+"cat": "usul",
+"r": [
+"kh"
+],
+"n": "بالإدغام بلا غنة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=26"
+}
+],
+"st": "draft"
+},
+{
+"w": 33,
+"g": "الغنة",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بالإدغام مع الغنة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=26"
+}
+],
+"st": "draft"
+}
+],
+"2:27": [
+{
+"w": 12,
+"g": "الغنة",
+"cat": "usul",
+"r": [
+"kh"
+],
+"n": "بالإدغام بلا غنة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=27"
+}
+],
+"st": "draft"
+},
+{
+"w": 12,
+"g": "الغنة",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بالإدغام مع الغنة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=27"
+}
+],
+"st": "draft"
+},
+{
+"w": 13,
+"g": "اللامات",
+"cat": "usul",
+"r": [
+"w"
+],
+"n": "بتغليظ اللام وصلاً، ووقفاً بالتغليظ والترقيق",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=27"
+}
+],
+"st": "draft"
+},
+{
+"w": 13,
+"g": "اللامات",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بترقيق اللام",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=27"
+}
+],
+"st": "draft"
+},
+{
+"w": 16,
+"g": "النقل والسكت",
+"cat": "usul",
+"r": [
+"w"
+],
+"n": "بالنقل مع ترك السكت",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=27"
+}
+],
+"st": "draft"
+},
+{
+"w": 16,
+"g": "النقل والسكت",
+"cat": "usul",
+"r": [
+"kh"
+],
+"n": "بالسكت وصلاً، ووقفاً بالسكت والنقل",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=27"
+}
+],
+"st": "draft"
+},
+{
+"w": 16,
+"g": "النقل والسكت",
+"cat": "usul",
+"r": [
+"kd"
+],
+"n": "بالسكت وعدمه وصلاً، ووقفاً بالسكت والنقل",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=27"
+}
+],
+"st": "draft"
+},
+{
+"w": 16,
+"g": "النقل والسكت",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بترك السكت مع تحقيق الهمزة وصلاً ووقفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=27"
+}
+],
+"st": "draft"
+},
+{
+"w": 17,
+"g": "وقف حمزة",
+"cat": "usul",
+"r": [
+"kh",
+"kd"
+],
+"n": "بتحقيق الهمزة وصلاً، ووقفاً بالتسهيل مع المد والقصر",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=27"
+}
+],
+"st": "draft"
+},
+{
+"w": 17,
+"g": "وقف حمزة",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بتحقيق الهمزة وصلاً ووقفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=27"
+}
+],
+"st": "draft"
+},
+{
+"w": 19,
+"g": "الراءات",
+"cat": "usul",
+"r": [
+"w"
+],
+"n": "بترقيق الراء في الحالين",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=27"
+}
+],
+"st": "draft"
+},
+{
+"w": 19,
+"g": "الراءات",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بتفخيم الراء",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=27"
+}
+],
+"st": "draft"
+}
+],
+"2:28": [
+{
+"w": 3,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [
+"q",
+"b",
+"qn",
+"aw",
+"aj"
+],
+"n": "بصلة ميم الجمع وصلاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=28"
+}
+],
+"st": "draft",
+"kh": [
+"q"
+],
+"t": "وَكُنتُمُو"
+},
+{
+"w": 3,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [
+"w"
+],
+"n": "بصلة ميم الجمع وصلاً مع الإشباع (لأن بعدها همزة قطع)",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=28"
+}
+],
+"st": "draft",
+"t": "وَكُنتُمُو"
+},
+{
+"w": 3,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [
+"kh"
+],
+"n": "بالسكت على الميم وعدمه وصلاً ووقفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=28"
+}
+],
+"st": "draft",
+"kh": [
+"kh"
+]
+},
+{
+"w": 3,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بترك الصلة والسكت، وإسكان ميم الجمع",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=28"
+}
+],
+"st": "draft"
+},
+{
+"w": 5,
+"g": "الإمالة",
+"cat": "usul",
+"r": [
+"w"
+],
+"n": "بالتقليل",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=28"
+}
+],
+"st": "draft",
+"kh": [
+"w"
+]
+},
+{
+"w": 5,
+"g": "الإمالة",
+"cat": "usul",
+"r": [
+"ah",
+"dk"
+],
+"n": "بالإمالة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=28"
+}
+],
+"st": "draft"
+},
+{
+"w": 5,
+"g": "الإمالة",
+"cat": "usul",
+"r": [
+"kh",
+"kd"
+],
+"n": "بالفتح، ووقفاً بتسهيل الهمزة وتحقيقها",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=28"
+}
+],
+"st": "draft"
+},
+{
+"w": 5,
+"g": "الإمالة",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بالفتح مع تحقيق الهمزة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=28"
+}
+],
+"st": "draft"
+},
+{
+"w": 5,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [
+"q",
+"b",
+"qn",
+"aw",
+"aj"
+],
+"n": "بصلة ميم الجمع وصلاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=28"
+}
+],
+"st": "draft",
+"kh": [
+"q"
+],
+"t": "فَأَحْيَاكُمُو"
+},
+{
+"w": 5,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بترك الصلة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=28"
+}
+],
+"st": "draft"
+},
+{
+"w": 7,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [
+"q",
+"b",
+"qn",
+"aw",
+"aj"
+],
+"n": "بصلة ميم الجمع وصلاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=28"
+}
+],
+"st": "draft",
+"kh": [
+"q"
+],
+"t": "يُمِيتُكُمُو"
+},
+{
+"w": 7,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بترك الصلة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=28"
+}
+],
+"st": "draft"
+},
+{
+"w": 9,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [
+"q",
+"b",
+"qn",
+"aw",
+"aj"
+],
+"n": "بصلة ميم الجمع وصلاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=28"
+}
+],
+"st": "draft",
+"kh": [
+"q"
+],
+"t": "يُحْيِيكُمُو"
+},
+{
+"w": 9,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بترك الصلة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=28"
+}
+],
+"st": "draft"
+},
+{
+"w": 11,
+"g": "هاء الكناية",
+"cat": "usul",
+"r": [
+"b",
+"qn"
+],
+"n": "بصلة هاء الضمير وصلاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=28"
+}
+],
+"st": "draft",
+"kh": "إِلَيْهِي"
+},
+{
+"w": 11,
+"g": "هاء الكناية",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بترك الصلة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=28"
+}
+],
+"st": "draft"
+},
+{
+"w": 12,
+"g": "فرش",
+"cat": "farsh",
+"r": [
+"rw",
+"rh"
+],
+"n": "بفتح التاء وكسر الجيم (مبنياً للفاعل)",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=28"
+}
+],
+"st": "draft",
+"t": "تَرْجِعُونَ"
+},
+{
+"w": 12,
+"g": "فرش",
+"cat": "farsh",
+"r": [],
+"base": 1,
+"n": "بضم التاء وفتح الجيم (مبنياً للمفعول)",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=28"
+}
+],
+"st": "draft"
+}
+],
+"2:29": [
+{
+"w": 0,
+"g": "هاء السكت",
+"cat": "usul",
+"r": [
+"rw",
+"rh"
+],
+"n": "بالوقف بهاء السكت",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=29"
+}
+],
+"st": "draft",
+"kh": "هُوَهْ"
+},
+{
+"w": 0,
+"g": "هاء السكت",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بترك هاء السكت",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=29"
+}
+],
+"st": "draft"
+},
+{
+"w": 3,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [
+"q",
+"b",
+"qn",
+"aw",
+"aj"
+],
+"n": "بصلة ميم الجمع وصلاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=29"
+}
+],
+"st": "draft",
+"kh": [
+"q"
+],
+"t": "لَكُمُو"
+},
+{
+"w": 3,
+"g": "ميم الجمع",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بترك الصلة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=29"
+}
+],
+"st": "draft"
+},
+{
+"w": 6,
+"g": "النقل والسكت",
+"cat": "usul",
+"r": [
+"w"
+],
+"n": "بالنقل مع ترك السكت",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=29"
+}
+],
+"st": "draft"
+},
+{
+"w": 6,
+"g": "النقل والسكت",
+"cat": "usul",
+"r": [
+"kh"
+],
+"n": "بالسكت وصلاً، ووقفاً بالسكت والنقل",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=29"
+}
+],
+"st": "draft"
+},
+{
+"w": 6,
+"g": "النقل والسكت",
+"cat": "usul",
+"r": [
+"kd"
+],
+"n": "بالسكت وعدمه وصلاً، ووقفاً بالسكت والنقل",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=29"
+}
+],
+"st": "draft"
+},
+{
+"w": 6,
+"g": "النقل والسكت",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بترك السكت مع تحقيق الهمزة وصلاً ووقفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=29"
+}
+],
+"st": "draft"
+},
+{
+"w": 9,
+"g": "الإمالة",
+"cat": "usul",
+"r": [
+"w"
+],
+"n": "بالتقليل",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=29"
+}
+],
+"st": "draft",
+"kh": [
+"w"
+]
+},
+{
+"w": 9,
+"g": "الإمالة",
+"cat": "usul",
+"r": [
+"kh",
+"kd",
+"ah",
+"dk",
+"is",
+"id"
+],
+"n": "بالإمالة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=29"
+}
+],
+"st": "draft"
+},
+{
+"w": 9,
+"g": "الإمالة",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بالفتح",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=29"
+}
+],
+"st": "draft"
+},
+{
+"w": 11,
+"g": "الهمز المتطرف وقفاً",
+"cat": "usul",
+"r": [
+"h",
+"kh",
+"kd"
+],
+"n": "بتحقيق الهمزة وصلاً، ووقفاً بالإبدال مع القصر والتوسط والطول، وبتسهيلها بالروم مع المد والقصر",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=29"
+}
+],
+"st": "draft"
+},
+{
+"w": 11,
+"g": "الهمز المتطرف وقفاً",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بتحقيق الهمزة وصلاً ووقفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=29"
+}
+],
+"st": "draft"
+},
+{
+"w": 12,
+"g": "الإمالة",
+"cat": "usul",
+"r": [
+"w"
+],
+"n": "بالتقليل",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=29"
+}
+],
+"st": "draft",
+"kh": [
+"w"
+]
+},
+{
+"w": 12,
+"g": "الإمالة",
+"cat": "usul",
+"r": [
+"kh",
+"kd",
+"ah",
+"dk",
+"is",
+"id"
+],
+"n": "بالإمالة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=29"
+}
+],
+"st": "draft"
+},
+{
+"w": 12,
+"g": "الإمالة",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بالفتح",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=29"
+}
+],
+"st": "draft"
+},
+{
+"w": 12,
+"g": "هاء السكت",
+"cat": "usul",
+"r": [
+"rw",
+"rh"
+],
+"n": "بالوقف بهاء السكت",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=29"
+}
+],
+"st": "draft",
+"kh": "فَسَوَّاهُنَّهْ"
+},
+{
+"w": 12,
+"g": "هاء السكت",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بترك هاء السكت",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=29"
+}
+],
+"st": "draft"
+},
+{
+"w": 14,
+"g": "الغنة",
+"cat": "usul",
+"r": [
+"kh"
+],
+"n": "بالإدغام بلا غنة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=29"
+}
+],
+"st": "draft"
+},
+{
+"w": 14,
+"g": "الغنة",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بالإدغام مع الغنة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=29"
+}
+],
+"st": "draft"
+},
+{
+"w": 15,
+"g": "فرش",
+"cat": "farsh",
+"r": [
+"q",
+"d",
+"s",
+"aw",
+"aj",
+"ah",
+"dk"
+],
+"n": "بإسكان الهاء",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=29"
+}
+],
+"st": "draft",
+"kh": "وَهْوَ"
+},
+{
+"w": 15,
+"g": "فرش",
+"cat": "farsh",
+"r": [
+"rw",
+"rh"
+],
+"n": "بضم الهاء، والوقف بهاء السكت",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=29"
+}
+],
+"st": "draft",
+"kh": "وَهُوَهْ"
+},
+{
+"w": 15,
+"g": "فرش",
+"cat": "farsh",
+"r": [],
+"base": 1,
+"n": "بضم الهاء",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=29"
+}
+],
+"st": "draft"
+},
+{
+"w": 17,
+"g": "مد اللين وهمز الوقف",
+"cat": "usul",
+"r": [
+"w"
+],
+"n": "بتوسط وإشباع مد اللين",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=29"
+}
+],
+"st": "draft"
+},
+{
+"w": 17,
+"g": "مد اللين وهمز الوقف",
+"cat": "usul",
+"r": [
+"h"
+],
+"n": "بالتحقيق وصلاً، ووقفاً بالنقل والإبدال مع الإدغام، مع السكون المحض والروم",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=29"
+}
+],
+"st": "draft"
+},
+{
+"w": 17,
+"g": "مد اللين وهمز الوقف",
+"cat": "usul",
+"r": [
+"kh"
+],
+"n": "بالسكت وصلاً، ووقفاً بالنقل والإبدال مع الإدغام، مع السكون المحض والروم",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=29"
+}
+],
+"st": "draft"
+},
+{
+"w": 17,
+"g": "مد اللين وهمز الوقف",
+"cat": "usul",
+"r": [
+"kd"
+],
+"n": "بالسكت وعدمه وصلاً، ووقفاً بالنقل والإبدال مع الإدغام، مع السكون المحض والروم",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=29"
+}
+],
+"st": "draft"
+},
+{
+"w": 17,
+"g": "مد اللين وهمز الوقف",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بتحقيق الهمزة وترك السكت مع قصر مد اللين",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=29"
+}
+],
+"st": "draft"
+},
+{
+"w": 18,
+"g": "الغنة",
+"cat": "usul",
+"r": [
+"kh"
+],
+"n": "بالإدغام بلا غنة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=29"
+}
+],
+"st": "draft"
+},
+{
+"w": 18,
+"g": "الغنة",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بالإدغام مع الغنة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=29"
+}
+],
+"st": "draft"
+}
+],
+"2:30": [
+{
+"w": 0,
+"g": "وقف حمزة",
+"cat": "usul",
+"r": [
+"kh",
+"kd"
+],
+"n": "بتحقيق الهمزة وصلاً، ووقفاً بالتسهيل والتحقيق",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=30"
+}
+],
+"st": "draft"
+},
+{
+"w": 0,
+"g": "وقف حمزة",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بتحقيق الهمزة وصلاً ووقفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=30"
+}
+],
+"st": "draft"
+},
+{
+"w": 1,
+"g": "الإدغام الكبير",
+"cat": "usul",
+"r": [
+"s"
+],
+"n": "بالإدغام الكبير",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=30"
+}
+],
+"st": "draft",
+"kh": "قَال رَّبُّكَ"
+},
+{
+"w": 1,
+"g": "الإدغام الكبير",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بالإظهار",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=30"
+}
+],
+"st": "draft"
+},
+{
+"w": 3,
+"g": "هاء التأنيث ووقف حمزة",
+"cat": "usul",
+"r": [
+"kh",
+"kd"
+],
+"n": "بفتح هاء التأنيث، ووقفاً بتسهيل الهمزة مع المد والقصر",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=30"
+}
+],
+"st": "draft"
+},
+{
+"w": 3,
+"g": "هاء التأنيث ووقف حمزة",
+"cat": "usul",
+"r": [
+"ah",
+"dk"
+],
+"n": "بإمالة هاء التأنيث وقفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=30"
+}
+],
+"st": "draft"
+},
+{
+"w": 3,
+"g": "هاء التأنيث ووقف حمزة",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بتحقيق الهمزة وفتح هاء التأنيث",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=30"
+}
+],
+"st": "draft"
+},
+{
+"w": 7,
+"g": "النقل والسكت",
+"cat": "usul",
+"r": [
+"w"
+],
+"n": "بالنقل مع ترك السكت",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=30"
+}
+],
+"st": "draft"
+},
+{
+"w": 7,
+"g": "النقل والسكت",
+"cat": "usul",
+"r": [
+"kh"
+],
+"n": "بالسكت وصلاً، ووقفاً بالسكت والنقل",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=30"
+}
+],
+"st": "draft"
+},
+{
+"w": 7,
+"g": "النقل والسكت",
+"cat": "usul",
+"r": [
+"kd"
+],
+"n": "بالسكت وعدمه وصلاً، ووقفاً بالسكت والنقل",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=30"
+}
+],
+"st": "draft"
+},
+{
+"w": 7,
+"g": "النقل والسكت",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بترك السكت مع تحقيق الهمزة وصلاً ووقفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=30"
+}
+],
+"st": "draft"
+},
+{
+"w": 8,
+"g": "هاء التأنيث",
+"cat": "usul",
+"r": [
+"ah",
+"dk"
+],
+"n": "بإمالة هاء التأنيث وما قبلها وقفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=30"
+}
+],
+"st": "draft",
+"kh": [
+"ah",
+"dk"
+]
+},
+{
+"w": 8,
+"g": "هاء التأنيث",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بفتح هاء التأنيث",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=30"
+}
+],
+"st": "draft"
+},
+{
+"w": 12,
+"g": "الغنة",
+"cat": "usul",
+"r": [
+"kh"
+],
+"n": "بالإدغام بلا غنة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=30"
+}
+],
+"st": "draft"
+},
+{
+"w": 12,
+"g": "الغنة",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بالإدغام مع الغنة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=30"
+}
+],
+"st": "draft"
+},
+{
+"w": 16,
+"g": "الهمز المتطرف وقفاً",
+"cat": "usul",
+"r": [
+"h",
+"kh",
+"kd"
+],
+"n": "بتحقيق الهمزة وصلاً، ووقفاً بإبدالها ألفاً مع القصر والتوسط والطول",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=30"
+}
+],
+"st": "draft"
+},
+{
+"w": 16,
+"g": "الهمز المتطرف وقفاً",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بتحقيق الهمزة وصلاً ووقفاً",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=30"
+}
+],
+"st": "draft"
+},
+{
+"w": 17,
+"g": "الإدغام الكبير",
+"cat": "usul",
+"r": [
+"s"
+],
+"n": "بالإدغام الكبير، وله الاختلاس",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=30"
+}
+],
+"st": "draft",
+"kh": "وَنَحْن نُّسَبِّحُ"
+},
+{
+"w": 17,
+"g": "الإدغام الكبير",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بالإظهار",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=30"
+}
+],
+"st": "draft"
+},
+{
+"w": 21,
+"g": "الإدغام الكبير",
+"cat": "usul",
+"r": [
+"s"
+],
+"n": "بالإدغام الكبير",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=30"
+}
+],
+"st": "draft",
+"kh": "لَك قَّالَ"
+},
+{
+"w": 21,
+"g": "الإدغام الكبير",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بالإظهار",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=30"
+}
+],
+"st": "draft"
+},
+{
+"w": 23,
+"g": "ياءات الإضافة",
+"cat": "usul",
+"r": [
+"q",
+"w",
+"b",
+"qn",
+"d",
+"s",
+"aw",
+"aj"
+],
+"n": "بفتح ياء الإضافة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=30"
+}
+],
+"st": "draft",
+"kh": "إِنِّيَ"
+},
+{
+"w": 23,
+"g": "ياءات الإضافة",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بإسكان ياء الإضافة",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=30"
+}
+],
+"st": "draft"
+},
+{
+"w": 24,
+"g": "الإدغام الكبير",
+"cat": "usul",
+"r": [
+"s"
+],
+"n": "بالإدغام الكبير",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=30"
+}
+],
+"st": "draft",
+"kh": "أَعْلَم مَّا"
+},
+{
+"w": 24,
+"g": "الإدغام الكبير",
+"cat": "usul",
+"r": [],
+"base": 1,
+"n": "بالإظهار",
+"src": [
+{
+"s": "nq",
+"u": "https://www.nquran.com/ar/index.php?group=tb1&tpath=2&sorano=2&ayano=30"
+}
+],
+"st": "draft"
+}
+]
+},
+"_dirty": 1
+}

@@ -709,10 +709,10 @@ $('inst').addEventListener('click',async()=>{if(!dp)return;dp.prompt();try{await
 if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 const m0=location.hash.match(/^#s(\d+)-a(\d+)$/);
 window.QAPI={D,R,RN,ALL,SN,SC,who,loadQ,R10,ALL10};
-function mergeAwjuh(J){const S=J.sources||{};Object.entries(J.verses||{}).forEach(([key,L])=>{if(!L.length)return;const [s,a]=key.split(':').map(Number);D[s]=D[s]||[];const old=D[s][a-1];
+function mergeAwjuh(J){const S=J.sources||{};Object.entries(J.verses||{}).forEach(([key,L])=>{if(!L.length&&!(J.nokhilaf||{})[key])return;if(!L.length)L=[];const [s,a]=key.split(':').map(Number);D[s]=D[s]||[];const old=D[s][a-1];
  const w=old?old.w:null;const V={w,k:{},ten:1,full:1,drafts:L.some(x=>x.st!='ok')};const src={};
  L.forEach(x=>{const kk=x.w+'#'+x.g;(V.k[kk]=V.k[kk]||[]).push(x.base?{base:1,n:x.n,st:x.st}:{r:x.r,n:x.n,t:x.t,kh:x.kh,st:x.st});(x.src||[]).forEach(z=>{const id=z.s+(z.u||'')+(z.p||'');src[id]={t:(S[z.s]||{}).t||z.s,u:z.u,p:z.p}})});
- V.src=Object.values(src);D[s][a-1]=V;if(!w)V.pending=1})}
+ ((J.nokhilaf||{})[key]||{src:[]}).src.forEach(z=>{src[z.s+(z.u||'')]={t:(S[z.s]||{}).t||z.s,u:z.u,p:z.p}});V.src=Object.values(src);D[s][a-1]=V;if(!w)V.pending=1})}
 fetch('awjuh.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(async J=>{if(!J)return;mergeAwjuh(J);
  const need=Object.values(D).some(L=>L.some(v=>v&&v.pending));if(need){const Q=await loadQ();Object.entries(D).forEach(([s,L])=>L.forEach((v,i)=>{if(v&&v.pending){v.w=Q[s-1][i];delete v.pending}}))}
  $('sel-s').innerHTML=SN.map((n,i)=>`<option value="${i+1}">${an(i+1)}. ${n}${D[i+1]?' ✦':''}</option>`).join('');if(cur=='tool')draw()}).catch(()=>{});

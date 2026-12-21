@@ -53,7 +53,7 @@ def fetch(s,a):
         time.sleep(3*(t+1))
     raise RuntimeError('fetch failed %d:%d'%(s,a))
 def parse(s,a,html,words):
-    doc=BeautifulSoup(html,'html.parser')
+    doc=BeautifulSoup(html,'html5lib')
     hs=[h for h in doc.find_all('h2') if 'في قوله تعالى' in h.get_text()]
     def build(f):
         full='';st=[]
@@ -76,9 +76,6 @@ def parse(s,a,html,words):
             elif '?' not in r and r:rows.append((r,n))
             else:probs.append(('reader',word))
         if not rows:continue
-        sig=(word,tuple((tuple(r),n) for r,n in rows),base)
-        if sig in done:continue
-        done.add(sig)
         g=bab(' '.join(li.get_text() for li in h.find_all('li')))
         full,st=F1;ps=sk(word)
         if not ps or ps not in full:
@@ -93,6 +90,9 @@ def parse(s,a,html,words):
             cands.append(max(x for x in range(len(st)) if st[x]<=i));i=full.find(ps,i+1)
         w=next((c for c in cands if (c,g) not in used),cands[0] if cands else None)
         if w is None:probs.append(('word',word));continue
+        sig=(w,word,tuple((tuple(r),n) for r,n in rows),base)
+        if sig in done:continue
+        done.add(sig)
         used.add((w,g));seen[(w,g)]=seen.get((w,g),0)+1
         gl=g if seen[(w,g)]==1 else g+' '+str(seen[(w,g)])
         cat='farsh' if g=='فرش' else 'usul'

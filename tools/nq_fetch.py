@@ -44,8 +44,12 @@ def fetch(s,a):
     for t in range(5):
         try:
             r=S.get(U%(s,a),timeout=40)
-            if r.status_code==200 and 'عرض خلافات' in r.text:return r.text
-        except Exception:pass
+            for enc in ('utf-8','cp1256'):
+                try:txt=r.content.decode(enc);break
+                except UnicodeDecodeError:txt=r.content.decode('utf-8','replace')
+            if r.status_code==200 and 'في قوله تعالى' in txt or 'عرض خلافات' in txt:return txt
+            print('try',t,s,a,r.status_code,len(r.content),r.headers.get('content-type'),repr(r.content[:200]),flush=True)
+        except Exception as e:print('try',t,s,a,'EXC',e,flush=True)
         time.sleep(3*(t+1))
     raise RuntimeError('fetch failed %d:%d'%(s,a))
 def parse(s,a,html,words):

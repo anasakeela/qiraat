@@ -49,3 +49,5 @@
 41:11 reader ائتيا
 45:14 reader قوما
 45:25 reader ائتوا
+46:4 reader ائتوني
+46:15 reader ذريتي إني

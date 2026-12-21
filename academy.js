@@ -183,23 +183,26 @@ async function route(h){
 
 /* ---------- إدخال الأوجه القرائية ومراجعتها (awjuh.json) ---------- */
 let AJ=null,ajSha=null,ajS=2,ajA=21,ajW=null;
-const AJF='awjuh.json';
+let AJM=null;const AJF=()=>'awjuh/'+ajS+'.json';
 const QA=()=>window.QAPI;
-async function ajLoad(){try{if(tok()){const f=await gh(AJF);ajSha=f.sha;AJ=JSON.parse(b64d(f.content))}else{const r=await fetch(AJF+'?t='+Date.now());AJ=await r.json();ajSha=null}}catch(e){AJ=AJ||{v:1,sources:{},verses:{}}}}
+async function ajRead(){const f=await gh(AJF());ajSha=f.sha;return f.content?JSON.parse(b64d(f.content)):await gh(AJF(),{headers:{Accept:'application/vnd.github.raw'}})}
+async function ajMeta(n){try{const f=await gh('awjuh.json');const M=JSON.parse(b64d(f.content));M.surahs=[...new Set([...(M.surahs||[]),n])].sort((a,b)=>a-b);M.upd=Math.floor(Date.now()/1000);await gh('awjuh.json',{method:'PUT',body:JSON.stringify({message:'فهرس الأوجه: سورة '+n,content:b64e(JSON.stringify(M,null,1)),sha:f.sha})});AJM.surahs=M.surahs}catch(e){}}
+async function ajLoad(){try{if(!AJM)AJM=await fetch('awjuh.json?t='+Date.now()).then(r=>r.json())}catch(e){AJM={sources:{},surahs:[]}}
+ try{if(tok()){AJ=await ajRead()}else{const r=await fetch(AJF()+'?t='+Date.now());AJ=r.ok?await r.json():{verses:{},nokhilaf:{}};ajSha=null}}catch(e){AJ={verses:{},nokhilaf:{}};ajSha=null}AJ.verses=AJ.verses||{};AJ.sources=AJM.sources||{}}
 let ajRetry=null;
 async function ajSave(msg,what){if(!(await ensureTokFile(msg))){ajRetry=async()=>{if(await ajSave($('aj-msg'),what)){delete AJ._dirty;ajRetry=null;await ajDraw();$('aj-msg').textContent='تم الحفظ ✓'}};return false}msg.textContent='جارٍ الحفظ…';
- try{const body={message:what,content:b64e(JSON.stringify(AJ,null,0)),sha:ajSha};const r=await gh(AJF,{method:'PUT',body:JSON.stringify(body)});ajSha=r.content.sha;msg.textContent='تم الحفظ ✓';return true}catch(e){msg.textContent='تعذّر الحفظ، حاول مرة أخرى.';return false}}
+ try{const out={...AJ};delete out.sources;delete out._dirty;const body={message:what,content:b64e(JSON.stringify(out)),sha:ajSha||undefined};const r=await gh(AJF(),{method:'PUT',body:JSON.stringify(body)});if(!(AJM.surahs||[]).includes(ajS))await ajMeta(ajS);ajSha=r.content.sha;msg.textContent='تم الحفظ ✓';return true}catch(e){msg.textContent='تعذّر الحفظ، حاول مرة أخرى.';return false}}
 const why=e=>/^401/.test(e.message)?'المفتاح غير صحيح أو انتهت صلاحيته. أنشئ مفتاحاً جديداً وانسخه كاملاً.':/^(403|404)/.test(e.message)?'المفتاح يعمل، لكنه لا يملك صلاحية على مستودع qiraat. تأكد من اختيار qiraat، وصلاحية Contents: Read and write.':'تعذّر الاتصال بـ GitHub ('+e.message+'). تأكد من الإنترنت، وافتح الموقع في المتصفح نفسه لا داخل Claude، ثم حاول مرة أخرى.';
-async function ensureTokFile(msg){if(tok()&&ajSha)return true;const box=$('aj-key');
+async function ensureTokFile(msg){if(tok()&&ajSha)return true;if(tok()&&AJ&&AJ._new)return true;const box=$('aj-key');
  if(!tok()){if(box.hidden){box.hidden=false;$('aj-k').focus();msg.textContent='الصق مفتاح الحفظ ثم اضغط «حفظ».';return false}const v=$('aj-k').value.replace(/[^\x21-\x7E]/g,'');if(!v)return false;try{sessionStorage.setItem(TKEY,v)}catch(_){}}
- try{const f=await gh(AJF);ajSha=f.sha;const fresh=JSON.parse(b64d(f.content));box.hidden=true;
-  if(JSON.stringify(fresh.verses)!==JSON.stringify(AJ.verses)&&!AJ._dirty){AJ=fresh}return true}catch(e){try{sessionStorage.removeItem(TKEY)}catch(_){}box.hidden=false;$('aj-k').value='';msg.textContent=why(e);return false}}
+ try{let fresh;try{fresh=await ajRead()}catch(e){if(/^404/.test(e.message)){ajSha=null;box.hidden=true;return true}throw e}box.hidden=true;
+  if(JSON.stringify(fresh.verses)!==JSON.stringify(AJ.verses)&&!AJ._dirty){fresh.sources=AJ.sources;AJ=fresh}return true}catch(e){try{sessionStorage.removeItem(TKEY)}catch(_){}box.hidden=false;$('aj-k').value='';msg.textContent=why(e);return false}}
 async function ajInit(){if(!AJ){$('aj').innerHTML='<div class="tz-load">جارٍ التحميل…</div>';await ajLoad()}ajDraw()}
 async function ajDraw(){const {SN,SC,R10,RN,loadQ}=QA();const Q=await loadQ();const key=ajS+':'+ajA,L=(AJ.verses[key]||[]);const ws=Q[ajS-1][ajA-1].split(' ');
  const all=Object.entries(AJ.verses).flatMap(([k,l])=>l.map(x=>[k,x]));const nd=all.filter(([,x])=>x.st!='ok').length,nk=all.length-nd;
  const groups={};L.forEach((x,i)=>{(groups[x.w+'#'+x.g]=groups[x.w+'#'+x.g]||[]).push([x,i])});
  const srcOpt=Object.entries(AJ.sources).map(([id,v])=>`<option value="${id}">${esc(v.t)}</option>`).join('');
- $('aj').innerHTML=`<p class="sm">قاعدة الأوجه: ${an(all.length)} وجهاً، منها ${an(nk)} معتمد و${an(nd)} قيد المراجعة. كل وجه يُدخل مع مصدره، ولا يظهر للطلاب على أنه معتمد حتى تعتمده.</p>
+ $('aj').innerHTML=`<p class="sm">أوجه سورة ${SN[ajS-1]}: ${an(all.length)} وجهاً، منها ${an(nk)} معتمد و${an(nd)} قيد المراجعة. كل وجه يُدخل مع مصدره، ولا يظهر للطلاب على أنه معتمد حتى تعتمده.</p>
  <div class="tz-form aj-sel"><label class="f"><span>السورة</span><select id="aj-s">${SN.map((n,i)=>`<option value="${i+1}" ${i+1==ajS?'selected':''}>${an(i+1)}. ${n}</option>`).join('')}</select></label><label class="f"><span>الآية</span><select id="aj-a">${Array.from({length:SC[ajS-1]},(_,i)=>`<option value="${i+1}" ${i+1==ajA?'selected':''}>${an(i+1)}${AJ.verses[ajS+':'+(i+1)]?' ✦':''}</option>`).join('')}</select></label>
  <div class="f" style="align-self:end"><button class="btn" type="button" id="aj-nextd">الآية التالية قيد المراجعة ←</button></div></div>
  <p class="aj-ay">${ws.map((w,i)=>`<button type="button" class="aj-w${ajW==i?' on':''}${L.some(x=>x.w==i)?' has':''}" data-w="${i}">${w}</button>`).join(' ')}</p>
@@ -222,8 +225,8 @@ async function ajDraw(){const {SN,SC,R10,RN,loadQ}=QA();const Q=await loadQ();co
   <div class="f full"><button class="btn pri" type="submit">حفظ الوجه (مسودة)</button></div></form></details>
  <div id="aj-key" class="tz-form aj-key" hidden><label class="f"><span>مفتاح الحفظ</span><input id="aj-k" type="password" autocomplete="off" dir="ltr"></label><div class="f" style="align-self:end"><button class="btn pri" type="button" id="aj-kgo">حفظ</button></div></div>
  <p id="aj-msg" class="sm" aria-live="polite"></p>`;
- $('aj-s').onchange=e=>{ajS=+e.target.value;ajA=1;ajW=null;ajDraw()};$('aj-a').onchange=e=>{ajA=+e.target.value;ajW=null;ajDraw()};
- $('aj-nextd').onclick=()=>{const ks=Object.keys(AJ.verses).filter(k=>AJ.verses[k].some(x=>x.st!='ok')).map(k=>k.split(':').map(Number)).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const n=ks.find(([s,a])=>s>ajS||(s==ajS&&a>ajA))||ks[0];if(n){[ajS,ajA]=n;ajW=null;ajDraw()}else $('aj-msg').textContent='لا أوجه قيد المراجعة.'};
+ $('aj-s').onchange=e=>{ajS=+e.target.value;ajA=1;ajW=null;AJ=null;ajSha=null;ajInit()};$('aj-a').onchange=e=>{ajA=+e.target.value;ajW=null;ajDraw()};
+ $('aj-nextd').onclick=()=>{const ks=Object.keys(AJ.verses).filter(k=>AJ.verses[k].some(x=>x.st!='ok')).map(k=>k.split(':').map(Number)).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const n=ks.find(([s,a])=>s>ajS||(s==ajS&&a>ajA));if(n){[ajS,ajA]=n;ajW=null;ajDraw()}else{const ns=(AJM.surahs||[]).find(x=>x>ajS);if(ns){ajS=ns;ajA=1;ajW=null;AJ=null;ajSha=null;ajInit()}else $('aj-msg').textContent='لا أوجه قيد المراجعة بعد هذه الآية.'}};
  document.querySelectorAll('.aj-w').forEach(b=>b.onclick=()=>{ajW=+b.dataset.w;ajDraw()});
  document.querySelectorAll('.aj-x').forEach(b=>b.onclick=()=>{b.classList.contains('on')?(b.classList.contains('kh')?b.classList.remove('on','kh'):b.classList.add('kh')):b.classList.add('on')});
  $('aj-base').onchange=e=>document.querySelector('.aj-rv').style.display=e.target.checked?'none':'';

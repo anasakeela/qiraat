@@ -665,7 +665,9 @@ function table(V,ws){
 }
 $('sel-s').innerHTML=SN.map((n,i)=>`<option value="${i+1}">${an(i+1)}. ${n}${D[i+1]?' ✦':''}</option>`).join('');
 function go(s,a){su=Math.min(114,Math.max(1,s));ai=Math.min(SC[su-1],Math.max(1,a));if(cur=='tool')try{history.replaceState(null,'','#s'+su+'-a'+ai)}catch(e){}draw()}
+let AWM=null;const AWL={};
 function draw(){
+ if(AWM&&!AWL[su])loadAw(su);
  $('sel-s').value=su;
  $('sel-a').innerHTML=Array.from({length:SC[su-1]},(_,i)=>`<option value="${i+1}">${an(i+1)}${D[su]&&D[su][i]?' ✦':''}</option>`).join('');
  $('sel-a').value=ai;
@@ -713,9 +715,11 @@ function mergeAwjuh(J){const S=J.sources||{};Object.entries(J.verses||{}).forEac
  const w=old?old.w:null;const V={w,k:{},ten:1,full:1,drafts:L.some(x=>x.st!='ok')};const src={};
  L.forEach(x=>{const kk=x.w+'#'+x.g;(V.k[kk]=V.k[kk]||[]).push(x.base?{base:1,n:x.n,st:x.st}:{r:x.r,n:x.n,t:x.t,kh:x.kh,st:x.st});(x.src||[]).forEach(z=>{const id=z.s+(z.u||'')+(z.p||'');src[id]={t:(S[z.s]||{}).t||z.s,u:z.u,p:z.p}})});
  ((J.nokhilaf||{})[key]||{src:[]}).src.forEach(z=>{src[z.s+(z.u||'')]={t:(S[z.s]||{}).t||z.s,u:z.u,p:z.p}});V.src=Object.values(src);D[s][a-1]=V;if(!w)V.pending=1})}
-fetch('awjuh.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(async J=>{if(!J)return;mergeAwjuh(J);
- const need=Object.values(D).some(L=>L.some(v=>v&&v.pending));if(need){const Q=await loadQ();Object.entries(D).forEach(([s,L])=>L.forEach((v,i)=>{if(v&&v.pending){v.w=Q[s-1][i];delete v.pending}}))}
- $('sel-s').innerHTML=SN.map((n,i)=>`<option value="${i+1}">${an(i+1)}. ${n}${D[i+1]?' ✦':''}</option>`).join('');if(cur=='tool')draw()}).catch(()=>{});
+async function fillW(){const need=Object.values(D).some(L=>L.some(v=>v&&v.pending));if(need){const Q=await loadQ();Object.entries(D).forEach(([s,L])=>L.forEach((v,i)=>{if(v&&v.pending){v.w=Q[s-1][i];delete v.pending}}))}}
+async function loadAw(s){if(!AWM||AWL[s]||!(AWM.surahs||[]).includes(s))return;AWL[s]=1;
+ try{const J=await fetch('awjuh/'+s+'.json?t='+(AWM.upd||Date.now())).then(r=>r.ok?r.json():null);if(!J){AWL[s]=0;return}J.sources=AWM.sources;mergeAwjuh(J);await fillW();if(cur=='tool'&&su==s)draw()}catch(e){AWL[s]=0}}
+fetch('awjuh.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(async J=>{if(!J)return;AWM=J;if(J.verses){mergeAwjuh(J);await fillW()}
+ $('sel-s').innerHTML=SN.map((n,i)=>`<option value="${i+1}">${an(i+1)}. ${n}${D[i+1]||(J.surahs||[]).includes(i+1)?' ✦':''}</option>`).join('');if(cur=='tool')draw()}).catch(()=>{});
 if(m0){cur='tool';go(+m0[1],+m0[2])}else draw();
 route();
 addEventListener('hashchange',route);

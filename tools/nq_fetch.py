@@ -77,6 +77,7 @@ def parse(s,a,html,words):
             else:probs.append(('reader',word))
         if not rows:continue
         g=bab(' '.join(li.get_text() for li in h.find_all('li')))
+        word={'واللذان':'والذان','بسطة':'بصطة','ننجي':'نجي'}.get(word,word)
         full,st=F1;ps=sk(word)
         if not ps or ps not in full:
             p2=sk2(word)

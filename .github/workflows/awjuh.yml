@@ -1,0 +1,37 @@
+name: استخراج أوجه القراءات العشر
+on:
+  workflow_dispatch:
+    inputs:
+      from: {description: 'من سورة', default: '3'}
+      to: {description: 'إلى سورة', default: '114'}
+  push:
+    paths: ['tools/nq_job.json']
+permissions:
+  contents: write
+concurrency: awjuh
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q requests beautifulsoup4
+      - name: check
+        run: |
+          C=$(python3 -c "import json;print(json.load(open('tools/nq_job.json')).get('check',''))")
+          if [ -n "$C" ]; then python3 tools/nq_fetch.py check $C; fi
+      - name: fetch
+        run: |
+          F="${{ github.event.inputs.from }}"; T="${{ github.event.inputs.to }}"
+          if [ -z "$F" ]; then F=$(python3 -c "import json;print(json.load(open('tools/nq_job.json'))['from'])"); T=$(python3 -c "import json;print(json.load(open('tools/nq_job.json'))['to'])"); fi
+          git config user.name "tibyan-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          n=0
+          for s in $(seq $F $T); do
+            python3 tools/nq_fetch.py $s $s
+            git add awjuh awjuh.json tools/raw
+            git commit -qm "أوجه القراءات العشر: سورة $s (مسودات من nquran.com)" || true
+            n=$((n+1)); if [ $((n % 5)) -eq 0 ]; then git pull -q --rebase && git push -q; fi
+          done
+          git pull -q --rebase && git push -q

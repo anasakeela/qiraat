@@ -34,3 +34,5 @@
 20:64 reader ائتوا
 21:88 word ننجي
 22:31 reader الريح
+26:10 reader ائت
+26:63 reader فرق

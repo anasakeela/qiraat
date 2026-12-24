@@ -218,6 +218,36 @@ span.tr-n{background:var(--p);color:#fff}.tr-r{display:inline-block;background:v
 .aj-x{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font:inherit;font-size:13.5px;cursor:pointer}.aj-x.on{background:var(--p);color:#fff;border-color:var(--p)}.aj-x.kh{background:#b08a2e;border-color:#b08a2e}.aj-x.kh:after{content:" (بخلف)"}
 .aya,.aya .k,td.w,.v .t,.tl-t .w,.tm-c .qt{font-family:'Amiri Quran Local','Amiri Quran',serif!important}
 .aj-key{display:grid;grid-template-columns:1fr auto;gap:10px}
+
+/* ===== أوجه الآية في الواجهة ===== */
+.wj{padding-top:clamp(18px,3.5vw,40px)}
+.wj-h{text-align:center;max-width:760px;margin:0 auto 22px}
+.wj-h h2{font:600 clamp(28px,4.6vw,48px)/1.35 Alexandria,sans-serif;color:#10243d;text-wrap:balance}.wj-h h2 b{color:var(--gold);font-weight:600}
+.wj-h p{color:var(--ink2);font-size:clamp(16px,1.6vw,18px);line-height:1.9;margin:10px 0 0}
+.wj-f{padding:clamp(16px,2.4vw,24px);display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr) minmax(0,.6fr);gap:14px}
+.wj-f input,.wj-f select{min-height:54px;border-radius:14px;font-size:17px}.wj-f .srch .ico{top:17px}
+.wj-res{grid-column:1/-1;display:grid;gap:8px;max-height:380px;overflow:auto}.wj-res:empty{display:none}
+.wj-r{display:flex;gap:14px;align-items:center;justify-content:space-between;text-align:start;width:100%;padding:8px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;color:inherit;cursor:pointer;font:400 14px Tajawal,sans-serif}
+.wj-r:hover,.wj-r:focus-visible{border-color:var(--gold);outline:none}
+.wj-r span{font:400 20px/1.9 'Amiri Quran Local','Amiri Quran',serif;color:#14202f;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.wj-r mark{background:#f6e7b9;color:inherit;border-radius:5px}
+.wj-r b{font-weight:500;color:var(--p);white-space:nowrap;flex:none}
+.wj-o{margin-top:16px;scroll-margin-top:90px;overflow:hidden}
+.wj-n{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px 0}.wj-n h3{font:500 18px Alexandria,sans-serif;color:var(--p)}
+.wj-a{font:400 clamp(24px,3.2vw,34px)/2.2 'Amiri Quran Local','Amiri Quran',serif;text-align:center;color:#14202f;margin:0;padding:6px clamp(14px,4vw,44px) 4px}
+.wj-w{font:inherit;color:inherit;background:none;border:0;border-bottom:2px solid #d9bf73;padding:0 3px;border-radius:8px 8px 0 0;cursor:pointer}
+.wj-w.fr{border-color:var(--p);color:var(--p)}.wj-w:hover{background:#faf3df}.wj-w.on{background:#f3e2ae}.wj-w:focus-visible{outline:2px solid var(--p)}
+.wj-k{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 20px;margin:0;padding:0 16px 14px;color:var(--ink2);font-size:14px}.wj-k i{display:inline-block;width:18px;height:3px;border-radius:2px;background:#d9bf73;vertical-align:middle;margin-inline-end:6px}.wj-k .fr i{background:var(--p)}
+.wj-t{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}
+.wj-t button{min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink2);font:400 15px Tajawal,sans-serif;cursor:pointer}.wj-t button:hover{border-color:var(--p)}.wj-t button.on{background:var(--p);border-color:var(--p);color:#fff}
+.sec-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0;padding:16px 18px 10px;font:600 18px Alexandria,sans-serif;color:var(--p);border-top:1px solid var(--line)}.sec-h small{font:400 14px Tajawal,sans-serif;color:var(--ink2)}
+.sec-h.us{color:#8a6a1f}
+td.v .bb{display:block;font-size:12.5px;color:#8a6a1f}body td.v span.n{font-size:14.5px;color:var(--ink2);line-height:1.6;white-space:normal}body td.v{white-space:normal}#wj-o .srcs,#tbl .srcs{padding:0 18px 12px}
+td.w small{display:block;font:400 12px Tajawal,sans-serif;color:#8a6a1f}
+.wj-s{margin:0;padding:12px 18px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink2)}.wj-s a{color:var(--p)}
+.wj .empty{padding:26px}
+@media(min-width:701px){#wj-o table,#tbody table{table-layout:fixed}#wj-o th:first-child,#tbody th:first-child{width:18%}#wj-o th:last-child,#tbody th:last-child{width:42%}}
+@media(max-width:1100px){.wj-o{scroll-margin-top:136px}}
+@media(max-width:700px){.wj-f{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.wj-f .srch-f{grid-column:1/-1}.wj-r{flex-direction:column;align-items:stretch;gap:0}.wj-o td.w{white-space:normal;font-size:19px}.wj-o th,.wj-o td{padding:10px 7px}.wj-o table{font-size:14px;table-layout:fixed}.wj-o th:first-child{width:27%}.wj-o th:last-child{width:31%}.wj-n .btn.icon{flex:none}}
 </style>
 </head>
 <body>
@@ -232,7 +262,7 @@ span.tr-n{background:var(--p);color:#fff}.tr-r{display:inline-block;background:v
 <header class="top"><div class="wrap">
 <div class="logo"><img src="icon-192.png" alt="" width="38" height="38"></div>
 <div class="tt"><h1>تِبيان</h1><small>منصة القراءات القرآنية · العلم القرائي والتأصيل والتعليم</small></div>
-<nav class="tabs" aria-label="أقسام المنصة"><a href="#home" data-v="home">الرئيسية</a><a href="#uloom" data-v="uloom">علوم القراءات</a><a href="#kutubi" data-v="kutubi">المكتبة</a><a href="#academy" data-v="academy">الأكاديمية</a><a href="#about" data-v="about">عن تبيان</a></nav><div class="hd-act"><a href="#login" id="hd-login" class="hd-login"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>تسجيل الدخول</span></a><a href="#academy" class="hd-cta">ابدأ التعلّم</a></div>
+<nav class="tabs" aria-label="أقسام المنصة"><a href="#home" data-v="home">الرئيسية</a><a href="#qiraat" data-v="tool">أوجه القراءات</a><a href="#uloom" data-v="uloom">علوم القراءات</a><a href="#kutubi" data-v="kutubi">المكتبة</a><a href="#academy" data-v="academy">الأكاديمية</a><a href="#about" data-v="about">عن تبيان</a></nav><div class="hd-act"><a href="#login" id="hd-login" class="hd-login"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>تسجيل الدخول</span></a><a href="#academy" class="hd-cta">ابدأ التعلّم</a></div>
 </div>
 </header>
 
@@ -334,6 +364,16 @@ select:hover,input:hover{border-color:#d0d6df}
 .jf .full{grid-column:1/-1}#j-send{text-decoration:none}
 </style>
 <section class="view" data-view="home">
+<section class="wj" id="wj" aria-label="أوجه القراءات في الآية">
+<div class="wj-h"><h2>كل أوجه القراءات <b>في كل آية</b></h2><p>اختر أي آية من القرآن، تظهر لك أوجهها كلها في الفرش والأصول، ومن قرأ بكل وجه من القرّاء العشرة ورواتهم.</p></div>
+<div class="card wj-f">
+<label class="f srch-f"><span>ابحث بكلمة أو برقم الآية</span><span class="srch"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="wj-q" type="search" placeholder="مثال: ملك يوم الدين، أو البقرة ٢٥٥" autocomplete="off" enterkeyhint="search"></span></label>
+<label class="f"><span>السورة</span><select id="wj-su"></select></label>
+<label class="f"><span>الآية</span><select id="wj-ay"></select></label>
+<div class="wj-res" id="wj-res" aria-live="polite"></div>
+</div>
+<div class="card wj-o" id="wj-o" aria-live="polite"></div>
+</section>
 <section class="hx">
 <div class="hx-t"><span class="hx-loc"><i></i>غزة · فلسطين</span>
 <h2>منصة <b>تِبيان</b><br>للقراءات القرآنية</h2>
@@ -385,8 +425,8 @@ select:hover,input:hover{border-color:#d0d6df}
 </section>
 <section class="view" data-view="tool">
 <section class="card intro">
-<h2>وجوه <b>القراءات السبع</b></h2>
-<p class="lead">القراءات علمٌ بكيفية أداء كلمات القرآن واختلافها معزوّاً إلى ناقله. والقراءات السبع قراءاتُ سبعة أئمة اختارهم ابن مجاهد، ونظمها الإمام الشاطبي في «حرز الأماني» المعروفة بالشاطبية. وهي كلها متواترة، ولكل قارئ راويان من طريق واحد، فتكون أربع عشرة رواية.</p>
+<h2>أوجه <b>القراءات العشر</b></h2>
+<p class="lead">القراءات علمٌ بكيفية أداء كلمات القرآن واختلافها معزوّاً إلى ناقله. والقراءات السبع قراءاتُ سبعة أئمة اختارهم ابن مجاهد، ونظمها الإمام الشاطبي في «حرز الأماني» المعروفة بالشاطبية. وتمام العشر قراءاتُ أبي جعفر ويعقوب وخلف العاشر، ونظمها الإمام ابن الجزري في «الدرة المضية». وهي كلها متواترة، ولكل قارئ راويان، فتكون عشرين رواية.</p>
 <p class="scope">تعرض الأداة عند كل آية خلاف القرّاء في الفرش والأصول معاً، كالإبدال والنقل والإمالة والصلة والإدغام، ليقرأ الطالب الآية كاملة برواية من يريد.</p>
 <div class="sub"><a href="#qurra" class="btn">القرّاء ورواتهم</a><a href="#awjuh" class="btn">الأوجه المقدَّمة</a><a href="#istilahat" class="btn">الاصطلاحات</a></div>
 <button class="btn go" id="start"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>ابدأ التصفح</button>
@@ -645,22 +685,34 @@ const plain=t=>t.replace(/[ً-ٰٟۖ-ۭـ]/g,'').replace(/[أإآٱ]/g,'ا').rep
 const NOTE_I='<svg class="ico" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3z"/><path d="M9.5 20.5h5"/></svg>';
 window.SN=SN;let su=1,ai=1,cur='home';const VIEWS=['home','qurra','awjuh','istilahat','kutubi','mutun','mushaf','muallafat','join','admin','videos','uloom','ashr','academy','about'];
 const total=Object.values(D).reduce((a,v)=>a+v.length,0);
-$('st1').textContent=an(total);
+$('st1').textContent=an(6236);
 const RN={};R10.forEach(([q,rs])=>rs.forEach(([id,n])=>RN[id]=n=='الدوري'?'الدوري عن '+(q=='الكسائي'?'الكسائي':'أبي عمرو'):n=='خلف'?'خلف عن حمزة':n));
 function who(ids,kh,RR){const out=[];(RR||R).forEach(([q,rs])=>{const h=rs.filter(([id])=>ids.includes(id));
  if(h.length==2&&!h.some(([id])=>kh.includes(id)))out.push(q);else h.forEach(([id])=>out.push(RN[id]+(kh.includes(id)?' بخلف عنه':'')))});
  return out.length>1?out.slice(0,-1).join('، ')+' و'+out[out.length-1]:out[0]}
-function table(V,ws){
- const RR=V.ten?R10:R,AL=V.ten?ALL10:ALL,QN=V.ten?'العشرة':'السبعة';
- const idx=Object.keys(V.k).sort((x,y)=>parseFloat(x)-parseFloat(y)||x.localeCompare(y));
- let body='';
- if(!idx.length)body='<div class="empty"><div class="ei"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></div><h3>'+(V.full?'لا خلاف بين القرّاء '+QN+' في هذه الآية':'لا خلاف في فرش هذه الآية')+'</h3><p>يقرؤها القرّاء '+QN+' كما هي.</p></div>';
- else body='<div class="scroll"><table><thead><tr><th>الكلمة</th><th>الوجه</th><th>من قرأ به</th></tr></thead><tbody>'+idx.map(i=>{
+const shw=t=>t.replace(/\u065E/g,'\u08F1');
+const cln=n=>(n||'').replace(/\u0640/g,'').replace(/ +(?=[\u064B-\u0652])/g,'').replace(/\s+([،؛.])/g,'$1');
+function part(n){n=cln(n);const m=n.match(/^\(\s*([^()]{2,60}?)\s*\)\s*(.*)$/);return m&&m[1]!='أل'?{t:m[1],n:m[2]||'كما هو مكتوب'}:{t:'',n}}
+function table(V,ws,opt){
+ opt=opt||{};const RR=V.ten?R10:R,AL=V.ten?ALL10:ALL,QN=V.ten?'العشرة':'السبعة';
+ let idx=Object.keys(V.k).sort((x,y)=>parseFloat(x)-parseFloat(y)||x.localeCompare(y));
+ if(opt.w!=null)idx=idx.filter(i=>parseInt(i)==opt.w);
+ const mix=Object.values(V.k).some(k=>k.some(v=>v.st=='ok')),isF=i=>V.k[i][0].cat=='farsh';
+ const rowsOf=i=>{
   const kk=V.k[i],wi=parseInt(i),bs=kk.find(v=>v.base),k=kk.filter(v=>!v.base),named=new Set(k.flatMap(v=>v.r)),kh=k.flatMap(v=>v.kh||[]);
   const base=AL.filter(x=>!named.has(x)||kh.includes(x));
-  const rows=[...k.map(v=>({t:v.t||ws[wi],n:v.n,ids:v.r,kh:[...(v.kh||[]),...(v.kx||[])],st:v.st})),{t:ws[wi],n:bs?bs.n:'كما في الآية',ids:base,kh,st:bs&&bs.st}];
-  rows.sort((x,y)=>AL.indexOf(x.ids[0])-AL.indexOf(y.ids[0]));const rr=rows.filter(r=>r.ids.length);rows.length=0;rows.push(...rr);
-  return rows.map((r,j)=>`<tr class="${j?'':'g'}">${j?'':`<td class="w" rowspan="${rows.length}">${ws[wi]}</td>`}<td class="v"><span class="t">${r.t}</span><span class="n">${r.n}</span>${r.st=='draft'?'<span class="dr">قيد المراجعة</span>':''}</td><td class="who">${who(r.ids,r.kh,RR)}</td></tr>`).join('')}).join('')+'</tbody></table></div>';
+  const rows=[...k.map(v=>({x:v,ids:v.r,kh:[...(v.kh||[]),...(v.kx||[])]})),{x:bs||{n:'كما في الآية'},ids:base,kh}].filter(r=>r.ids.length);
+  rows.sort((x,y)=>AL.indexOf(x.ids[0])-AL.indexOf(y.ids[0]));
+  const bab=(i.split('#')[1]||'').replace(/ \d+$/,''),unc=kk.some(v=>v.wq);
+  return rows.map((r,j)=>{const p=part(r.x.n),t=r.x.t||p.t||(r.ids.includes('hf')?ws[wi]:'');
+   return `<tr class="${j?'':'g'}">${j?'':`<td class="w" rowspan="${rows.length}">${ws[wi]}${bab&&!isF(i)&&bab!='أخرى'?`<small>${bab}</small>`:''}${unc?'<small>موضع الكلمة قيد المراجعة</small>':''}</td>`}<td class="v">${t&&(isF(i)||r.x.t||p.t)?`<span class="t">${t}</span>`:''}<span class="n">${p.n}</span>${mix&&r.x.st=='draft'?'<span class="dr">قيد المراجعة</span>':''}</td><td class="who">${who(r.ids,r.kh,RR)}</td></tr>`}).join('')};
+ const cnt=n=>n==1?'موضع واحد':n==2?'موضعان':an(n)+(n<11?' مواضع':' موضعاً');
+ const sect=(L,ti,sub,c)=>L.length?`<h4 class="sec-h ${c}">${ti} <small>${sub} · ${cnt(L.length)}</small></h4><div class="scroll"><table><thead><tr><th>الكلمة</th><th>الوجه</th><th>من قرأ به</th></tr></thead><tbody>${L.map(rowsOf).join('')}</tbody></table></div>`:'';
+ let body='';
+ if(!idx.length)body='<div class="empty"><div class="ei"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></div><h3>'+(V.full?'لا خلاف بين القرّاء '+QN+' في هذه الآية':'لا خلاف في فرش هذه الآية')+'</h3><p>يقرؤها القرّاء '+QN+' كما هي.</p></div>';
+ else{const F=idx.filter(isF),U=idx.filter(i=>!isF(i));
+  body=(opt.c!='usul'?sect(F,'الفرش','ما اختُلف فيه من الكلمات في موضعه','fa'):'')+(opt.c!='farsh'?sect(U,'الأصول','القواعد المطّردة كالمد والإمالة والهمز','us'):'');
+  if(!body)body=`<div class="empty"><h3>${opt.c=='farsh'?'لا خلاف في الفرش هنا':'لا خلاف في الأصول هنا'}</h3></div>`}
  return body+(V.n?`<p class="note">${NOTE_I}<span>${V.n}</span></p>`:'')+(V.src?`<p class="srcs"><b>المصادر:</b> ${V.src.map(s=>s.u?`<a href="${s.u}" target="_blank" rel="noopener">${s.t}</a>`:s.t+(s.p?' ('+s.p+')':'')).join('، ')}</p>`:'');
 }
 $('sel-s').innerHTML=SN.map((n,i)=>`<option value="${i+1}">${an(i+1)}. ${n}${D[i+1]?' ✦':''}</option>`).join('');
@@ -677,7 +729,7 @@ function draw(){
  if(!V){
   $('ayah').innerHTML=`<div class="empty"><div class="ei"><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><h3>لم تُدخل بيانات هذه الآية بعد</h3><p>الآيات المُدخلة عليها علامة ✦ في قائمتي السورة والآية.</p></div>`;
   $('tbl').hidden=true;$('st2').textContent='—';return}
- const ws=V.w.split(' '),n=new Set(Object.keys(V.k).map(x=>parseInt(x))).size;
+ const ws=shw(V.w).split(' '),n=new Set(Object.keys(V.k).map(x=>parseInt(x))).size;
  $('ayah').innerHTML=`<p class="aya">${ws.map((w,i)=>Object.keys(V.k).some(x=>parseInt(x)==i)?`<span class="k">${w}</span>`:w).join(' ')} <span class="num">﴿${an(ai)}﴾</span></p>`;
  $('st2').textContent=an(n);$('st3').textContent=V.ten?'٢٠':'١٤';$('st3t').textContent=V.ten?'راوياً لعشرة قرّاء':'راوياً لسبعة قرّاء';
  $('tbody').innerHTML=table(V,ws);$('scope').innerHTML=V.ten?'<span class="tag ok">القراءات العشر · الأصول والفرش</span>'+(V.drafts?' <span class="tag">قيد المراجعة العلمية</span>':''):V.full?'<span class="tag ok">القراءات السبع · الأصول والفرش</span>':'<span class="tag">الفرش فقط · الأصول قيد الإدخال</span>';$('tbl').hidden=false;
@@ -687,9 +739,9 @@ $('sel-s').addEventListener('change',e=>go(+e.target.value,1));
 $('sel-a').addEventListener('change',e=>go(su,+e.target.value));
 $('prev').addEventListener('click',()=>step(-1));$('next').addEventListener('click',()=>step(1));
 document.addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;if(e.key=='ArrowLeft')step(1);if(e.key=='ArrowRight')step(-1)});
-$('q').addEventListener('input',e=>{const q=plain(e.target.value.trim());if(!q){$('res').innerHTML='';return}
- const hits=[];Object.entries(D).forEach(([s,vs])=>vs.forEach((V,i)=>{if(plain(V.w).includes(q))hits.push([+s,i+1])}));
- $('res').innerHTML=hits.length?`<p class="msg ok" style="flex-basis:100%">${an(hits.length)} نتيجة</p>`+hits.slice(0,30).map(([s,a])=>`<button class="chipb" data-go="${s}-${a}">${SN[s-1]} ${an(a)}</button>`).join(''):'<p class="msg">لا توجد نتيجة في الآيات المُدخلة.</p>'});
+$('q').addEventListener('input',async e=>{const q=e.target.value.trim();if(!q){$('res').innerHTML='';return}
+ const H=await WJ.find(q);if(q!=$('q').value.trim())return;
+ $('res').innerHTML=!H?'':H.length?`<p class="msg ok" style="flex-basis:100%">${an(H.length)} نتيجة</p>`+H.slice(0,30).map(v=>`<button class="chipb" data-go="${v.s}-${v.a}">${SN[v.s-1]} ${an(v.a)}</button>`).join(''):'<p class="msg">لا توجد آية فيها هذا اللفظ.</p>'});
 $('res').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const[s,a]=b.dataset.go.split('-').map(Number);go(s,a);document.querySelector('.ayah-card').scrollIntoView({behavior:'smooth',block:'start'})});
 const URL0='https://anasakeela.github.io/qiraat/',MSG='تِبيان · منصة القراءات القرآنية – إعداد أ. أنس حسام عكيلة';
 const SPEC='السلام عليكم ورحمة الله وبركاته،\nأضع بين أيديكم «تِبيان» منصة القراءات القرآنية، وفيها أداة «وجوه القراءات السبع» التي تعرض عند كل آية خلاف القرّاء السبعة ورواتهم في الأصول والفرش من طريق الشاطبية، مع المصحف والمتون وتراجم القرّاء.\nأرجو التكرم بمراجعتها وإفادتي بملاحظاتكم.\n'+URL0+'\nإعداد: أ. أنس حسام عكيلة – غزة، فلسطين';
@@ -702,7 +754,7 @@ $('copy').addEventListener('click',async()=>{const sp=$('copy').querySelector('s
 $('start').addEventListener('click',()=>document.querySelector('.ctrl').scrollIntoView({behavior:'smooth',block:'start'}));
 let QD=null,ms=1;
 async function loadQ(){if(QD)return QD;try{const r=await fetch('quran.json');QD=await r.json()}catch(e){$('mbody').textContent='تعذّر تحميل المصحف، أعد المحاولة.'}return QD}
-function show(v){cur=v;{const b=document.getElementById('backbar');if(b)b.hidden=v=='home'}if(v=='mushaf'&&window.MUSHAF&&!/^p-\d+$/.test(location.hash.slice(1)))MUSHAF.open();document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.dataset.view==v));document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v==(['mushaf','mutun','muallafat','videos'].includes(v)?'kutubi':['tool','qurra','awjuh','istilahat','ashr','adawat'].includes(v)?'uloom':v=='join'||v=='admin'?'academy':v)))}
+function show(v){cur=v;{const b=document.getElementById('backbar');if(b)b.hidden=v=='home'}if(v=='mushaf'&&window.MUSHAF&&!/^p-\d+$/.test(location.hash.slice(1)))MUSHAF.open();document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.dataset.view==v));document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v==(['mushaf','mutun','muallafat','videos'].includes(v)?'kutubi':['qurra','awjuh','istilahat','ashr','adawat'].includes(v)?'uloom':v=='join'||v=='admin'?'academy':v)))}
 function route(){const h=location.hash.slice(1);if(!h){show('home');return}{const mp=h.match(/^p-(\d+)$/);if(mp){show('mushaf');if(window.MUSHAF)MUSHAF.open(+mp[1]);return}}if(h=='adawat'||/^t-[a-z]+$/.test(h)){show('adawat');scrollTo(0,0);if(window.TOOLS)TOOLS.route(h);return}if(h=='academy'||h=='login'||h=='admin'||/^(c|cert)-\w+$/.test(h)||/^l-\w+-\d+$/.test(h)){show(h=='admin'?'admin':'academy');scrollTo(0,0);if(window.ACADEMY)ACADEMY.route(h);return}if(VIEWS.includes(h)){show(h);scrollTo(0,0);return}show('tool');if(h=='qiraat'){scrollTo(0,0);return}const m=h.match(/^s(\d+)-a(\d+)$/);if(m&&(+m[1]!=su||+m[2]!=ai))go(+m[1],+m[2])}
 function jl(){const v=id=>($(id).value||'').trim();const t='السلام عليكم، أرغب في التسجيل في أكاديمية تِبيان:\nالاسم: '+v('j-n')+'\nالعمر: '+v('j-a')+'\nالبلد: '+v('j-c')+'\nالمجال: '+v('j-t')+'\nمقدار الحفظ: '+v('j-h')+'\nرقم التواصل: '+v('j-p')+(v('j-x')?'\nملاحظات: '+v('j-x'):'');$('j-send').href='https://wa.me/970597198376?text='+encodeURIComponent(t)}
 ['j-n','j-a','j-c','j-t','j-h','j-p','j-x'].forEach(i=>$(i).addEventListener('input',jl));$('j-t').addEventListener('change',jl);jl();
@@ -713,13 +765,55 @@ const m0=location.hash.match(/^#s(\d+)-a(\d+)$/);
 window.QAPI={D,R,RN,ALL,SN,SC,who,loadQ,R10,ALL10};
 function mergeAwjuh(J){const S=J.sources||{};Object.entries(J.verses||{}).forEach(([key,L])=>{if(!L.length&&!(J.nokhilaf||{})[key])return;if(!L.length)L=[];const [s,a]=key.split(':').map(Number);D[s]=D[s]||[];const old=D[s][a-1];
  const w=old?old.w:null;const V={w,k:{},ten:1,full:1,drafts:L.some(x=>x.st!='ok')};const src={};
- L.forEach(x=>{const kk=x.w+'#'+x.g;(V.k[kk]=V.k[kk]||[]).push(x.base?{base:1,n:x.n,st:x.st}:{r:x.r,n:x.n,t:x.t,kh:x.kh,st:x.st});(x.src||[]).forEach(z=>{const id=z.s+(z.u||'')+(z.p||'');src[id]={t:(S[z.s]||{}).t||z.s,u:z.u,p:z.p}})});
+ L.forEach(x=>{const kk=x.w+'#'+x.g;(V.k[kk]=V.k[kk]||[]).push(x.base?{base:1,n:x.n,t:x.t,st:x.st,cat:x.cat,wq:x.wq}:{r:x.r,n:x.n,t:x.t,kh:x.kh,st:x.st,cat:x.cat,wq:x.wq});(x.src||[]).forEach(z=>{const id=z.s+(z.u||'')+(z.p||'');src[id]={t:(S[z.s]||{}).t||z.s,u:z.u,p:z.p}})});
  ((J.nokhilaf||{})[key]||{src:[]}).src.forEach(z=>{src[z.s+(z.u||'')]={t:(S[z.s]||{}).t||z.s,u:z.u,p:z.p}});V.src=Object.values(src);D[s][a-1]=V;if(!w)V.pending=1})}
 async function fillW(){const need=Object.values(D).some(L=>L.some(v=>v&&v.pending));if(need){const Q=await loadQ();Object.entries(D).forEach(([s,L])=>L.forEach((v,i)=>{if(v&&v.pending){v.w=Q[s-1][i];delete v.pending}}))}}
 async function loadAw(s){if(!AWM||AWL[s]||!(AWM.surahs||[]).includes(s))return;AWL[s]=1;
- try{const J=await fetch('awjuh/'+s+'.json?t='+(AWM.upd||Date.now())).then(r=>r.ok?r.json():null);if(!J){AWL[s]=0;return}J.sources=AWM.sources;mergeAwjuh(J);await fillW();if(cur=='tool'&&su==s)draw()}catch(e){AWL[s]=0}}
+ try{const J=await fetch('awjuh/'+s+'.json?t='+(AWM.upd||Date.now())).then(r=>r.ok?r.json():null);if(!J){AWL[s]=0;WJ.fail(s);return}J.sources=AWM.sources;mergeAwjuh(J);await fillW();if(cur=='tool'&&su==s)draw();WJ.loaded(s)}catch(e){AWL[s]=0;WJ.fail(s)}}
+const WJ=(()=>{
+ let c='all',w=null;const o=$('wj-o'),me={s:1,a:4};
+ const lite=t=>t.replace(/\u06E7/g,'ي').replace(/وٰ(?=[ةا])/g,'ا').replace(/ىٰ(?=[^\s\u06D6-\u06ED\u0653])/g,'ا');
+ const cl=t=>t.replace(/[\u0640\u064B-\u065F\u0670\u06D6-\u06ED\u08F0-\u08F2۞]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ة/g,'ه').replace(/ء/g,'').replace(/ +/g,' ').trim();
+ const full=t=>cl(lite(t).replace(/ىٰ/g,'ى').replace(/\u0670/g,'ا')),sk=t=>cl(lite(t)).replace(/ا/g,'');
+ const num=t=>t.replace(/[٠-٩]/g,d=>AR.indexOf(d));
+ let IX=null;const index=async()=>{if(IX)return IX;const Q=await loadQ();if(!Q)return null;return IX=Q.flatMap((L,s)=>L.map((t,a)=>({s:s+1,a:a+1,t,f:' '+full(t)+' ',k:' '+sk(t)+' '})))};
+ const NM=SN.map(n=>cl(n));
+ function ref(q){q=num(q).trim();let m=q.match(/^(\d{1,3})\s*[:\/\- ]\s*(\d{1,3})$/);if(m)return ok(+m[1],+m[2]);
+  m=q.match(/^(?:سورة\s+)?(.+?)\s*(?:[:\/\-،]|آية|اية|الآية|الاية)?\s*(\d{1,3})$/);if(m){const i=NM.indexOf(cl(m[1].replace(/(آية|اية|الآية|الاية)\s*$/,'')));return i<0?null:ok(i+1,+m[2])}
+  return null}
+ const ok=(s,a)=>s>=1&&s<=114&&a>=1&&a<=SC[s-1]?[s,a]:null;
+ function find(q){const f=full(q),k=sk(q).trim();if(f.replace(/ /g,'').length<2)return null;
+  const A=[],B=[];IX.forEach(v=>{if(v.f.includes(' '+f+' '))A.push(v);else if(v.f.includes(f)||(k.length>2&&(v.k.includes(k)||(k.includes(' ')&&v.k.replace(/ /g,'').includes(k.replace(/ /g,''))))))B.push(v)});return[...A,...B]}
+ let tk=0,lim=20,last='';
+ async function search(q){const id=++tk,R=$('wj-res');q=q.trim();if(q!=last){lim=20;last=q}if(!q){R.innerHTML='';return}
+  const r=ref(q);if(r){R.innerHTML=`<button type="button" class="wj-r" data-g="${r[0]}-${r[1]}"><b>افتح سورة ${SN[r[0]-1]}، الآية ${an(r[1])}</b></button>`;return}
+  if(!await index()){R.innerHTML='<p class="msg">تعذّر تحميل البحث، تأكد من الاتصال وأعد المحاولة.</p>';return}if(id!=tk)return;
+  const H=find(q);if(!H){R.innerHTML='';return}
+  if(!H.length){R.innerHTML='<p class="msg">لا توجد آية فيها هذا اللفظ. جرّب كلمة واحدة منها.</p>';return}
+  const kq=sk(q).split(' ').filter(Boolean);
+  const snip=t=>{const W=shw(t).split(' '),hit=W.map(x=>{const y=sk(x);return kq.some(z=>z.length>1?y.includes(z):y==z)}),i=Math.max(0,hit.indexOf(true)-3);return(i?'… ':'')+W.slice(i,i+14).map((x,j)=>hit[i+j]?`<mark>${x}</mark>`:x).join(' ')+(i+14<W.length?' …':'')};
+  R.innerHTML=`<p class="msg ok">${H.length==1?'آية واحدة':H.length==2?'آيتان':an(H.length)+(H.length<11?' آيات':' آية')}، اختر منها:</p>`+H.slice(0,lim).map(v=>`<button type="button" class="wj-r" data-g="${v.s}-${v.a}"><span>${snip(v.t)}</span><b>${SN[v.s-1]} ${an(v.a)}</b></button>`).join('')+(H.length>lim?'<button type="button" class="btn" data-more="1">عرض المزيد</button>':'')}
+ function nav(){return`<div class="wj-n"><button type="button" class="btn icon" data-st="-1" aria-label="الآية السابقة" ${me.s==1&&me.a==1?'disabled':''}><svg class="ico" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button><h3>سورة ${SN[me.s-1]} · الآية ${an(me.a)}</h3><button type="button" class="btn icon" data-st="1" aria-label="الآية التالية" ${me.s==114&&me.a==SC[113]?'disabled':''}><svg class="ico" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button></div>`}
+ function paint(){const V=AWL[me.s]&&D[me.s]&&D[me.s][me.a-1];if(!V||!V.ten||!V.w){o.innerHTML=nav()+'<div class="empty"><p>جارٍ تحميل أوجه الآية…</p></div>';return}
+  const ws=shw(V.w).split(' '),K={};let nf=0,nu=0;Object.keys(V.k).forEach(i=>{const x=parseInt(i),f=V.k[i][0].cat=='farsh';f?nf++:nu++;K[x]=K[x]||f});
+  o.innerHTML=nav()+`<p class="wj-a">${ws.map((x,i)=>i in K?`<button type="button" class="wj-w${K[i]?' fr':''}${w==i?' on':''}" data-w="${i}" aria-pressed="${w==i}">${x}</button>`:x).join(' ')} <span class="num">﴿${an(me.a)}﴾</span></p>`+
+  (nf+nu?`<p class="wj-k">${nf?'<span class="fr"><i></i>فيها فرش</span>':''}${nu?'<span><i></i>فيها أصول</span>':''}<span>اضغط أي كلمة ملوّنة لترى أوجهها وحدها</span></p><div class="wj-t">${w!=null?`<button type="button" class="on" data-w="${w}">عرض كل كلمات الآية</button>`:[['all','الكل',nf+nu],['farsh','الفرش',nf],['usul','الأصول',nu]].map(([k,n,m])=>`<button type="button" data-c="${k}" class="${c==k?'on':''}" aria-pressed="${c==k}">${n} (${an(m)})</button>`).join('')}</div>`:'')+
+  table({...V,src:null},ws,{w,c:w!=null?'all':c})+`<p class="wj-s">من طريق الشاطبية والدرة${V.src&&V.src[0]?'، نقلاً عن '+V.src.map(s=>s.u?`<a href="${s.u}" target="_blank" rel="noopener">${s.t}</a>`:s.t).join('، '):''}.${V.drafts?' البيانات قيد المراجعة العلمية.':''} <a href="#s${me.s}-a${me.a}">رابط الآية</a></p>`}
+ me.go=(s,a)=>{me.s=s;me.a=a;w=null;c='all';if($('wj-su').value!=s||!$('wj-ay').options.length)$('wj-ay').innerHTML=Array.from({length:SC[s-1]},(_,i)=>`<option value="${i+1}">${an(i+1)}</option>`).join('');$('wj-su').value=s;$('wj-ay').value=a;paint();if(AWM)loadAw(s)};
+ me.loaded=s=>{if(s==me.s)paint()};
+ me.fail=s=>{if(s==me.s)o.innerHTML=nav()+'<div class="empty"><h3>تعذّر تحميل أوجه الآية</h3><p>تأكد من الاتصال، ثم <button type="button" class="btn" data-re="1">أعد المحاولة</button></p></div>'};
+ $('wj-su').innerHTML=SN.map((n,i)=>`<option value="${i+1}">${an(i+1)}. ${n}</option>`).join('');
+ $('wj-su').addEventListener('change',e=>{const s=+e.target.value;$('wj-ay').innerHTML='';me.go(s,1)});
+ $('wj-ay').addEventListener('change',e=>me.go(me.s,+e.target.value));
+ let tm;$('wj-q').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>search(e.target.value),160)});
+ $('wj-q').addEventListener('keydown',async e=>{if(e.key!='Enter')return;clearTimeout(tm);await search(e.target.value);const b=$('wj-res').querySelector('[data-g]');if(b&&ref(e.target.value))b.click()});
+ $('wj-res').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.more){lim+=30;search($('wj-q').value);return}const[s,a]=b.dataset.g.split('-').map(Number);$('wj-ay').innerHTML='';$('wj-res').innerHTML='';$('wj-q').value='';me.go(s,a);o.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
+ o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.w){w=w==+d.w?null:+d.w;paint()}else if(d.c){c=d.c;paint()}else if(d.re)AWM?me.go(me.s,me.a):location.reload();else if(d.st){let s=me.s,a=me.a+ +d.st;if(a<1){s--;a=SC[s-1]}else if(a>SC[s-1]){s++;a=1}$('wj-ay').innerHTML='';me.go(s,a)}});
+ me.find=async q=>await index()?find(q):null;
+ return me})();
+WJ.go(1,4);
 fetch('awjuh.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(async J=>{if(!J)return;AWM=J;if(J.verses){mergeAwjuh(J);await fillW()}
- $('sel-s').innerHTML=SN.map((n,i)=>`<option value="${i+1}">${an(i+1)}. ${n}${D[i+1]||(J.surahs||[]).includes(i+1)?' ✦':''}</option>`).join('');if(cur=='tool')draw()}).catch(()=>{});
+ $('sel-s').innerHTML=SN.map((n,i)=>`<option value="${i+1}">${an(i+1)}. ${n}${D[i+1]||(J.surahs||[]).includes(i+1)?' ✦':''}</option>`).join('');if(cur=='tool')draw();WJ.go(WJ.s,WJ.a)}).catch(()=>WJ.fail(WJ.s));
 if(m0){cur='tool';go(+m0[1],+m0[2])}else draw();
 route();
 addEventListener('hashchange',route);
